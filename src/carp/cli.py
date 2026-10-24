@@ -332,6 +332,34 @@ def run_head_report_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def sample_human_dialogues(corpus, matrix, *, per_domain: int, seed: int):
+    """Up to `per_domain` human dialogues per target domain (all when negative), with their state rows."""
+    import random
+
+    import numpy as np
+
+    from .graph.build import extract_target_domain
+    from .reach.corpus import state_offsets
+
+    offsets = state_offsets(corpus)
+    by_domain: dict[str, list[int]] = {}
+    for index, dialogue in enumerate(corpus):
+        by_domain.setdefault(extract_target_domain(dialogue), []).append(index)
+    chosen: list[int] = []
+    counts: dict[str, int] = {}
+    for domain, indices in sorted(by_domain.items()):
+        if 0 <= per_domain < len(indices):
+            indices = sorted(random.Random(seed).sample(indices, per_domain))
+        chosen += indices
+        counts[domain] = len(indices)
+    chosen.sort()
+    dialogues = [corpus[i] for i in chosen]
+    rows = np.concatenate(
+        [np.asarray(matrix[offsets[i] : offsets[i] + len(corpus[i]["states"])]) for i in chosen], axis=0
+    )
+    return dialogues, rows, counts
+
+
 def run_build_graph_command(args: argparse.Namespace) -> int:
     import pickle
 
@@ -361,13 +389,23 @@ def run_build_graph_command(args: argparse.Namespace) -> int:
         del train_data, encoded
     cluster_radius = h_step * args.cluster_radius_mult
 
-    sim_corpus = load_corpus(args.sim_corpus)
+    graph_corpus = load_corpus(args.sim_corpus)
     matrix = np.load(args.embeddings_dir / f"{Path(args.sim_corpus).stem}.npy", mmap_mode="r")
+    human_counts: dict[str, int] = {}
+    if args.human_per_domain != 0:
+        human_dialogues, human_rows, human_counts = sample_human_dialogues(
+            load_corpus(args.human_corpus),
+            np.load(args.embeddings_dir / f"{Path(args.human_corpus).stem}.npy", mmap_mode="r"),
+            per_domain=args.human_per_domain,
+            seed=args.human_seed,
+        )
+        graph_corpus = graph_corpus + human_dialogues
+        matrix = np.concatenate([np.asarray(matrix), human_rows], axis=0)
 
     def build(h_edge: float, out_dir: Path) -> dict[str, str]:
         return build_domain_graphs(
             head=head,
-            corpus=sim_corpus,
+            corpus=graph_corpus,
             matrix=matrix,
             h_edge=h_edge,
             c_step=train_config.c_step,
@@ -392,6 +430,7 @@ def run_build_graph_command(args: argparse.Namespace) -> int:
         "h_edge": h_edge,
         "edge_quantile": args.edge_quantile,
         "observed_cross_node_transitions": int(observed.size),
+        "human_dialogues_per_domain": human_counts,
         "graphs": outputs,
         "graph_samples": str(Path(args.out_dir) / "graph_samples.pkl"),
     }
@@ -564,6 +603,11 @@ def build_parser() -> argparse.ArgumentParser:
     graph.add_argument(
         "--cluster-radius-mult", type=float, default=1.5, help="Leader-clustering radius as a multiple of H_step."
     )
+    graph.add_argument(
+        "--human-per-domain", type=int, default=0,
+        help="Also build from up to N human dialogues per domain (0: sim only, -1: all human dialogues).",
+    )
+    graph.add_argument("--human-seed", type=int, default=2911)
     graph.add_argument(
         "--edge-quantile", type=float, default=0.9, help="H_edge quantile of node distances along observed transitions."
     )
