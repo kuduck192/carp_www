@@ -242,6 +242,13 @@ def run_import_legacy_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_replay_corpus_command(args: argparse.Namespace) -> int:
+    from .reach.corpus import replay_corpus
+
+    print(json.dumps(replay_corpus(args.runs, args.out), indent=2))
+    return 0
+
+
 def run_embed_corpus_command(args: argparse.Namespace) -> int:
     from .llm.vllm_client import VllmClient
     from .reach.embed import embed_corpus
@@ -496,6 +503,11 @@ def build_parser() -> argparse.ArgumentParser:
     legacy.add_argument("--sim-pkl", type=Path, required=True)
     legacy.add_argument("--out-dir", type=Path, default=Path("artifacts/corpus"))
     legacy.set_defaults(handler=run_import_legacy_command)
+
+    replay = subparsers.add_parser("replay-corpus", help="Turn `carp eval` replays into a corpus of online states.")
+    replay.add_argument("--runs", type=Path, nargs="+", required=True, help="Run directories with results.jsonl.")
+    replay.add_argument("--out", type=Path, required=True)
+    replay.set_defaults(handler=run_replay_corpus_command)
 
     embed = subparsers.add_parser("embed-corpus", help="Embed every offline state with the embedding server.")
     embed.add_argument("--corpus", type=Path, nargs="+", required=True)
