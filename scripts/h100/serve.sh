@@ -12,6 +12,11 @@ mkdir -p "$LOG_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
 # Tools installed beside the interpreter (ninja for JIT kernels) without activating the venv.
 export PATH="$(dirname "$CARP_PYTHON"):$PATH"
+# FlashInfer JIT kernels need a CUDA >= 12.9 nvcc; the system toolkit is older.
+if [[ -n "${CARP_CUDA_HOME:-}" ]]; then
+  export CUDA_HOME="$CARP_CUDA_HOME" PATH="$CARP_CUDA_HOME/bin:$PATH"
+fi
+export FLASHINFER_WORKSPACE_BASE="$CARP_ARTIFACTS/kernel-cache"
 
 CUDA_VISIBLE_DEVICES=0 "$CARP_PYTHON" -m vllm.entrypoints.openai.api_server \
   --model "$CARP_GEN_MODEL_PATH" --served-model-name "$CARP_GENERATION_MODEL" \
