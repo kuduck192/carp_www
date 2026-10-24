@@ -2,9 +2,15 @@
 
 All runs: CARP-R, shared H_cover = 1.0 x H_step (1.059) unless noted, one run each, 0 errors.
 
+> Noise: an identical repeat of the baseline gives SR 0.495 vs 0.530, with 57 of 200 scenarios flipping
+> and only 39/200 identical transcripts (vLLM is not deterministic under batching at temperature 0).
+> Differences of a few points between single 200-dialogue runs are therefore not meaningful.
+
 | Variant | SR | AvgT | guided turns | distinct nodes |
 |---|---|---|---|---|
-| baseline (min_path, default guidance, base graph) | 0.530 | 6.185 | 387/1037 | 262 |
+| baseline (min_path, default one-stage guidance, base graph) | 0.530 | 6.185 | 387/1037 | 262 |
+| baseline, identical repeat | 0.495 | 6.470 | 428/1094 | 275 |
+| annotation: legacy two-stage (node -> path) | 0.525 | 5.900 | 377/980 | 252 |
 | selection: nearest | 0.490 | 6.510 | 443/1102 | 284 |
 | selection: near_min_path (margin 0.25 H_step) | 0.505 | 6.585 | 454/1117 | 291 |
 | diagnostic: nearest, always guided (H_cover inf) | 0.530 | 6.580 | 1116/1116 | 572 |
