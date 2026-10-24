@@ -195,6 +195,32 @@ def run_prepare_data_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_smoke_command(args: argparse.Namespace) -> int:
+    import math
+    import time
+
+    from .llm.vllm_client import VllmClient
+
+    client = VllmClient(base_url=args.llm_base_url, embedding_base_url=args.embedding_base_url, max_retries=0)
+    started = time.perf_counter()
+    reply = client.generate_text("Reply with exactly one word: hello.", None, max_output_tokens=32)
+    chat_seconds = time.perf_counter() - started
+    started = time.perf_counter()
+    vectors = client.embed_texts(["system: Hello!\nuser: Hi there.", "a different text"], None, task_type="SEMANTIC_SIMILARITY")
+    embed_seconds = time.perf_counter() - started
+    report = {
+        "reply": reply,
+        "chat_seconds": round(chat_seconds, 3),
+        "embedding_dims": [len(vector) for vector in vectors],
+        "embedding_norms": [round(math.sqrt(sum(v * v for v in vector)), 4) for vector in vectors],
+        "embed_seconds": round(embed_seconds, 3),
+        "usage": client.get_usage_summary(),
+    }
+    print(json.dumps(report, indent=2))
+    ok = bool(reply) and "<think>" not in reply and all(dim == 4096 for dim in report["embedding_dims"])
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="carp", description="CARP experiments.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -202,6 +228,11 @@ def build_parser() -> argparse.ArgumentParser:
     eval_parser = subparsers.add_parser("eval", help="Run interactive evaluation for one assistant.")
     add_eval_arguments(eval_parser)
     eval_parser.set_defaults(handler=run_eval_command)
+
+    smoke = subparsers.add_parser("smoke", help="One chat and one embedding request against the vLLM servers.")
+    smoke.add_argument("--llm-base-url", default=None)
+    smoke.add_argument("--embedding-base-url", default=None)
+    smoke.set_defaults(handler=run_smoke_command)
 
     prep = subparsers.add_parser("prepare-data", help="Build the committed evaluation/dev scenario files.")
     prep.add_argument("--topdial-test-unseen", type=Path, required=True)
