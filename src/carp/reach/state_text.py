@@ -10,7 +10,6 @@ from ..harness.dataset import (
 )
 from ..harness.prompts import build_demographic_description, build_environment_description
 
-
 MOVIE_OR_MUSIC_PROFILE_KEYS = (
     "Accepted movies",
     "Accepted music",

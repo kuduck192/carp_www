@@ -221,6 +221,30 @@ def run_smoke_command(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def run_import_legacy_command(args: argparse.Namespace) -> int:
+    from .reach.corpus import convert_legacy_pickle
+
+    reports = [
+        convert_legacy_pickle(args.human_pkl, args.out_dir / "topdial_human.jsonl"),
+        convert_legacy_pickle(args.sim_pkl, args.out_dir / "topdial_sim0.jsonl"),
+    ]
+    print(json.dumps(reports, indent=2))
+    return 0
+
+
+def run_embed_corpus_command(args: argparse.Namespace) -> int:
+    from .llm.vllm_client import VllmClient
+    from .reach.embed import embed_corpus
+
+    client = VllmClient(embedding_base_url=args.embedding_base_url, max_retries=5, retry_backoff_seconds=5.0)
+    reports = []
+    for corpus_path in args.corpus:
+        out = args.out_dir / Path(corpus_path).stem
+        reports.append(embed_corpus(corpus_path, out, client=client, workers=args.workers))
+    print(json.dumps(reports, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="carp", description="CARP experiments.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -233,6 +257,19 @@ def build_parser() -> argparse.ArgumentParser:
     smoke.add_argument("--llm-base-url", default=None)
     smoke.add_argument("--embedding-base-url", default=None)
     smoke.set_defaults(handler=run_smoke_command)
+
+    legacy = subparsers.add_parser("import-legacy", help="Reduce legacy trajectory pickles to texts + labels.")
+    legacy.add_argument("--human-pkl", type=Path, required=True)
+    legacy.add_argument("--sim-pkl", type=Path, required=True)
+    legacy.add_argument("--out-dir", type=Path, default=Path("artifacts/corpus"))
+    legacy.set_defaults(handler=run_import_legacy_command)
+
+    embed = subparsers.add_parser("embed-corpus", help="Embed every offline state with the embedding server.")
+    embed.add_argument("--corpus", type=Path, nargs="+", required=True)
+    embed.add_argument("--out-dir", type=Path, default=Path("artifacts/embeddings"))
+    embed.add_argument("--embedding-base-url", default=None)
+    embed.add_argument("--workers", type=int, default=8)
+    embed.set_defaults(handler=run_embed_corpus_command)
 
     prep = subparsers.add_parser("prepare-data", help="Build the committed evaluation/dev scenario files.")
     prep.add_argument("--topdial-test-unseen", type=Path, required=True)
