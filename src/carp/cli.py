@@ -303,10 +303,12 @@ def run_head_report_command(args: argparse.Namespace) -> int:
 
 
 def run_build_graph_command(args: argparse.Namespace) -> int:
+    import pickle
+
     import numpy as np
     import torch
 
-    from .graph.build import build_domain_graphs
+    from .graph.build import build_domain_graphs, observed_transition_node_distances
     from .reach.corpus import load_corpus
     from .reach.head import load_head
     from .reach.train import TrainConfig, build_split
@@ -316,34 +318,50 @@ def run_build_graph_command(args: argparse.Namespace) -> int:
     head = load_head(args.head, device=device)
     train_config = TrainConfig(**payload["train_config"])
 
-    if args.h_edge is not None:
-        h_edge = float(args.h_edge)
-    else:  # Quantile of one-step distances d(s_t, s_{t+1}) over training transitions.
+    if args.h_step is not None:
+        h_step = float(args.h_step)
+    else:  # Median of the one-step distances d(s_t, s_{t+1}) over training transitions.
         train_data, _ = build_split(_corpora_from_args(args), config=train_config, device=device)
         with torch.no_grad():
             encoded = head.encode(train_data.states)
             transitions = train_data.transitions()
             source = torch.as_tensor(train_data.starts[transitions[:, 0]] + transitions[:, 1], device=device)
             one_step = head.distance_encoded(encoded[source], encoded[source + 1]).cpu().numpy()
-        h_edge = float(np.quantile(one_step, args.h_edge_quantile))
+        h_step = float(np.quantile(one_step, args.h_step_quantile))
+        del train_data, encoded
+    cluster_radius = h_step * args.cluster_radius_mult
 
     sim_corpus = load_corpus(args.sim_corpus)
     matrix = np.load(args.embeddings_dir / f"{Path(args.sim_corpus).stem}.npy", mmap_mode="r")
-    outputs = build_domain_graphs(
-        head=head,
-        corpus=sim_corpus,
-        matrix=matrix,
-        h_edge=h_edge,
-        c_step=train_config.c_step,
-        out_dir=args.out_dir,
-        device=str(device),
-        cluster_radius=h_edge * args.cluster_radius_mult,
+
+    def build(h_edge: float, out_dir: Path) -> dict[str, str]:
+        return build_domain_graphs(
+            head=head,
+            corpus=sim_corpus,
+            matrix=matrix,
+            h_edge=h_edge,
+            c_step=train_config.c_step,
+            out_dir=out_dir,
+            device=str(device),
+            cluster_radius=cluster_radius,
+        )
+
+    # Pass 1 fixes the clustering; H_edge is then the quantile of the node distance along observed
+    # transitions between different nodes (pooled over the domain graphs), and pass 2 builds the edges.
+    first_pass = build(h_step, Path(args.out_dir) / "pass1")
+    observed = np.concatenate(
+        [observed_transition_node_distances(pickle.load(open(path, "rb"))) for path in first_pass.values()]
     )
+    h_edge = float(np.quantile(observed, args.edge_quantile))
+    outputs = build(h_edge, Path(args.out_dir))
     report = {
-        "h_edge": h_edge,
-        "h_edge_quantile": args.h_edge_quantile,
-        "cluster_radius": h_edge * args.cluster_radius_mult,
+        "h_step": h_step,
+        "h_step_quantile": args.h_step_quantile,
+        "cluster_radius": cluster_radius,
         "cluster_radius_mult": args.cluster_radius_mult,
+        "h_edge": h_edge,
+        "edge_quantile": args.edge_quantile,
+        "observed_cross_node_transitions": int(observed.size),
         "graphs": outputs,
         "graph_samples": str(Path(args.out_dir) / "graph_samples.pkl"),
     }
@@ -462,10 +480,13 @@ def build_parser() -> argparse.ArgumentParser:
     add_corpus_args(graph)
     graph.add_argument("--head", type=Path, required=True)
     graph.add_argument("--out-dir", type=Path, required=True)
-    graph.add_argument("--h-edge", type=float, default=None, help="Explicit H_edge (otherwise a quantile).")
-    graph.add_argument("--h-edge-quantile", type=float, default=0.5)
+    graph.add_argument("--h-step", type=float, default=None, help="Explicit one-step scale (otherwise a quantile).")
+    graph.add_argument("--h-step-quantile", type=float, default=0.5)
     graph.add_argument(
-        "--cluster-radius-mult", type=float, default=0.5, help="Leader-clustering radius as a multiple of H_edge."
+        "--cluster-radius-mult", type=float, default=1.5, help="Leader-clustering radius as a multiple of H_step."
+    )
+    graph.add_argument(
+        "--edge-quantile", type=float, default=0.9, help="H_edge quantile of node distances along observed transitions."
     )
     graph.set_defaults(handler=run_build_graph_command)
 

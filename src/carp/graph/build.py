@@ -1306,27 +1306,18 @@ def _compute_cluster_prototype_distance_matrix(
         left_batch_size=min(graph_batch_size, max(1, len(prototype_state_indices))),
         right_batch_size=min(prototype_block, max(1, len(prototype_state_indices))),
     )
-    prototype_positions_by_cluster: dict[int, list[int]] = {
-        cluster_id: [] for cluster_id in range(len(cluster_prototype_state_indices))
-    }
-    for prototype_position, cluster_id in enumerate(prototype_cluster_ids.tolist()):
-        prototype_positions_by_cluster[int(cluster_id)].append(int(prototype_position))
-
-    cluster_distance_matrix = np.full(
-        (len(cluster_prototype_state_indices), len(cluster_prototype_state_indices)),
-        np.inf,
-        dtype=np.float32,
+    num_clusters = len(cluster_prototype_state_indices)
+    # Nearest prototype of every target cluster, for each source prototype.
+    per_target = _reduce_prototype_distances_to_clusters(
+        prototype_distances, prototype_cluster_ids, num_clusters=num_clusters
     )
-    for src_cluster_id, src_positions in prototype_positions_by_cluster.items():
-        for tgt_cluster_id, tgt_positions in prototype_positions_by_cluster.items():
-            if src_cluster_id == tgt_cluster_id:
-                continue
-            submatrix = prototype_distances[np.ix_(src_positions, tgt_positions)]
-            per_source_distances = submatrix.min(dim=1).values
-            topk = min(int(distance_topk), int(per_source_distances.numel()))
-            cluster_distance_matrix[src_cluster_id, tgt_cluster_id] = float(
-                torch.topk(per_source_distances, k=topk, largest=False).values.mean().item()
-            )
+    # A cluster contributes at most `distance_topk` prototypes, so the mean of the k = min(distance_topk, n)
+    # smallest per-source minima is the mean over all of the source cluster's prototypes.
+    cluster_ids = torch.as_tensor(prototype_cluster_ids, dtype=torch.long)
+    sums = torch.zeros((num_clusters, num_clusters), dtype=per_target.dtype).index_add_(0, cluster_ids, per_target)
+    counts = torch.bincount(cluster_ids, minlength=num_clusters).to(per_target.dtype)
+    cluster_distance_matrix = (sums / counts[:, None]).numpy().astype(np.float32)
+    np.fill_diagonal(cluster_distance_matrix, np.inf)
     return cluster_distance_matrix
 
 
@@ -3173,6 +3164,25 @@ def build_domain_graphs(
         outputs[domain] = str(output_pkl)
     write_runtime_samples(corpus, matrix, out_dir / "graph_samples.pkl")
     return outputs
+
+
+def observed_transition_node_distances(graph_dump: dict[str, Any]) -> np.ndarray:
+    """Node distance D(u, v) for each observed transition s_t in u -> s_{t+1} in v with u != v."""
+    node_ids = [str(node_id) for node_id in graph_dump["planning_node_ids"]]
+    position = {node_id: idx for idx, node_id in enumerate(node_ids)}
+    distances = np.asarray(graph_dump["planning_prototype_distance_matrix"], dtype=np.float64)
+    by_dialogue: dict[str, list[dict[str, Any]]] = {}
+    for state in graph_dump["state_index"]:
+        by_dialogue.setdefault(str(state["dialogue_id"]), []).append(state)
+    values = []
+    for states in by_dialogue.values():
+        states.sort(key=lambda state: int(state["t"]))
+        for current, following in zip(states, states[1:], strict=False):
+            source = position.get(str(current.get("cluster_node_id")))
+            target = position.get(str(following.get("cluster_node_id")))
+            if source is not None and target is not None and source != target:
+                values.append(distances[source, target])
+    return np.asarray(values, dtype=np.float64)
 
 
 def write_runtime_samples(corpus: list[dict[str, Any]], matrix: np.ndarray, path: Path) -> None:
