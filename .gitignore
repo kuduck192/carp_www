@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Large or machine-specific outputs
+artifacts/
+runs/
+*.pkl
+*.npy
+*.pt
+
+# Local configuration and secrets
+configs/local*.yaml
+.env
+
+# Machine-specific H100 paths
+scripts/h100/env.sh

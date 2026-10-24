@@ -1,0 +1,26 @@
+{
+  "topdial_test": {
+    "source": "dialogue_test_unseen.jsonl",
+    "count": 200,
+    "ids_sha256": "aa2abecea08162ee4a3e2bf0c0d847308f7fbbe42ebb6d925ab54fd0d2adb107"
+  },
+  "topdial_difftod": {
+    "source": "topdial_difftod_sedd_generation.json",
+    "count": 200
+  },
+  "durecdial_test": {
+    "source": "dialogue_test.jsonl",
+    "count": 200,
+    "ids_sha256": "8b03f5e4822c179a20295390c0581349f29c642cf988642df3fc58a4626246b9"
+  },
+  "durecdial_difftod": {
+    "source": "durecdial_generation.jsonl",
+    "count": 200
+  },
+  "topdial_dev": {
+    "source": "dialogue_dev.jsonl",
+    "unseen_target_pool": 464,
+    "count": 200,
+    "ids_sha256": "81c4ce5c2034b82314d1ff0b1a5ba4ec8ad7f00793f2b0f6a02697d2d1840d7d"
+  }
+}

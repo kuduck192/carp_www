@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "carp"
+version = "0.1.0"
+description = "CARP: Coverage-Aware Reachability Planning for target-driven conversational recommendation"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "httpx>=0.27",
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.3"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+carp = "carp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/carp"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Verbatim ports of the legacy harness (kept byte-identical; golden tests guard the prompts).
+"src/carp/harness/*.py" = ["I001", "F841"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
