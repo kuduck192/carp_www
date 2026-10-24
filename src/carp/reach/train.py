@@ -287,6 +287,37 @@ def diagnostics(head: MRNHead, data: TrajectoryData, rng: np.random.Generator, m
 
 
 @torch.no_grad()
+def coverage_diagnostics(
+    head: MRNHead,
+    bank: TrajectoryData,
+    queries: TrajectoryData,
+    *,
+    max_queries: int = 4000,
+    seed: int = 0,
+) -> dict[str, float]:
+    """Nearest-neighbour distance d_1 from held-out states to states of other (training) dialogues.
+
+    Retrieval direction (live -> stored). A head that separates dialogues instead of progress pushes
+    d_1 far above the one-step scale, which would leave every unseen state off the map.
+    """
+    rng = np.random.default_rng(seed)
+    count = min(max_queries, queries.states.shape[0])
+    picked = torch.as_tensor(rng.choice(queries.states.shape[0], size=count, replace=False), device=queries.states.device)
+    bank_latents = head.encode(bank.states)
+    nearest = torch.cat(
+        [head.pairwise_encoded(chunk, bank_latents).amin(dim=1) for chunk in head.encode(queries.states[picked]).split(256)]
+    ).cpu().numpy()
+    one_step = diagnostics(head, queries, np.random.default_rng(seed))["one_step_median"]
+    return {
+        "d1_median": float(np.median(nearest)),
+        "d1_q10": float(np.quantile(nearest, 0.1)),
+        "d1_q90": float(np.quantile(nearest, 0.9)),
+        "d1_le_one_step": float(np.mean(nearest <= one_step)),
+        "d1_le_1.5_one_step": float(np.mean(nearest <= 1.5 * one_step)),
+    }
+
+
+@torch.no_grad()
 def validation_loss(head: MRNHead, target_head: MRNHead, data: TrajectoryData, config: TrainConfig) -> dict[str, float]:
     rng = np.random.default_rng(config.seed + 10_000)
     transitions = data.transitions()

@@ -274,6 +274,34 @@ def run_train_head_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_head_report_command(args: argparse.Namespace) -> int:
+    import torch
+
+    from .reach.head import load_head
+    from .reach.train import TrainConfig, build_split, coverage_diagnostics
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    corpora = _corpora_from_args(args)
+    rows, splits = [], {}
+    for head_path in args.heads:
+        payload = torch.load(head_path, map_location=device, weights_only=False)
+        config = TrainConfig(**payload["train_config"])
+        split_key = (config.dataset_seed, config.val_ratio)
+        if split_key not in splits:
+            splits[split_key] = build_split(corpora, config=config, device=device)
+        train_data, val_data = splits[split_key]
+        summary_path = Path(head_path).parent / "train_summary.json"
+        best = json.loads(summary_path.read_text(encoding="utf-8"))["best"] if summary_path.exists() else {}
+        row = {"head": str(head_path), "margin": config.margin, "hinge_weight": config.hinge_weight, **best}
+        row.update(coverage_diagnostics(load_head(head_path, device=device), train_data, val_data))
+        rows.append(row)
+        print(json.dumps(row), flush=True)
+    if args.out is not None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 def run_build_graph_command(args: argparse.Namespace) -> int:
     import numpy as np
     import torch
@@ -420,6 +448,12 @@ def build_parser() -> argparse.ArgumentParser:
     train.add_argument("--batch-size", type=int, default=1024)
     train.add_argument("--seed", type=int, default=0)
     train.set_defaults(handler=run_train_head_command)
+
+    head_report = subparsers.add_parser("head-report", help="Held-out diagnostics, incl. d_1 coverage, per head.")
+    add_corpus_args(head_report)
+    head_report.add_argument("--heads", type=Path, nargs="+", required=True)
+    head_report.add_argument("--out", type=Path, default=None)
+    head_report.set_defaults(handler=run_head_report_command)
 
     graph = subparsers.add_parser("build-graph", help="Build one planning graph per domain from the sim corpus.")
     add_corpus_args(graph)

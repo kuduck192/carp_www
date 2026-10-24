@@ -10,6 +10,7 @@ from carp.reach.train import (  # noqa: E402
     TrainConfig,
     TrajectoryData,
     bellman_targets,
+    coverage_diagnostics,
     ema_update,
     failed_terminal_pairs,
     sample_goals,
@@ -142,3 +143,15 @@ def test_training_learns_step_scale(tmp_path):
     assert 0.5 < best["one_step_median"] < 1.5
     assert best["spearman_distance_gap"] > 0.5
     assert (tmp_path / "head.pt").exists()
+
+
+def test_coverage_diagnostics_distinguishes_near_and_far_banks():
+    head = make_head()
+    queries = chain_data(seed=1)
+    near = TrajectoryData(queries.states + 1e-4, queries.starts, queries.lengths, queries.labels, queries.dialogue_ids)
+    far = TrajectoryData(queries.states * 50.0, queries.starts, queries.lengths, queries.labels, queries.dialogue_ids)
+    close = coverage_diagnostics(head, near, queries, max_queries=20)
+    distant = coverage_diagnostics(head, far, queries, max_queries=20)
+    assert close["d1_median"] < 1e-2 and close["d1_le_one_step"] == 1.0
+    assert distant["d1_median"] > close["d1_median"]
+    assert 0.0 <= distant["d1_le_one_step"] <= distant["d1_le_1.5_one_step"] <= 1.0
