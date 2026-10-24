@@ -17,6 +17,10 @@ if [[ -n "${CARP_CUDA_HOME:-}" ]]; then
   export CUDA_HOME="$CARP_CUDA_HOME" PATH="$CARP_CUDA_HOME/bin:$PATH"
 fi
 export FLASHINFER_WORKSPACE_BASE="$CARP_ARTIFACTS/kernel-cache"
+# CARP_BATCH_INVARIANT=1: batch-invariant kernels, so greedy outputs do not depend on what else is batched.
+if [[ "${CARP_BATCH_INVARIANT:-0}" == "1" ]]; then
+  export VLLM_BATCH_INVARIANT=1
+fi
 
 CUDA_VISIBLE_DEVICES=0 "$CARP_PYTHON" -m vllm.entrypoints.openai.api_server \
   --model "$CARP_GEN_MODEL_PATH" --served-model-name "$CARP_GENERATION_MODEL" \
