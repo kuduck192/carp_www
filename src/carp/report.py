@@ -29,11 +29,14 @@ def run_record(run_dir: Path) -> dict[str, Any]:
         if isinstance(flags, list):
             ood_turns += sum(bool(flag) for flag in flags)
             total_turns += len(flags)
+    config_path = run_dir / "config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
     return {
         "run_dir": str(run_dir),
         "summary": summary,
         "scenario_ids": sorted(str(result["scenario_id"]) for result in results),
         "ood_turn_rate": (ood_turns / total_turns) if total_turns else None,
+        "dataset_file": Path(str(config.get("dataset_path") or "")).name or None,
     }
 
 
@@ -46,8 +49,9 @@ def collect_runs(runs_root: Path) -> dict[str, dict[str, dict[str, Any]]]:
     return runs
 
 
-def expected_ids(dataset: str, repo_root: Path) -> list[str] | None:
-    relative = EVAL_FILES.get(dataset)
+def expected_ids(dataset: str, repo_root: Path, dataset_file: str | None = None) -> list[str] | None:
+    """Scenario IDs of the committed eval file the run used (by name), else the dataset's test file."""
+    relative = f"data/eval/{dataset_file}" if dataset_file else EVAL_FILES.get(dataset)
     if relative is None or not (repo_root / relative).exists():
         return None
     return sorted(str(row["id"]) for row in read_jsonl(repo_root / relative))
@@ -78,7 +82,6 @@ def render_report(runs: dict[str, dict[str, dict[str, Any]]], *, repo_root: Path
     lines.append("")
 
     for dataset in datasets:
-        ids = expected_ids(dataset, repo_root)
         lines += [f"## {dataset} by domain", ""]
         lines.append("| Method | " + " | ".join(DOMAINS) + " | errors | OOD turns | ids match |")
         lines.append("|---|" + "---|" * (len(DOMAINS) + 3))
@@ -93,6 +96,7 @@ def render_report(runs: dict[str, dict[str, dict[str, Any]]], *, repo_root: Path
                 for d in DOMAINS
             ]
             ood = record["ood_turn_rate"]
+            ids = expected_ids(dataset, repo_root, record.get("dataset_file"))
             ids_match = None if ids is None else record["scenario_ids"] == ids
             cells += [
                 str(summary.get("error_count", 0)),

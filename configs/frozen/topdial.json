@@ -1,0 +1,42 @@
+{
+  "h_step": 1.0587608814239502,
+  "cluster_radius": 1.5881413221359253,
+  "h_edge": 1.664379906654358,
+  "h_cover": 1.0587608814239502,
+  "h_cover_over_h_step": 1.0,
+  "selected_by": "best development SR; ties -> lower OOD turn rate, then smaller H_cover",
+  "development_runs": [
+    {
+      "run_dir": "/mnt/data/duclm3/carp_www/artifacts/runs/dev200/topdial/carp_full_hc0.5",
+      "h_cover": 0.5293804407119751,
+      "success_rate": 0.64,
+      "average_turns": 5.995,
+      "error_count": 0,
+      "ood_turn_rate": 0.992992992992993
+    },
+    {
+      "run_dir": "/mnt/data/duclm3/carp_www/artifacts/runs/dev200/topdial/carp_full_hc0.75",
+      "h_cover": 0.7940706610679626,
+      "success_rate": 0.645,
+      "average_turns": 5.82,
+      "error_count": 0,
+      "ood_turn_rate": 0.8495850622406639
+    },
+    {
+      "run_dir": "/mnt/data/duclm3/carp_www/artifacts/runs/dev200/topdial/carp_full_hc1.0",
+      "h_cover": 1.0587608814239502,
+      "success_rate": 0.655,
+      "average_turns": 5.845,
+      "error_count": 0,
+      "ood_turn_rate": 0.4891640866873065
+    },
+    {
+      "run_dir": "/mnt/data/duclm3/carp_www/artifacts/runs/dev200/topdial/carp_full_hc1.5",
+      "h_cover": 1.5881413221359253,
+      "success_rate": 0.52,
+      "average_turns": 6.47,
+      "error_count": 0,
+      "ood_turn_rate": 0.113345521023766
+    }
+  ]
+}
