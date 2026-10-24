@@ -70,7 +70,8 @@ class MRNHead(nn.Module):
         rows = []
         for start in range(0, sources.shape[0], block):
             chunk = sources[start : start + block]
-            sym = torch.cdist(chunk[:, :m], phi_t) / math.sqrt(m)
+            # Exact differences (no |a|^2 + |b|^2 - 2ab shortcut) so that d(s, s) == 0.
+            sym = torch.cdist(chunk[:, :m], phi_t, compute_mode="donot_use_mm_for_euclid_dist") / math.sqrt(m)
             asym = torch.relu((chunk[:, None, m:] - psi_t[None, :, :]).amax(dim=-1))
             rows.append(sym + asym)
         return torch.cat(rows, dim=0)

@@ -245,6 +245,101 @@ def run_embed_corpus_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _corpora_from_args(args: argparse.Namespace):
+    from .reach.train import load_corpora
+
+    corpus_paths = [args.human_corpus, args.sim_corpus]
+    embedding_paths = [args.embeddings_dir / f"{Path(path).stem}.npy" for path in corpus_paths]
+    return load_corpora(corpus_paths, embedding_paths)
+
+
+def run_train_head_command(args: argparse.Namespace) -> int:
+    import torch
+
+    from .reach.train import TrainConfig, train_head
+
+    config = TrainConfig(
+        margin=args.margin,
+        hinge_weight=args.hinge_weight,
+        gamma=args.gamma,
+        c_step=args.c_step,
+        epochs=args.epochs,
+        seed=args.seed,
+        lr=args.lr,
+        batch_size=args.batch_size,
+    )
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    summary = train_head(_corpora_from_args(args), config, out_dir=args.out_dir, device=device)
+    print(json.dumps({"best": summary["best"], "train_dialogues": summary["train_dialogues"]}, indent=2))
+    return 0
+
+
+def run_build_graph_command(args: argparse.Namespace) -> int:
+    import numpy as np
+    import torch
+
+    from .graph.build import build_domain_graphs
+    from .reach.corpus import load_corpus
+    from .reach.head import load_head
+    from .reach.train import TrainConfig, build_split
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    payload = torch.load(args.head, map_location=device, weights_only=False)
+    head = load_head(args.head, device=device)
+    train_config = TrainConfig(**payload["train_config"])
+
+    if args.h_edge is not None:
+        h_edge = float(args.h_edge)
+    else:  # Quantile of one-step distances d(s_t, s_{t+1}) over training transitions.
+        train_data, _ = build_split(_corpora_from_args(args), config=train_config, device=device)
+        with torch.no_grad():
+            encoded = head.encode(train_data.states)
+            transitions = train_data.transitions()
+            source = torch.as_tensor(train_data.starts[transitions[:, 0]] + transitions[:, 1], device=device)
+            one_step = head.distance_encoded(encoded[source], encoded[source + 1]).cpu().numpy()
+        h_edge = float(np.quantile(one_step, args.h_edge_quantile))
+
+    sim_corpus = load_corpus(args.sim_corpus)
+    matrix = np.load(args.embeddings_dir / f"{Path(args.sim_corpus).stem}.npy", mmap_mode="r")
+    outputs = build_domain_graphs(
+        head=head,
+        corpus=sim_corpus,
+        matrix=matrix,
+        h_edge=h_edge,
+        c_step=train_config.c_step,
+        out_dir=args.out_dir,
+        device=str(device),
+    )
+    report = {"h_edge": h_edge, "h_edge_quantile": args.h_edge_quantile, "graphs": outputs}
+    (Path(args.out_dir) / "thresholds.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+def run_annotate_command(args: argparse.Namespace) -> int:
+    from .graph.annotate import run_annotation
+
+    reports = {}
+    for graph_pkl in sorted(Path(args.graph_dir).glob("carp_graph_*.pkl")):
+        domain = graph_pkl.stem.removeprefix("carp_graph_")
+        result = run_annotation(
+            graph_pkl,
+            output_dir=args.out_dir / domain,
+            model_name=args.model,
+            thinking_level="none",
+            top_k=5,
+            request_shard_size=5,
+            dijkstra_sample_size=5,
+            local_request_max_retries=40,
+            local_request_retry_backoff_seconds=10.0,
+            verbose=False,
+        )
+        reports[domain] = {key: result["validation"].get(key) for key in ("node_annotation_count", "path_guidance_count")}
+        print(json.dumps({domain: reports[domain]}), flush=True)
+    print(json.dumps(reports, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="carp", description="CARP experiments.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -270,6 +365,38 @@ def build_parser() -> argparse.ArgumentParser:
     embed.add_argument("--embedding-base-url", default=None)
     embed.add_argument("--workers", type=int, default=8)
     embed.set_defaults(handler=run_embed_corpus_command)
+
+    def add_corpus_args(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument("--human-corpus", type=Path, default=Path("artifacts/corpus/topdial_human.jsonl"))
+        sub.add_argument("--sim-corpus", type=Path, default=Path("artifacts/corpus/topdial_sim0.jsonl"))
+        sub.add_argument("--embeddings-dir", type=Path, default=Path("artifacts/embeddings"))
+
+    train = subparsers.add_parser("train-head", help="Train the MRN reachability head.")
+    add_corpus_args(train)
+    train.add_argument("--out-dir", type=Path, required=True)
+    train.add_argument("--margin", type=float, default=3.0)
+    train.add_argument("--hinge-weight", type=float, default=0.1)
+    train.add_argument("--gamma", type=float, default=1.0)
+    train.add_argument("--c-step", type=float, default=1.0)
+    train.add_argument("--epochs", type=int, default=300)
+    train.add_argument("--lr", type=float, default=3e-4)
+    train.add_argument("--batch-size", type=int, default=1024)
+    train.add_argument("--seed", type=int, default=0)
+    train.set_defaults(handler=run_train_head_command)
+
+    graph = subparsers.add_parser("build-graph", help="Build one planning graph per domain from the sim corpus.")
+    add_corpus_args(graph)
+    graph.add_argument("--head", type=Path, required=True)
+    graph.add_argument("--out-dir", type=Path, required=True)
+    graph.add_argument("--h-edge", type=float, default=None, help="Explicit H_edge (otherwise a quantile).")
+    graph.add_argument("--h-edge-quantile", type=float, default=0.5)
+    graph.set_defaults(handler=run_build_graph_command)
+
+    ann = subparsers.add_parser("annotate", help="Annotate graph nodes and goal paths into guidance.")
+    ann.add_argument("--graph-dir", type=Path, required=True)
+    ann.add_argument("--out-dir", type=Path, required=True)
+    ann.add_argument("--model", default=None)
+    ann.set_defaults(handler=run_annotate_command)
 
     prep = subparsers.add_parser("prepare-data", help="Build the committed evaluation/dev scenario files.")
     prep.add_argument("--topdial-test-unseen", type=Path, required=True)

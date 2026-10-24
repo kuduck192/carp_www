@@ -35,6 +35,9 @@ select = ["E4", "E7", "E9", "F", "I", "B"]
 [tool.ruff.lint.per-file-ignores]
 # Verbatim ports of the legacy harness (kept byte-identical; golden tests guard the prompts).
 "src/carp/harness/*.py" = ["I001", "F841"]
+"src/carp/graph/build.py" = ["I001", "F401", "F841", "B905"]
+"src/carp/graph/annotate.py" = ["I001", "F401", "B905"]
+"src/carp/graph/view.py" = ["I001", "B007"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
