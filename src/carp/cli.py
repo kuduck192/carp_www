@@ -449,9 +449,11 @@ def run_freeze_h_cover_command(args: argparse.Namespace) -> int:
     thresholds = json.loads(args.thresholds.read_text(encoding="utf-8"))
     best, candidates = select_h_cover(args.runs)
     frozen = {
+        "h_step": float(thresholds["h_step"]),
+        "cluster_radius": float(thresholds["cluster_radius"]),
         "h_edge": float(thresholds["h_edge"]),
         "h_cover": best["h_cover"],
-        "h_cover_over_h_edge": best["h_cover"] / float(thresholds["h_edge"]),
+        "h_cover_over_h_step": best["h_cover"] / float(thresholds["h_step"]),
         "selected_by": "best development SR; ties -> lower OOD turn rate, then smaller H_cover",
         "development_runs": candidates,
     }
