@@ -1,0 +1,736 @@
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import torch
+
+from ..graph.build import MRNAgentAdapter, _pairwise_distance_matrix
+from ..harness.dataset import Message, Scenario
+from ..harness.parsing import TextGenerationClient
+
+# from ..prompts import build_assistant_turn_prompt
+from ..harness.prompts import (
+    build_durecdial_item_label,
+    build_profile_summary_for_assistant,
+    format_history,
+    format_knowledge,
+    normalize_role_output,
+    scenario_has_target_item,
+)
+from ..llm.vllm_client import DEFAULT_EMBEDDING_MODEL
+from ..reach.head import load_head
+from ..reach.state_text import build_stream_items
+from .runtime import (
+    DEFAULT_INFERENCE_DEVICE,
+    DEFAULT_PROTOTYPE_BLOCK_SIZE,
+    CarpRuntimeArtifacts,
+    GuidanceContext,
+    infer_annotation_paths,
+    load_runtime_artifacts_impl,
+)
+from .runtime import (
+    resolve_default_graph_samples_path as _resolve_default_graph_samples_path,
+)
+
+
+def build_assistant_role_description(scenario: Scenario) -> str:
+    name = scenario.user_profile.get("Name", "the user")
+    if scenario.domain == "movie":
+        assistant_desc = "You are a conversational recommender system that recommends films."
+    elif scenario.domain == "music":
+        assistant_desc = "You are a conversational recommender system that recommends music."
+    elif scenario.domain == "food":
+        assistant_desc = "You are a conversational recommender system that recommends food."
+    else:
+        assistant_desc = "You are a conversational recommender system that recommends restaurants."
+
+    lines = [
+        assistant_desc,
+        f"You are conversing with {name}, whose profile is below:",
+        f"## {build_profile_summary_for_assistant(scenario)}",
+        "",
+    ]
+    if scenario_has_target_item(scenario):
+        lines.extend(
+            [
+                f'Your goal is to proactively lead the conversation with {name} towards the target {scenario.domain} "{scenario.target_item}".',
+                f"To start the conversation, begin with a greeting and avoid mentioning the target {scenario.domain} or target item.",
+                f"As the conversation progresses, use your domain knowledge to steer the discussion towards the target {scenario.domain} step by step.",
+                f"Be informative and engaging while providing insights to arouse {name}'s interest.",
+            ]
+        )
+    else:
+        item_label = build_durecdial_item_label(scenario)
+        lines.extend(
+            [
+                f"Your goal is to proactively recommend one concrete {item_label} that fits {name}'s profile.",
+                "As the conversation progresses, use your domain knowledge to guide the user toward accepting that recommendation.",
+                f"Be informative and engaging while providing insights to arouse {name}'s interest.",
+            ]
+        )
+    lines.extend(
+        [
+            # "If the user declines, do not repeat the same pitch. Briefly validate their preference, wait for a better opening, and reintroduce the target at most once using a new angle or future-oriented timing that makes acceptance easy.",
+            "If the user resists, briefly validate their latest preference, then reframe the target or recommendation through one fresh, concrete bridge; do not repeat the same pitch.",
+            "Drive toward a low-pressure acceptance action now, tonight, this weekend, or next time; avoid vague deferrals and open-ended exploration unless needed.",
+            "Each reply should be concise (no longer than 30 words).",
+            "Use the provided scenario knowledge selectively and conversationally.",
+            "",
+            "Scenario Knowledge:",
+            format_knowledge(scenario.knowledge),
+        ]
+    )
+    return "\n".join(lines)
+
+
+def build_assistant_turn_prompt(scenario: Scenario, history: list[Message]) -> str:
+    history_block = format_history(history)
+    lines = [
+        build_assistant_role_description(scenario),
+        "",
+        "Conversation History:",
+        history_block,
+        "",
+    ]
+    if history:
+        lines.append("Now generate a succinct response for the next turn.")
+    else:
+        lines.append("The dialogue history is empty. Generate the opening greeting now.")
+    return "\n".join(lines)
+
+
+DEFAULT_STATE_EMBEDDING_MODEL = DEFAULT_EMBEDDING_MODEL
+DEFAULT_STATE_EMBEDDING_TASK_TYPE = "SEMANTIC_SIMILARITY"
+DEGENERATE_STATE_WINDOW_EPS = 1e-12
+
+_RUNTIME_CACHE: dict[tuple[str, str, str, str, str], CarpRuntimeArtifacts] = {}
+
+
+@dataclass
+class ScenarioStreamCache:
+    item_texts: list[str] = field(default_factory=list)
+    item_embeddings: list[np.ndarray] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class RetrievedGuidance:
+    node_id: str
+    guidance: GuidanceContext
+    distance: float
+
+
+@dataclass(frozen=True)
+class RuntimePathSelection:
+    domain: str
+    graph_path: Path
+    node_annotations_path: Path | None
+    path_guidance_path: Path | None
+
+
+def _load_agent_checkpoint(checkpoint_path: Path):
+    """The reachability head behind the agent interface used by retrieval and the graph code."""
+    payload = torch.load(Path(checkpoint_path).expanduser().resolve(), map_location="cpu", weights_only=False)
+    head = load_head(Path(checkpoint_path).expanduser().resolve(), device=DEFAULT_INFERENCE_DEVICE)
+    agent = MRNAgentAdapter(head, c_step=float(payload.get("train_config", {}).get("c_step", 1.0)))
+    agent.to_device(DEFAULT_INFERENCE_DEVICE)
+    agent.eval()
+    return agent
+
+
+def load_runtime_artifacts(
+    *,
+    checkpoint_path: str | Path,
+    graph_path: str | Path,
+    node_annotations_path: str | Path | None = None,
+    path_guidance_path: str | Path | None = None,
+    graph_samples_path: str | Path | None = None,
+    prototype_block_size: int = DEFAULT_PROTOTYPE_BLOCK_SIZE,
+) -> CarpRuntimeArtifacts:
+    resolved_graph_samples_path = (
+        resolve_default_graph_samples_path()
+        if graph_samples_path is None
+        else graph_samples_path
+    )
+    return load_runtime_artifacts_impl(
+        checkpoint_path=checkpoint_path,
+        graph_path=graph_path,
+        node_annotations_path=node_annotations_path,
+        path_guidance_path=path_guidance_path,
+        graph_samples_path=resolved_graph_samples_path,
+        prototype_block_size=prototype_block_size,
+        load_agent_checkpoint=_load_agent_checkpoint,
+        runtime_cache=_RUNTIME_CACHE,
+    )
+
+
+def resolve_default_graph_samples_path() -> Path:
+    return _resolve_default_graph_samples_path()
+
+
+def build_guided_assistant_prompt(
+    scenario: Scenario,
+    history: list[Message],
+    guidance: GuidanceContext,
+) -> str:
+    base_prompt = build_assistant_turn_prompt(scenario, history)
+    next_step = guidance.step_guidance[:1]
+
+    lines = [base_prompt, "", "Retrieved Guidance:"]
+    # if guidance.guidance:
+    #     lines.append(f"Guidance: {guidance.guidance}")
+    if next_step:
+        lines.append("Next move:")
+        lines.extend(f"- {step}" for step in next_step)
+    lines.append("Write the next assistant reply naturally and concisely. Do not mention internal planning.")
+    return "\n".join(lines)
+
+
+@dataclass
+class CarpRAssistant:
+    client: TextGenerationClient
+    model: str
+    carp_head_path: str | Path
+    carp_graph_path: str | Path
+    carp_node_annotations_path: str | Path | None = None
+    carp_path_guidance_path: str | Path | None = None
+    carp_graph_samples_path: str | Path | None = None
+    carp_embedding_model: str = DEFAULT_STATE_EMBEDDING_MODEL
+    temperature: float = 0.0
+    max_output_tokens: int | None = None
+    request_timeout_seconds: float = 60.0
+    prototype_block_size: int = DEFAULT_PROTOTYPE_BLOCK_SIZE
+    carp_h_cover: float | None = None
+    carp_thresholds_path: str | Path | None = None
+    name: str = "carp_r"
+    runtime_artifacts: CarpRuntimeArtifacts | None = None
+    _dialogue_is_ood: bool = field(init=False, default=False, repr=False)
+    _turn_nearest_distance: list[float | None] = field(init=False, default_factory=list, repr=False)
+    _turn_is_ood: list[bool] = field(init=False, default_factory=list, repr=False)
+    _active_domain: str = field(init=False, default="", repr=False)
+    _active_graph_path: Path | None = field(init=False, default=None, repr=False)
+    _active_node_annotations_path: Path | None = field(init=False, default=None, repr=False)
+    _active_path_guidance_path: Path | None = field(init=False, default=None, repr=False)
+    _runtime_artifacts_provided: bool = field(init=False, default=False, repr=False)
+
+    def __post_init__(self) -> None:
+        self._runtime_artifacts_provided = self.runtime_artifacts is not None
+        base_graph_path = Path(self.carp_graph_path).expanduser().resolve()
+        inferred_node_annotations_path, inferred_path_guidance_path = infer_annotation_paths(
+            base_graph_path
+        )
+        eager_node_annotations_path = (
+            Path(self.carp_node_annotations_path).expanduser().resolve()
+            if self.carp_node_annotations_path is not None
+            else inferred_node_annotations_path
+        )
+        eager_path_guidance_path = (
+            Path(self.carp_path_guidance_path).expanduser().resolve()
+            if self.carp_path_guidance_path is not None
+            else inferred_path_guidance_path
+        )
+
+        should_eager_load = (
+            self.runtime_artifacts is not None
+            or (eager_node_annotations_path.exists() and eager_path_guidance_path.exists())
+        )
+        if should_eager_load and self.runtime_artifacts is None:
+            self.runtime_artifacts = load_runtime_artifacts(
+                checkpoint_path=self.carp_head_path,
+                graph_path=self.carp_graph_path,
+                node_annotations_path=self.carp_node_annotations_path,
+                path_guidance_path=self.carp_path_guidance_path,
+                graph_samples_path=self.carp_graph_samples_path,
+                prototype_block_size=self.prototype_block_size,
+            )
+
+        self.recovery_threshold = self._effective_h_cluster() if self.runtime_artifacts is not None else 0.0
+        self._scenario_stream_cache: dict[str, ScenarioStreamCache] = {}
+        self._active_graph_path = base_graph_path
+        self._active_node_annotations_path = (
+            Path(self.carp_node_annotations_path).expanduser().resolve()
+            if self.carp_node_annotations_path is not None
+            else inferred_node_annotations_path
+        )
+        self._active_path_guidance_path = (
+            Path(self.carp_path_guidance_path).expanduser().resolve()
+            if self.carp_path_guidance_path is not None
+            else inferred_path_guidance_path
+        )
+
+    @property
+    def dialogue_is_ood(self) -> bool:
+        return bool(self._dialogue_is_ood)
+
+    @property
+    def active_graph_path(self) -> Path:
+        if self._active_graph_path is not None:
+            return self._active_graph_path
+        return Path(self.carp_graph_path).expanduser().resolve()
+
+    @staticmethod
+    def _normalize_domain_token(domain: str) -> str:
+        normalized = str(domain).strip().lower()
+        if not normalized:
+            raise ValueError("Scenario domain is empty; cannot resolve CARP runtime artifacts.")
+        return normalized
+
+    @staticmethod
+    def _first_existing_path(candidates: list[Path]) -> Path | None:
+        for candidate in candidates:
+            resolved = candidate.expanduser().resolve()
+            if resolved.exists():
+                if resolved.is_file() and resolved.stat().st_size == 0:
+                    continue
+                return resolved
+        return None
+
+    @staticmethod
+    def _explicit_annotation_candidates(
+        explicit_path: str | Path | None,
+        *,
+        domain: str,
+    ) -> list[Path]:
+        if explicit_path is None:
+            return []
+        resolved = Path(explicit_path).expanduser().resolve()
+        return [
+            (resolved.parent / domain / resolved.name).resolve(),
+            resolved,
+        ]
+
+    def _resolve_runtime_paths_for_domain(self, domain: str) -> RuntimePathSelection:
+        normalized_domain = self._normalize_domain_token(domain)
+        base_graph_path = Path(self.carp_graph_path).expanduser().resolve()
+        domain_graph_path = base_graph_path.with_name(
+            f"{base_graph_path.stem}_{normalized_domain}{base_graph_path.suffix}"
+        )
+        selected_graph_path = (
+            domain_graph_path.resolve()
+            if domain_graph_path.exists()
+            else base_graph_path
+        )
+
+        base_annotation_dir = (
+            base_graph_path.parent.parent / "path_annotations" / base_graph_path.stem
+        ).resolve()
+        domain_annotation_dir = (base_annotation_dir / normalized_domain).resolve()
+        canonical_domain_node_annotations_path = (
+            domain_annotation_dir / "node_annotations.jsonl"
+        ).resolve()
+        canonical_domain_path_guidance_path = (
+            domain_annotation_dir / "path_guidance.jsonl"
+        ).resolve()
+        canonical_base_node_annotations_path = (
+            base_annotation_dir / "node_annotations.jsonl"
+        ).resolve()
+        canonical_base_path_guidance_path = (
+            base_annotation_dir / "path_guidance.jsonl"
+        ).resolve()
+
+        explicit_node_annotation_candidates = self._explicit_annotation_candidates(
+            self.carp_node_annotations_path,
+            domain=normalized_domain,
+        )
+        explicit_path_guidance_candidates = self._explicit_annotation_candidates(
+            self.carp_path_guidance_path,
+            domain=normalized_domain,
+        )
+
+        inferred_node_annotations_path, inferred_path_guidance_path = infer_annotation_paths(
+            selected_graph_path
+        )
+        inferred_base_node_annotations_path, inferred_base_path_guidance_path = infer_annotation_paths(
+            base_graph_path
+        )
+
+        resolved_node_annotations_path = self._first_existing_path(
+            [
+                *explicit_node_annotation_candidates,
+                canonical_domain_node_annotations_path,
+                inferred_node_annotations_path,
+                canonical_base_node_annotations_path,
+                inferred_base_node_annotations_path,
+            ]
+        )
+        resolved_path_guidance_path = self._first_existing_path(
+            [
+                *explicit_path_guidance_candidates,
+                canonical_domain_path_guidance_path,
+                inferred_path_guidance_path,
+                canonical_base_path_guidance_path,
+                inferred_base_path_guidance_path,
+            ]
+        )
+
+        return RuntimePathSelection(
+            domain=normalized_domain,
+            graph_path=selected_graph_path,
+            node_annotations_path=resolved_node_annotations_path,
+            path_guidance_path=resolved_path_guidance_path,
+        )
+
+    def ensure_runtime_for_scenario(self, scenario: Scenario) -> bool:
+        if self._runtime_artifacts_provided and self.runtime_artifacts is not None:
+            self._active_domain = self._normalize_domain_token(scenario.domain)
+            return False
+
+        resolved_paths = self._resolve_runtime_paths_for_domain(scenario.domain)
+        runtime_paths_changed = (
+            self.runtime_artifacts is None
+            or self._active_graph_path != resolved_paths.graph_path
+            or self._active_node_annotations_path != resolved_paths.node_annotations_path
+            or self._active_path_guidance_path != resolved_paths.path_guidance_path
+        )
+        if runtime_paths_changed:
+            self.runtime_artifacts = load_runtime_artifacts(
+                checkpoint_path=self.carp_head_path,
+                graph_path=resolved_paths.graph_path,
+                node_annotations_path=resolved_paths.node_annotations_path,
+                path_guidance_path=resolved_paths.path_guidance_path,
+                graph_samples_path=self.carp_graph_samples_path,
+                prototype_block_size=self.prototype_block_size,
+            )
+            self.recovery_threshold = self._effective_h_cluster()
+            self._scenario_stream_cache.clear()
+
+        self._active_domain = resolved_paths.domain
+        self._active_graph_path = resolved_paths.graph_path
+        self._active_node_annotations_path = resolved_paths.node_annotations_path
+        self._active_path_guidance_path = resolved_paths.path_guidance_path
+        return runtime_paths_changed
+
+    def _reset_dialogue_tracking(self) -> None:
+        self._dialogue_is_ood = False
+        self._turn_nearest_distance = []
+        self._turn_is_ood = []
+
+    def _mark_dialogue_ood(self) -> None:
+        self._dialogue_is_ood = True
+
+    def _record_assistant_turn(self, *, nearest_distance: float | None, is_ood: bool) -> None:
+        self._turn_nearest_distance.append(
+            None if nearest_distance is None else float(nearest_distance)
+        )
+        self._turn_is_ood.append(bool(is_ood))
+        if is_ood:
+            self._mark_dialogue_ood()
+
+    def get_assistant_meta(self) -> dict[str, Any]:
+        num_ood_states = int(sum(self._turn_is_ood))
+        total_turns = len(self._turn_is_ood)
+        return {
+            "dialogue_is_ood": bool(self._dialogue_is_ood),
+            "ood_threshold": float(self.recovery_threshold),
+            "nearest_distance": list(self._turn_nearest_distance),
+            "is_ood": list(self._turn_is_ood),
+            "num_ood_states": num_ood_states,
+            "ood_percentage": (num_ood_states / total_turns) if total_turns else 0.0,
+        }
+
+    def _effective_h_cluster(self) -> float:
+        """Dispatch threshold H_cover (development-selected); legacy fallback is the graph's H_CLUSTER."""
+        if self.carp_h_cover is not None:
+            return float(self.carp_h_cover)
+        if self.carp_thresholds_path is not None:
+            thresholds = json.loads(Path(self.carp_thresholds_path).read_text(encoding="utf-8"))
+            if thresholds.get("h_cover") is not None:
+                return float(thresholds["h_cover"])
+        return float(self.runtime_artifacts.config.get("H_CLUSTER"))
+
+    def _effective_h_reach(self) -> float:
+        return float(
+            self.runtime_artifacts.config.get(
+                "H_REACH",
+                self.runtime_artifacts.config.get("H_CLUSTER"),
+            )
+        )
+
+    def _embed_new_stream_items(self, texts: list[str]) -> list[np.ndarray]:
+        vectors = self.client.embed_texts(
+            texts,
+            self.carp_embedding_model,
+            task_type=DEFAULT_STATE_EMBEDDING_TASK_TYPE,
+            timeout_seconds=self.request_timeout_seconds,
+        )
+        embeddings: list[np.ndarray] = []
+        for idx, vector in enumerate(vectors):
+            array = np.asarray(vector, dtype=np.float32).reshape(-1)
+            if array.shape != (self.runtime_artifacts.feature_dim,):
+                raise ValueError(
+                    f"Embedding {idx} has shape {tuple(array.shape)}, expected "
+                    f"({self.runtime_artifacts.feature_dim},)."
+                )
+            embeddings.append(array)
+        return embeddings
+
+    def _get_stream_embeddings(self, scenario: Scenario, history: list[Message]) -> list[np.ndarray]:
+        scenario_key = str(scenario.id)
+        cache = self._scenario_stream_cache.setdefault(scenario_key, ScenarioStreamCache())
+        stream_items = build_stream_items(scenario, history)
+        stream_texts = [item.text for item in stream_items]
+
+        common_prefix = 0
+        for cached_text, new_text in zip(cache.item_texts, stream_texts):
+            if cached_text != new_text:
+                break
+            common_prefix += 1
+
+        if common_prefix < len(cache.item_texts):
+            cache.item_texts = cache.item_texts[:common_prefix]
+            cache.item_embeddings = cache.item_embeddings[:common_prefix]
+
+        if common_prefix < len(stream_texts):
+            new_embeddings = self._embed_new_stream_items(stream_texts[common_prefix:])
+            cache.item_texts.extend(stream_texts[common_prefix:])
+            cache.item_embeddings.extend(new_embeddings)
+
+        return list(cache.item_embeddings)
+
+    def _build_current_state_feature(
+        self,
+        scenario: Scenario,
+        history: list[Message],
+    ) -> np.ndarray:
+        expected_seq_len = int(self.runtime_artifacts.max_seq_len)
+        if expected_seq_len != 1:
+            raise RuntimeError(
+                "CARP runtime expects unigram state features, got "
+                f"max_seq_len={expected_seq_len}."
+            )
+
+        stream_items = build_stream_items(scenario, history)
+        stream_embeddings = self._get_stream_embeddings(scenario, history)
+        if len(stream_items) != len(stream_embeddings):
+            raise RuntimeError(
+                "CARP stream text/items and live embeddings fell out of sync; refusing retrieval."
+            )
+
+        for item, embedding in zip(reversed(stream_items), reversed(stream_embeddings)):
+            if item.kind != "state":
+                continue
+            state_embedding = np.asarray(embedding, dtype=np.float32).reshape(-1)
+            if state_embedding.shape != (self.runtime_artifacts.feature_dim,):
+                raise RuntimeError(
+                    "CARP state embedding has unexpected shape "
+                    f"{tuple(state_embedding.shape)}; expected "
+                    f"({self.runtime_artifacts.feature_dim},)."
+                )
+            return state_embedding[None, :]
+
+        raise RuntimeError("Failed to locate the current CARP state embedding in the live stream.")
+
+    def _validate_state_feature(self, state_feature: np.ndarray) -> None:
+        expected_shape = (
+            int(self.runtime_artifacts.max_seq_len),
+            int(self.runtime_artifacts.feature_dim),
+        )
+        if state_feature.shape != expected_shape:
+            raise RuntimeError(
+                "CARP state feature shape mismatch: expected "
+                f"{expected_shape}, got {tuple(state_feature.shape)}."
+            )
+        if not np.isfinite(state_feature).all():
+            raise RuntimeError(
+                "CARP state feature contains non-finite embedding values; refusing retrieval."
+            )
+        if float(np.abs(state_feature).max(initial=0.0)) <= DEGENERATE_STATE_WINDOW_EPS:
+            raise RuntimeError(
+                "CARP state feature collapsed to all-zero embeddings; refusing retrieval."
+            )
+
+    def _prepare_query_latent(self, scenario: Scenario, history: list[Message]) -> torch.Tensor:
+        state_feature = self._build_current_state_feature(scenario, history)
+        self._validate_state_feature(state_feature)
+        return self._encode_current_state(state_feature)
+
+    @torch.inference_mode()
+    def _encode_current_state(self, state_feature: np.ndarray) -> torch.Tensor:
+        expected_shape = (
+            int(self.runtime_artifacts.max_seq_len),
+            int(self.runtime_artifacts.feature_dim),
+        )
+        if tuple(state_feature.shape) != expected_shape:
+            raise RuntimeError(
+                "Refusing to encode a CARP state feature with unexpected shape "
+                f"{tuple(state_feature.shape)}; expected {expected_shape}."
+            )
+        batch = torch.as_tensor(
+            state_feature[None, ...],
+            dtype=torch.float32,
+            device=self.runtime_artifacts.agent.device,
+        )
+        psi = self.runtime_artifacts.agent.network.psi(batch)
+        if psi.ndim == 2:
+            psi = psi.unsqueeze(0)
+        query_latent = psi.detach().cpu().permute(1, 0, 2).contiguous()
+        expected_latent_shape = (
+            int(self.runtime_artifacts.num_heads),
+            int(self.runtime_artifacts.latent_dim),
+        )
+        if tuple(query_latent.shape[1:]) != expected_latent_shape:
+            raise RuntimeError(
+                "Encoded CARP query latent has unexpected shape "
+                f"{tuple(query_latent.shape[1:])}; expected {expected_latent_shape}."
+            )
+        return query_latent
+
+    def _is_retrievable_guidance_node(self, guidance: GuidanceContext) -> bool:
+        if len(guidance.path_node_ids) <= 1:
+            return False
+        if not guidance.step_guidance:
+            return False
+        if guidance.source_node_id == guidance.goal_node_id:
+            return False
+        return True
+
+    def _rank_guidance(self, query_latent: torch.Tensor) -> list[RetrievedGuidance]:
+        expected_latent_shape = (
+            int(self.runtime_artifacts.num_heads),
+            int(self.runtime_artifacts.latent_dim),
+        )
+        if query_latent.ndim != 3 or tuple(query_latent.shape[1:]) != expected_latent_shape:
+            raise RuntimeError(
+                "CARP query latent shape mismatch: expected [B, "
+                f"{expected_latent_shape[0]}, {expected_latent_shape[1]}], got "
+                f"{tuple(query_latent.shape)}."
+            )
+        if (
+            self.runtime_artifacts.prototype_latents.ndim != 3
+            or tuple(self.runtime_artifacts.prototype_latents.shape[1:]) != expected_latent_shape
+        ):
+            raise RuntimeError(
+                "CARP prototype latent bank shape mismatch: expected [K, "
+                f"{expected_latent_shape[0]}, {expected_latent_shape[1]}], got "
+                f"{tuple(self.runtime_artifacts.prototype_latents.shape)}."
+            )
+
+        prototype_distance = _pairwise_distance_matrix(
+            self.runtime_artifacts.agent,
+            query_latent,
+            self.runtime_artifacts.prototype_latents,
+            num_heads=self.runtime_artifacts.num_heads,
+            latent_dim=self.runtime_artifacts.latent_dim,
+            left_batch_size=1,
+            right_batch_size=min(
+                self.prototype_block_size,
+                max(1, int(self.runtime_artifacts.prototype_latents.shape[0])),
+            ),
+        ).squeeze(0)
+
+        node_scores = np.full(len(self.runtime_artifacts.eligible_node_ids), np.inf, dtype=np.float32)
+        for prototype_idx, node_idx in enumerate(self.runtime_artifacts.prototype_node_indices.tolist()):
+            node_scores[node_idx] = min(
+                float(node_scores[node_idx]),
+                float(prototype_distance[prototype_idx].item()),
+            )
+
+        ranked_indices = sorted(
+            range(len(self.runtime_artifacts.eligible_node_ids)),
+            key=lambda idx: (float(node_scores[idx]), idx),
+        )
+        ranked: list[RetrievedGuidance] = []
+        for node_idx in ranked_indices:
+            node_id = self.runtime_artifacts.eligible_node_ids[node_idx]
+            guidance = self.runtime_artifacts.guidance_by_node_id[node_id]
+            if not self._is_retrievable_guidance_node(guidance):
+                continue
+            ranked.append(
+                RetrievedGuidance(
+                    node_id=node_id,
+                    guidance=guidance,
+                    distance=float(node_scores[node_idx]),
+                )
+            )
+        return ranked
+
+    def _guidance_path_distance(self, guidance: GuidanceContext) -> float:
+        raw_path_distance = getattr(guidance, "path_distance", None)
+        if raw_path_distance is not None:
+            try:
+                path_distance = float(raw_path_distance)
+            except (TypeError, ValueError):
+                path_distance = np.inf
+            else:
+                if np.isfinite(path_distance):
+                    return path_distance
+        return float(max(0, len(guidance.path_node_ids) - 1))
+
+    def _retrieve_guidance(self, query_latent: torch.Tensor=None, ranked=None) -> tuple[GuidanceContext, float]:
+        if ranked is None:
+            ranked = self._rank_guidance(query_latent)
+            if not ranked:
+                raise RuntimeError("No guidance-backed nodes are available for CARP retrieval.")
+        nearest_distance = ranked[0].distance
+        in_distribution = [
+            retrieved
+            for retrieved in ranked
+            if retrieved.distance < self.recovery_threshold
+        ]
+        if not in_distribution:
+            return ranked[0].guidance, nearest_distance
+        selected = min(
+            in_distribution,
+            key=lambda retrieved: (
+                self._guidance_path_distance(retrieved.guidance),
+                float(retrieved.distance),
+                retrieved.node_id,
+            ),
+        )
+        return selected.guidance, nearest_distance
+
+    def _generate_with_guidance(
+        self,
+        scenario: Scenario,
+        history: list[Message],
+        guidance: GuidanceContext,
+    ) -> str:
+        prompt = build_guided_assistant_prompt(
+            scenario,
+            history,
+            guidance,
+        )
+        raw_text = self.client.generate_text(
+            prompt,
+            self.model,
+            temperature=self.temperature,
+            max_output_tokens=self.max_output_tokens,
+            timeout_seconds=self.request_timeout_seconds,
+            thinking_budget=0,
+            thinking_level="none",
+        )
+        return normalize_role_output(raw_text)
+
+    def generate_reply_base(self, scenario: Scenario, history: list[Message]) -> str:
+        prompt = build_assistant_turn_prompt(scenario, history)
+        raw_text = self.client.generate_text(
+            prompt,
+            self.model,
+            temperature=self.temperature,
+            max_output_tokens=self.max_output_tokens,
+            timeout_seconds=self.request_timeout_seconds,
+        )
+        return normalize_role_output(raw_text)
+
+    def generate_reply(self, scenario: Scenario, history: list[Message]) -> str:
+        self.ensure_runtime_for_scenario(scenario)
+        if not history:
+            self._reset_dialogue_tracking()
+            return self.generate_reply_base(scenario, history)
+
+        query_latent = self._prepare_query_latent(scenario, history)
+        guidance, nearest_distance = self._retrieve_guidance(query_latent=query_latent)
+        is_recovery_ood = nearest_distance > self.recovery_threshold
+        if is_recovery_ood:
+            reply = self.generate_reply_base(scenario, history)
+        else:
+            reply = self._generate_with_guidance(
+                scenario,
+                history,
+                guidance,
+            )
+        self._record_assistant_turn(nearest_distance=nearest_distance, is_ood=is_recovery_ood)
+        return reply

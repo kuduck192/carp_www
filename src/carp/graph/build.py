@@ -3071,6 +3071,11 @@ class _EncoderNetwork:
         self.head = head
 
     def psi(self, z: torch.Tensor) -> torch.Tensor:
+        if z.ndim == 3:
+            # Runtime features are (batch, seq_len=1, dim) windows of a single state.
+            if z.shape[1] != 1:
+                raise ValueError(f"Expected unigram state windows, got shape {tuple(z.shape)}.")
+            z = z[:, 0, :]
         return self.head.encode(z)
 
 
@@ -3155,7 +3160,18 @@ def build_domain_graphs(
         with torch.no_grad():
             _build_one_domain_graph(agent, samples_by_domain[domain], domain, h_edge, output_pkl, device, checkpoint_sha256)
         outputs[domain] = str(output_pkl)
+    write_runtime_samples(corpus, matrix, out_dir / "graph_samples.pkl")
     return outputs
+
+
+def write_runtime_samples(corpus: list[dict[str, Any]], matrix: np.ndarray, path: Path) -> None:
+    """Samples that online retrieval resolves prototypes against; `feats` are (seq_len=1, dim) windows."""
+    samples = corpus_to_graph_samples(corpus, matrix)
+    for sample in samples:
+        for state in sample["states"]:
+            state["feats"] = state["feats"][None, :]
+    with Path(path).open("wb") as handle:
+        pickle.dump(samples, handle, protocol=pickle.HIGHEST_PROTOCOL)
 
 
 def _build_one_domain_graph(agent, domain_samples, domain, h_edge, output_pkl, device, checkpoint_sha256) -> None:

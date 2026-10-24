@@ -310,7 +310,12 @@ def run_build_graph_command(args: argparse.Namespace) -> int:
         out_dir=args.out_dir,
         device=str(device),
     )
-    report = {"h_edge": h_edge, "h_edge_quantile": args.h_edge_quantile, "graphs": outputs}
+    report = {
+        "h_edge": h_edge,
+        "h_edge_quantile": args.h_edge_quantile,
+        "graphs": outputs,
+        "graph_samples": str(Path(args.out_dir) / "graph_samples.pkl"),
+    }
     (Path(args.out_dir) / "thresholds.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
