@@ -21,6 +21,13 @@ import numpy as np
 import torch
 from tqdm.auto import tqdm
 
+try:  # spring_layout (plot positions only) needs scipy; fall back to a circular layout without it.
+    import scipy  # noqa: F401
+
+    _HAS_SCIPY = True
+except ImportError:  # pragma: no cover
+    _HAS_SCIPY = False
+
 try:  # Plotting is optional; graphs are built with combined_png=None.
     os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
     os.environ.setdefault("MPLBACKEND", "Agg")
@@ -2488,7 +2495,7 @@ def build_quasi_gas_graphs(
     if planning_plot_graph.number_of_nodes() == 1:
         only_node_id = next(iter(planning_plot_graph.nodes()))
         planning_pos = {only_node_id: np.array([0.0, 0.0], dtype=np.float32)}
-    elif planning_plot_graph.number_of_edges() > 0:
+    elif planning_plot_graph.number_of_edges() > 0 and _HAS_SCIPY:
         planning_pos = nx.spring_layout(planning_plot_graph, seed=seed, k=None, iterations=200)
     else:
         planning_pos = nx.circular_layout(planning_plot_graph)
@@ -3146,8 +3153,10 @@ def build_domain_graphs(
     device: str = "cuda",
     domains: list[str] | None = None,
     checkpoint_sha256: str | None = None,
+    cluster_radius: float | None = None,
 ) -> dict[str, str]:
-    """One planning graph per target domain: cluster radius H_edge/2, edge cutoff H_edge."""
+    """One planning graph per target domain: cluster radius H_edge/2 (unless given), edge cutoff H_edge."""
+    cluster_radius = float(h_edge) / 2.0 if cluster_radius is None else float(cluster_radius)
     agent = MRNAgentAdapter(head, c_step=c_step)
     samples_by_domain = split_samples_by_target_domain(corpus_to_graph_samples(corpus, matrix))
     selected = sorted(samples_by_domain) if not domains else list(domains)
@@ -3158,7 +3167,9 @@ def build_domain_graphs(
         output_pkl = with_domain_suffix(out_dir / f"{name}.pkl", domain)
         print(f"Building target-domain graph `{domain}` with {len(samples_by_domain[domain])} dialogues -> {output_pkl}")
         with torch.no_grad():
-            _build_one_domain_graph(agent, samples_by_domain[domain], domain, h_edge, output_pkl, device, checkpoint_sha256)
+            _build_one_domain_graph(
+                agent, samples_by_domain[domain], domain, h_edge, cluster_radius, output_pkl, device, checkpoint_sha256
+            )
         outputs[domain] = str(output_pkl)
     write_runtime_samples(corpus, matrix, out_dir / "graph_samples.pkl")
     return outputs
@@ -3174,12 +3185,14 @@ def write_runtime_samples(corpus: list[dict[str, Any]], matrix: np.ndarray, path
         pickle.dump(samples, handle, protocol=pickle.HIGHEST_PROTOCOL)
 
 
-def _build_one_domain_graph(agent, domain_samples, domain, h_edge, output_pkl, device, checkpoint_sha256) -> None:
+def _build_one_domain_graph(
+    agent, domain_samples, domain, h_edge, cluster_radius, output_pkl, device, checkpoint_sha256
+) -> None:
     build_quasi_gas_graphs(
         agent=agent,
         graph_samples=domain_samples,
         graph_samples_name=f"sim:{domain}",
-        h_cluster=float(h_edge) / 2.0,
+        h_cluster=float(cluster_radius),
         h_reach=float(h_edge),
         max_clusters=None,
         **GRAPH_STAGE_FLAGS,

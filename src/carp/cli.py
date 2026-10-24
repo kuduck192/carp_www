@@ -337,10 +337,13 @@ def run_build_graph_command(args: argparse.Namespace) -> int:
         c_step=train_config.c_step,
         out_dir=args.out_dir,
         device=str(device),
+        cluster_radius=h_edge * args.cluster_radius_mult,
     )
     report = {
         "h_edge": h_edge,
         "h_edge_quantile": args.h_edge_quantile,
+        "cluster_radius": h_edge * args.cluster_radius_mult,
+        "cluster_radius_mult": args.cluster_radius_mult,
         "graphs": outputs,
         "graph_samples": str(Path(args.out_dir) / "graph_samples.pkl"),
     }
@@ -461,6 +464,9 @@ def build_parser() -> argparse.ArgumentParser:
     graph.add_argument("--out-dir", type=Path, required=True)
     graph.add_argument("--h-edge", type=float, default=None, help="Explicit H_edge (otherwise a quantile).")
     graph.add_argument("--h-edge-quantile", type=float, default=0.5)
+    graph.add_argument(
+        "--cluster-radius-mult", type=float, default=0.5, help="Leader-clustering radius as a multiple of H_edge."
+    )
     graph.set_defaults(handler=run_build_graph_command)
 
     ann = subparsers.add_parser("annotate", help="Annotate graph nodes and goal paths into guidance.")
