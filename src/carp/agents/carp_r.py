@@ -104,6 +104,7 @@ def build_assistant_turn_prompt(scenario: Scenario, history: list[Message]) -> s
 
 
 DEFAULT_STATE_EMBEDDING_MODEL = DEFAULT_EMBEDDING_MODEL
+SELECTION_RULES = ("min_path", "nearest", "near_min_path")
 DEFAULT_STATE_EMBEDDING_TASK_TYPE = "SEMANTIC_SIMILARITY"
 DEGENERATE_STATE_WINDOW_EPS = 1e-12
 
@@ -205,11 +206,17 @@ class CarpRAssistant:
     prototype_block_size: int = DEFAULT_PROTOTYPE_BLOCK_SIZE
     carp_h_cover: float | None = None
     carp_thresholds_path: str | Path | None = None
+    # Covered-node choice: "min_path" (smallest path cost within H_cover), "nearest" (top-1 node), or
+    # "near_min_path" (smallest path cost among nodes within d_1 + margin).
+    carp_selection: str = "min_path"
+    carp_selection_margin: float = 0.25
     name: str = "carp_r"
     runtime_artifacts: CarpRuntimeArtifacts | None = None
     _dialogue_is_ood: bool = field(init=False, default=False, repr=False)
     _turn_nearest_distance: list[float | None] = field(init=False, default_factory=list, repr=False)
     _turn_is_ood: list[bool] = field(init=False, default_factory=list, repr=False)
+    _turn_selected_node: list[str | None] = field(init=False, default_factory=list, repr=False)
+    _turn_selected_path_distance: list[float | None] = field(init=False, default_factory=list, repr=False)
     _active_domain: str = field(init=False, default="", repr=False)
     _active_graph_path: Path | None = field(init=False, default=None, repr=False)
     _active_node_annotations_path: Path | None = field(init=False, default=None, repr=False)
@@ -217,6 +224,8 @@ class CarpRAssistant:
     _runtime_artifacts_provided: bool = field(init=False, default=False, repr=False)
 
     def __post_init__(self) -> None:
+        if self.carp_selection not in SELECTION_RULES:
+            raise ValueError(f"carp_selection must be one of {SELECTION_RULES}, got {self.carp_selection!r}.")
         self._runtime_artifacts_provided = self.runtime_artifacts is not None
         base_graph_path = Path(self.carp_graph_path).expanduser().resolve()
         inferred_node_annotations_path, inferred_path_guidance_path = infer_annotation_paths(
@@ -407,15 +416,25 @@ class CarpRAssistant:
         self._dialogue_is_ood = False
         self._turn_nearest_distance = []
         self._turn_is_ood = []
+        self._turn_selected_node = []
+        self._turn_selected_path_distance = []
 
     def _mark_dialogue_ood(self) -> None:
         self._dialogue_is_ood = True
 
-    def _record_assistant_turn(self, *, nearest_distance: float | None, is_ood: bool) -> None:
+    def _record_assistant_turn(
+        self,
+        *,
+        nearest_distance: float | None,
+        is_ood: bool,
+        guidance: GuidanceContext | None = None,
+    ) -> None:
         self._turn_nearest_distance.append(
             None if nearest_distance is None else float(nearest_distance)
         )
         self._turn_is_ood.append(bool(is_ood))
+        self._turn_selected_node.append(None if guidance is None else guidance.source_node_id)
+        self._turn_selected_path_distance.append(None if guidance is None else guidance.path_distance)
         if is_ood:
             self._mark_dialogue_ood()
 
@@ -427,6 +446,8 @@ class CarpRAssistant:
             "ood_threshold": float(self.recovery_threshold),
             "nearest_distance": list(self._turn_nearest_distance),
             "is_ood": list(self._turn_is_ood),
+            "selected_node_id": list(self._turn_selected_node),
+            "selected_path_distance": list(self._turn_selected_path_distance),
             "num_ood_states": num_ood_states,
             "ood_percentage": (num_ood_states / total_turns) if total_turns else 0.0,
         }
@@ -672,6 +693,11 @@ class CarpRAssistant:
         ]
         if not in_distribution:
             return ranked[0].guidance, nearest_distance
+        if self.carp_selection == "nearest":
+            return ranked[0].guidance, nearest_distance
+        if self.carp_selection == "near_min_path":
+            limit = nearest_distance + float(self.carp_selection_margin)
+            in_distribution = [retrieved for retrieved in in_distribution if retrieved.distance <= limit]
         selected = min(
             in_distribution,
             key=lambda retrieved: (
@@ -732,5 +758,9 @@ class CarpRAssistant:
                 history,
                 guidance,
             )
-        self._record_assistant_turn(nearest_distance=nearest_distance, is_ood=is_recovery_ood)
+        self._record_assistant_turn(
+            nearest_distance=nearest_distance,
+            is_ood=is_recovery_ood,
+            guidance=None if is_recovery_ood else guidance,
+        )
         return reply

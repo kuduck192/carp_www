@@ -73,6 +73,8 @@ class EvalConfig:
     carp_ood_top_k: int = 5
     carp_ood_num_candidates: int = 10
     carp_h_cover: float | None = None
+    carp_selection: str = "min_path"
+    carp_selection_margin: float = 0.25
     user_model: str | None = None
     moderator_model: str | None = None
     max_turns: int = 10
@@ -446,6 +448,8 @@ def build_runtime_components(
         "carp_ood_top_k": config.carp_ood_top_k,
         "carp_ood_num_candidates": config.carp_ood_num_candidates,
         "carp_h_cover": config.carp_h_cover,
+        "carp_selection": config.carp_selection,
+        "carp_selection_margin": config.carp_selection_margin,
         "max_turns": config.max_turns,
         "temperature": config.temperature,
         "max_output_tokens": config.max_output_tokens,

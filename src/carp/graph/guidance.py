@@ -40,6 +40,7 @@ NUM_ADVANCING_MOVES = 3
 NUM_STALLED_MOVES = 2
 MAX_LINE_CHARS = 300
 RAW_NAME = "guidance_raw.jsonl"
+PROMPT_STYLES = ("default", "advance")
 
 
 def _turn_lines(text: str) -> list[str]:
@@ -124,7 +125,7 @@ def _move_line(move: dict[str, Any]) -> str:
     return f"- ({tag}) assistant: {_clip(move['move'])}\n  user: {_clip(move['reply'])}"
 
 
-def build_guidance_prompt(evidence: dict[str, Any]) -> str:
+def build_guidance_prompt(evidence: dict[str, Any], style: str = "default") -> str:
     lines = [
         f"You are writing planning guidance for a target-driven conversational recommender ({evidence['domain']} domain).",
         "A learned planning graph groups dialogue states into state types. You see one state type through example "
@@ -150,12 +151,22 @@ def build_guidance_prompt(evidence: dict[str, Any]) -> str:
             "Example of the accepted end state:",
             evidence["goal_example"],
         ]
-    next_move_rule = (
-        "- next_move: one imperative sentence (<= 25 words) on how to consolidate the acceptance and close smoothly."
-        if evidence["is_anchor"]
-        else "- next_move: one imperative sentence (<= 25 words) for the assistant's next turn that generalizes what "
-        "the advancing moves did and moves toward the next state type."
-    )
+    if evidence["is_anchor"]:
+        next_move_rule = (
+            "- next_move: one imperative sentence (<= 25 words) on how to consolidate the acceptance and close smoothly."
+        )
+    elif style == "advance":
+        next_move_rule = (
+            "- next_move: one imperative sentence (<= 25 words) that moves the dialogue one clear step toward the user "
+            "accepting the target: if the user is receptive or accepting, recommend the target now with a concrete "
+            "low-commitment action; otherwise bridge from the user's latest stated preference to one attribute of the "
+            "target. Generalize from the advancing moves."
+        )
+    else:
+        next_move_rule = (
+            "- next_move: one imperative sentence (<= 25 words) for the assistant's next turn that generalizes what "
+            "the advancing moves did and moves toward the next state type."
+        )
     lines += [
         "",
         "Write guidance that transfers to any dialogue of this state type, with a different user and target:",
@@ -298,8 +309,11 @@ def annotate_graph(
     domain: str,
     workers: int = 64,
     attempts: int = 2,
+    prompt_style: str = "default",
 ) -> dict[str, Any]:
     """Annotate one domain graph; resumable through `guidance_raw.jsonl` in `out_dir`."""
+    if prompt_style not in PROMPT_STYLES:
+        raise ValueError(f"prompt_style must be one of {PROMPT_STYLES}, got {prompt_style!r}.")
     graph_pkl, out_dir = Path(graph_pkl), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     evidence, stats = collect_evidence(load_graph_dump(graph_pkl), domain=domain)
@@ -313,7 +327,7 @@ def annotate_graph(
     lock = threading.Lock()
 
     def run(item: dict[str, Any]) -> bool:
-        prompt = build_guidance_prompt(item)
+        prompt = build_guidance_prompt(item, prompt_style)
         for _ in range(attempts):
             try:
                 guidance = parse_guidance(generate(prompt, guidance_schema(item["node_id"])), item["node_id"])
@@ -345,6 +359,7 @@ def annotate_graph(
         (out_dir / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
     manifest = {
         "annotation_version": ANNOTATION_VERSION,
+        "prompt_style": prompt_style,
         "graph_path": str(graph_pkl),
         "graph_sha256": hashlib.sha256(graph_pkl.read_bytes()).hexdigest(),
         **stats,

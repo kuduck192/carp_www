@@ -61,6 +61,10 @@ def test_annotate_graph_records_and_resume(built, tmp_path):
     source = next(item for item in evidence if not item["is_anchor"] and item["advancing"])
     prompt = build_guidance_prompt(source)
     assert "Moves that advanced toward acceptance:" in prompt and "assistant: move" in prompt
+    assert "recommend the target now" not in prompt
+    assert "recommend the target now" in build_guidance_prompt(source, "advance")
+    with pytest.raises(ValueError, match="prompt_style"):
+        annotate_graph(graph_pkl, tmp_path / "bad", generate=fake_guidance, domain="movie", prompt_style="loud")
 
     calls = []
 

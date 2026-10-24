@@ -106,6 +106,14 @@ def add_eval_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--carp-ood-top-k", type=int, default=3)
     parser.add_argument("--carp-ood-num-candidates", type=int, default=10)
     parser.add_argument("--carp-h-cover", type=float, default=None, help="Override for the dispatch threshold.")
+    parser.add_argument(
+        "--carp-selection",
+        choices=("min_path", "nearest", "near_min_path"),
+        default="min_path",
+        help="Covered-node choice: smallest path cost within H_cover, the nearest node, or the smallest path cost "
+        "among nodes within d_1 + margin.",
+    )
+    parser.add_argument("--carp-selection-margin", type=float, default=0.25)
     parser.add_argument("--user-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--moderator-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--max-turns", type=int, default=10)
@@ -151,6 +159,8 @@ def run_eval_command(args: argparse.Namespace) -> int:
         carp_ood_top_k=args.carp_ood_top_k,
         carp_ood_num_candidates=args.carp_ood_num_candidates,
         carp_h_cover=args.carp_h_cover,
+        carp_selection=args.carp_selection,
+        carp_selection_margin=args.carp_selection_margin,
         user_model=args.user_model,
         moderator_model=args.moderator_model,
         max_turns=args.max_turns,
@@ -396,7 +406,12 @@ def run_annotate_command(args: argparse.Namespace) -> int:
         for graph_pkl in graph_pkls:
             domain = graph_pkl.stem.removeprefix("carp_graph_")
             manifest = annotate_graph(
-                graph_pkl, args.out_dir / domain, generate=generate, domain=domain, workers=args.workers
+                graph_pkl,
+                args.out_dir / domain,
+                generate=generate,
+                domain=domain,
+                workers=args.workers,
+                prompt_style=args.prompt_style,
             )
             summary[domain] = {
                 key: manifest[key]
@@ -533,6 +548,7 @@ def build_parser() -> argparse.ArgumentParser:
     ann.add_argument("--model", default=None)
     ann.add_argument("--llm-base-url", default=None)
     ann.add_argument("--workers", type=int, default=64)
+    ann.add_argument("--prompt-style", choices=("default", "advance"), default="default")
     ann.add_argument("--two-stage", action="store_true", help="Legacy node-then-path annotation instead.")
     ann.set_defaults(handler=run_annotate_command)
 

@@ -88,7 +88,9 @@ def test_carp_r_dispatch(runtime):
     covered = make(CarpRAssistant, runtime, carp_h_cover=1e9)
     covered.generate_reply(scenario, list(HISTORY))
     assert "Retrieved Guidance:\nNext move:\n- " in covered.client.prompts[-1]
-    assert covered.get_assistant_meta()["is_ood"] == [False]
+    meta = covered.get_assistant_meta()
+    assert meta["is_ood"] == [False]
+    assert meta["selected_node_id"][0].startswith("subgoal_") and meta["selected_path_distance"][0] > 0
 
     off_map = make(CarpRAssistant, runtime, carp_h_cover=0.0)
     off_map.generate_reply(scenario, [])  # greeting turn is always plain
@@ -98,6 +100,7 @@ def test_carp_r_dispatch(runtime):
         build_assistant_turn_prompt(scenario, list(HISTORY)),
     ]
     assert off_map.get_assistant_meta()["is_ood"] == [True]
+    assert off_map.get_assistant_meta()["selected_node_id"] == [None]
 
 
 def test_h_cover_from_thresholds_file(runtime, tmp_path):
@@ -126,6 +129,25 @@ def test_covered_selection_prefers_shortest_annotated_path():
     ]
     guidance, nearest = adapter._retrieve_guidance(ranked=ranked)
     assert guidance.source_node_id == "c" and nearest == pytest.approx(0.1)
+
+
+@pytest.mark.parametrize("rule, expected", [("min_path", "c"), ("nearest", "a"), ("near_min_path", "b")])
+def test_selection_rules(rule, expected):
+    adapter = object.__new__(CarpRAssistant)
+    adapter.recovery_threshold, adapter.carp_selection, adapter.carp_selection_margin = 0.5, rule, 0.15
+    ranked = [
+        RetrievedGuidance("a", _guidance("a", 5.0), 0.1),
+        RetrievedGuidance("b", _guidance("b", 3.0), 0.2),  # within d_1 + margin
+        RetrievedGuidance("c", _guidance("c", 1.0), 0.4),  # covered, beyond d_1 + margin
+        RetrievedGuidance("d", _guidance("d", 0.5), 0.6),  # outside H_cover
+    ]
+    guidance, nearest = adapter._retrieve_guidance(ranked=ranked)
+    assert guidance.source_node_id == expected and nearest == pytest.approx(0.1)
+
+
+def test_unknown_selection_rule_is_rejected(runtime):
+    with pytest.raises(ValueError, match="carp_selection"):
+        make(CarpRAssistant, runtime, carp_selection="farthest")
 
 
 def test_carp_full_off_map_scores_candidates_by_lookahead(runtime):

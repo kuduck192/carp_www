@@ -618,6 +618,6 @@ class CarpFullAssistant(CarpRAssistant):
             if projected_distance > self._effective_h_reach():
                 return self.ood_handling_route(scenario, history, ranked, guidance)
             nearest_distance = projected_distance
-        self._record_assistant_turn(nearest_distance=nearest_distance, is_ood=is_recovery_ood)
+        self._record_assistant_turn(nearest_distance=nearest_distance, is_ood=is_recovery_ood, guidance=guidance)
         return reply
         
