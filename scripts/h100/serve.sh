@@ -10,6 +10,8 @@ source "$(dirname "$0")/env.sh"
 LOG_DIR="$CARP_ARTIFACTS/logs"
 mkdir -p "$LOG_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
+# Tools installed beside the interpreter (ninja for JIT kernels) without activating the venv.
+export PATH="$(dirname "$CARP_PYTHON"):$PATH"
 
 CUDA_VISIBLE_DEVICES=0 "$CARP_PYTHON" -m vllm.entrypoints.openai.api_server \
   --model "$CARP_GEN_MODEL_PATH" --served-model-name "$CARP_GENERATION_MODEL" \
