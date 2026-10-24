@@ -1,0 +1,356 @@
+{
+  "durecdial": {
+    "carp_full": {
+      "success_rate": 0.705,
+      "average_turns": 5.33,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5958429561200924,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 10,
+          "success_rate": 0.625,
+          "average_turns": 6.375
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 51,
+          "success_rate": 0.6,
+          "average_turns": 6.117647058823529
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 62,
+          "success_rate": 0.775,
+          "average_turns": 4.7875
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 18,
+          "success_rate": 0.9473684210526315,
+          "average_turns": 3.210526315789474
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/durecdial/carp_full"
+    },
+    "carp_full_assistant27b": {
+      "success_rate": 0.81,
+      "average_turns": 4.67,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.547683923705722,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 11,
+          "success_rate": 0.6875,
+          "average_turns": 5.75
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 65,
+          "success_rate": 0.7647058823529411,
+          "average_turns": 5.411764705882353
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 69,
+          "success_rate": 0.8625,
+          "average_turns": 3.9375
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 17,
+          "success_rate": 0.8947368421052632,
+          "average_turns": 3.526315789473684
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/durecdial/carp_full_assistant27b"
+    },
+    "carp_r": {
+      "success_rate": 0.63,
+      "average_turns": 5.65,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.6483870967741936,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 9,
+          "success_rate": 0.5625,
+          "average_turns": 6.625
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 49,
+          "success_rate": 0.5764705882352941,
+          "average_turns": 5.858823529411764
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 49,
+          "success_rate": 0.6125,
+          "average_turns": 5.8625
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 19,
+          "success_rate": 1.0,
+          "average_turns": 3.0
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/durecdial/carp_r"
+    },
+    "carp_r_assistant27b": {
+      "success_rate": 0.735,
+      "average_turns": 5.285,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.6487747957992999,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 10,
+          "success_rate": 0.625,
+          "average_turns": 6.125
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 54,
+          "success_rate": 0.6352941176470588,
+          "average_turns": 6.176470588235294
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 67,
+          "success_rate": 0.8375,
+          "average_turns": 4.3625
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 16,
+          "success_rate": 0.8421052631578947,
+          "average_turns": 4.473684210526316
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/durecdial/carp_r_assistant27b"
+    },
+    "difftod": {
+      "success_rate": 0.725,
+      "average_turns": 5.095,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": null,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 9,
+          "success_rate": 0.5625,
+          "average_turns": 7.0
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 59,
+          "success_rate": 0.6941176470588235,
+          "average_turns": 5.105882352941176
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 59,
+          "success_rate": 0.7375,
+          "average_turns": 5.15
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 18,
+          "success_rate": 0.9473684210526315,
+          "average_turns": 3.210526315789474
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/durecdial/difftod"
+    }
+  },
+  "topdial": {
+    "carp_full": {
+      "success_rate": 0.565,
+      "average_turns": 6.38,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5492565055762082,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 5,
+          "success_rate": 0.5,
+          "average_turns": 7.2
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 39,
+          "success_rate": 0.42391304347826086,
+          "average_turns": 7.293478260869565
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 50,
+          "success_rate": 0.6756756756756757,
+          "average_turns": 5.918918918918919
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 19,
+          "success_rate": 0.7916666666666666,
+          "average_turns": 3.9583333333333335
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/topdial/carp_full"
+    },
+    "carp_full_assistant27b": {
+      "success_rate": 0.705,
+      "average_turns": 5.46,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.4798206278026906,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 7,
+          "success_rate": 0.7,
+          "average_turns": 6.6
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 52,
+          "success_rate": 0.5652173913043478,
+          "average_turns": 6.521739130434782
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 61,
+          "success_rate": 0.8243243243243243,
+          "average_turns": 4.72972972972973
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 21,
+          "success_rate": 0.875,
+          "average_turns": 3.1666666666666665
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/topdial/carp_full_assistant27b"
+    },
+    "carp_r": {
+      "success_rate": 0.385,
+      "average_turns": 7.165,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.6261151662611517,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 5,
+          "success_rate": 0.5,
+          "average_turns": 7.0
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 25,
+          "success_rate": 0.2717391304347826,
+          "average_turns": 7.978260869565218
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 34,
+          "success_rate": 0.4594594594594595,
+          "average_turns": 6.756756756756757
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 13,
+          "success_rate": 0.5416666666666666,
+          "average_turns": 5.375
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/topdial/carp_r"
+    },
+    "carp_r_assistant27b": {
+      "success_rate": 0.565,
+      "average_turns": 6.035,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5521350546176763,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 5,
+          "success_rate": 0.5,
+          "average_turns": 6.9
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 41,
+          "success_rate": 0.44565217391304346,
+          "average_turns": 6.891304347826087
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 51,
+          "success_rate": 0.6891891891891891,
+          "average_turns": 5.3108108108108105
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 16,
+          "success_rate": 0.6666666666666666,
+          "average_turns": 4.625
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/topdial/carp_r_assistant27b"
+    },
+    "difftod": {
+      "success_rate": 0.44,
+      "average_turns": 6.825,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": null,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 2,
+          "success_rate": 0.2,
+          "average_turns": 8.7
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 35,
+          "success_rate": 0.3804347826086957,
+          "average_turns": 7.195652173913044
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 38,
+          "success_rate": 0.5135135135135135,
+          "average_turns": 6.4324324324324325
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 13,
+          "success_rate": 0.5416666666666666,
+          "average_turns": 5.833333333333333
+        }
+      },
+      "run_dir": "artifacts/runs/test200_a27b_report/topdial/difftod"
+    }
+  }
+}
