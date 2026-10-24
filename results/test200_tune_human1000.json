@@ -1,0 +1,356 @@
+{
+  "durecdial": {
+    "carp_full": {
+      "success_rate": 0.705,
+      "average_turns": 5.33,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5958429561200924,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 10,
+          "success_rate": 0.625,
+          "average_turns": 6.375
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 51,
+          "success_rate": 0.6,
+          "average_turns": 6.117647058823529
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 62,
+          "success_rate": 0.775,
+          "average_turns": 4.7875
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 18,
+          "success_rate": 0.9473684210526315,
+          "average_turns": 3.210526315789474
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/durecdial/carp_full"
+    },
+    "carp_full_human1000": {
+      "success_rate": 0.68,
+      "average_turns": 5.51,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5221729490022173,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 13,
+          "success_rate": 0.8125,
+          "average_turns": 5.0625
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 49,
+          "success_rate": 0.5764705882352941,
+          "average_turns": 6.211764705882353
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 56,
+          "success_rate": 0.7,
+          "average_turns": 5.4625
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 18,
+          "success_rate": 0.9473684210526315,
+          "average_turns": 2.9473684210526314
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/durecdial/carp_full_human1000"
+    },
+    "carp_r": {
+      "success_rate": 0.63,
+      "average_turns": 5.65,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.6483870967741936,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 9,
+          "success_rate": 0.5625,
+          "average_turns": 6.625
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 49,
+          "success_rate": 0.5764705882352941,
+          "average_turns": 5.858823529411764
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 49,
+          "success_rate": 0.6125,
+          "average_turns": 5.8625
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 19,
+          "success_rate": 1.0,
+          "average_turns": 3.0
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/durecdial/carp_r"
+    },
+    "carp_r_human1000": {
+      "success_rate": 0.605,
+      "average_turns": 5.87,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5882956878850103,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 7,
+          "success_rate": 0.4375,
+          "average_turns": 7.1875
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 46,
+          "success_rate": 0.5411764705882353,
+          "average_turns": 6.329411764705882
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 49,
+          "success_rate": 0.6125,
+          "average_turns": 5.9125
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 19,
+          "success_rate": 1.0,
+          "average_turns": 2.526315789473684
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/durecdial/carp_r_human1000"
+    },
+    "difftod": {
+      "success_rate": 0.725,
+      "average_turns": 5.095,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": null,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 16,
+          "num_success": 9,
+          "success_rate": 0.5625,
+          "average_turns": 7.0
+        },
+        "movie": {
+          "num_scenarios": 85,
+          "num_success": 59,
+          "success_rate": 0.6941176470588235,
+          "average_turns": 5.105882352941176
+        },
+        "music": {
+          "num_scenarios": 80,
+          "num_success": 59,
+          "success_rate": 0.7375,
+          "average_turns": 5.15
+        },
+        "poi": {
+          "num_scenarios": 19,
+          "num_success": 18,
+          "success_rate": 0.9473684210526315,
+          "average_turns": 3.210526315789474
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/durecdial/difftod"
+    }
+  },
+  "topdial": {
+    "carp_full": {
+      "success_rate": 0.565,
+      "average_turns": 6.38,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5492565055762082,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 5,
+          "success_rate": 0.5,
+          "average_turns": 7.2
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 39,
+          "success_rate": 0.42391304347826086,
+          "average_turns": 7.293478260869565
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 50,
+          "success_rate": 0.6756756756756757,
+          "average_turns": 5.918918918918919
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 19,
+          "success_rate": 0.7916666666666666,
+          "average_turns": 3.9583333333333335
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/topdial/carp_full"
+    },
+    "carp_full_human1000": {
+      "success_rate": 0.525,
+      "average_turns": 6.615,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.44256455921638466,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 1,
+          "success_rate": 0.1,
+          "average_turns": 9.4
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 38,
+          "success_rate": 0.41304347826086957,
+          "average_turns": 7.25
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 49,
+          "success_rate": 0.6621621621621622,
+          "average_turns": 6.1891891891891895
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 17,
+          "success_rate": 0.7083333333333334,
+          "average_turns": 4.333333333333333
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/topdial/carp_full_human1000"
+    },
+    "carp_r": {
+      "success_rate": 0.385,
+      "average_turns": 7.165,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.6261151662611517,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 5,
+          "success_rate": 0.5,
+          "average_turns": 7.0
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 25,
+          "success_rate": 0.2717391304347826,
+          "average_turns": 7.978260869565218
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 34,
+          "success_rate": 0.4594594594594595,
+          "average_turns": 6.756756756756757
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 13,
+          "success_rate": 0.5416666666666666,
+          "average_turns": 5.375
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/topdial/carp_r"
+    },
+    "carp_r_human1000": {
+      "success_rate": 0.43,
+      "average_turns": 6.895,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": 0.5029686174724343,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 4,
+          "success_rate": 0.4,
+          "average_turns": 7.5
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 32,
+          "success_rate": 0.34782608695652173,
+          "average_turns": 7.467391304347826
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 34,
+          "success_rate": 0.4594594594594595,
+          "average_turns": 6.837837837837838
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 16,
+          "success_rate": 0.6666666666666666,
+          "average_turns": 4.625
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/topdial/carp_r_human1000"
+    },
+    "difftod": {
+      "success_rate": 0.44,
+      "average_turns": 6.825,
+      "num_scenarios": 200,
+      "error_count": 0,
+      "ood_turn_rate": null,
+      "ids_match": true,
+      "per_domain": {
+        "food": {
+          "num_scenarios": 10,
+          "num_success": 2,
+          "success_rate": 0.2,
+          "average_turns": 8.7
+        },
+        "movie": {
+          "num_scenarios": 92,
+          "num_success": 35,
+          "success_rate": 0.3804347826086957,
+          "average_turns": 7.195652173913044
+        },
+        "music": {
+          "num_scenarios": 74,
+          "num_success": 38,
+          "success_rate": 0.5135135135135135,
+          "average_turns": 6.4324324324324325
+        },
+        "poi": {
+          "num_scenarios": 24,
+          "num_success": 13,
+          "success_rate": 0.5416666666666666,
+          "average_turns": 5.833333333333333
+        }
+      },
+      "run_dir": "artifacts/runs/test200_tune_report/topdial/difftod"
+    }
+  }
+}
