@@ -457,7 +457,9 @@ def run_report_command(args: argparse.Namespace) -> int:
     runs = collect_runs(args.runs_root)
     if not runs:
         raise SystemExit(f"No <dataset>/<method>/summary.json under {args.runs_root}")
-    markdown, payload = render_report(runs, repo_root=Path(__file__).resolve().parents[2], title=args.out.name)
+    markdown, payload = render_report(
+        runs, repo_root=Path(__file__).resolve().parents[2], title=args.out.name, note=args.note
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.with_suffix(".md").write_text(markdown + "\n", encoding="utf-8")
     args.out.with_suffix(".json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -567,6 +569,7 @@ def build_parser() -> argparse.ArgumentParser:
     report = subparsers.add_parser("report", help="SR / AvgT tables for <runs-root>/<dataset>/<method> runs.")
     report.add_argument("--runs-root", type=Path, required=True)
     report.add_argument("--out", type=Path, required=True, help="Output stem; writes .md and .json.")
+    report.add_argument("--note", default=None, help="Highlighted note printed under the title.")
     report.set_defaults(handler=run_report_command)
 
     freeze = subparsers.add_parser("freeze-h-cover", help="Choose H_cover from development runs and freeze it.")

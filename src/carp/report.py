@@ -61,8 +61,13 @@ def _fmt_sr(block: dict[str, Any]) -> str:
     return f"{block['success_rate']:.3f} ({block['num_success']}/{block['num_scenarios']})"
 
 
-def render_report(runs: dict[str, dict[str, dict[str, Any]]], *, repo_root: Path, title: str) -> tuple[str, dict]:
-    lines = [f"# {title}", "", "SR = success rate; AvgT = average turns (failures count as max turns).", ""]
+def render_report(
+    runs: dict[str, dict[str, dict[str, Any]]], *, repo_root: Path, title: str, note: str | None = None
+) -> tuple[str, dict]:
+    lines = [f"# {title}", ""]
+    if note:
+        lines += [f"> {note}", ""]
+    lines += ["SR = success rate; AvgT = average turns (failures count as max turns).", ""]
     payload: dict[str, Any] = {}
     datasets = sorted(runs)
     methods = sorted({method for dataset in datasets for method in runs[dataset]})
