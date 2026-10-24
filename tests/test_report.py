@@ -45,3 +45,27 @@ def test_report_tables(tmp_path):
     markdown, payload = render_report(collect_runs(tmp_path), repo_root=tmp_path, title="t")
     assert "| carp_full | 0.500 (1/2) | 6.500 |" in markdown
     assert payload["topdial"]["carp_full"]["ood_turn_rate"] == 0.5
+
+
+def test_target_named_sr(tmp_path):
+    from carp.report import target_named
+
+    def result(target, text, domain="movie", success=True):
+        return {"target_item": target, "domain": domain, "success": success,
+                "transcript": [{"role": "assistant", "text": text}, {"role": "user", "text": "Sure, I'd love that!"}]}
+
+    assert target_named(result("The Secret Life of Pets", "Have you seen *The Secret Life of Pets*?"))
+    assert target_named(result("The Secret Life of Pets", "Secret Life is a gem."))
+    assert target_named(result("Zhongtian Food Sichuan Cuisine(Normal University store)", "Try Zhongtian tonight!", "poi"))
+    assert not target_named(result("Mr.Fish Roasted", "Craving warm marinated fish tonight?", "poi"))
+
+    run_dir = tmp_path / "topdial" / "carp_r"
+    run_dir.mkdir(parents=True)
+    rows = [result("Brother", "Watch *Brother* tonight?"), result("Brother", "How about a family drama?")]
+    (run_dir / "results.jsonl").write_text("".join(json.dumps({**r, "scenario_id": f"s{i}", "turns": 1}) + "\n"
+                                                   for i, r in enumerate(rows)), encoding="utf-8")
+    (run_dir / "summary.json").write_text(json.dumps(
+        {"num_scenarios": 2, "num_success": 2, "success_rate": 1.0, "average_turns": 1.0}), encoding="utf-8")
+    markdown, payload = render_report(collect_runs(tmp_path), repo_root=tmp_path, title="t")
+    assert "| carp_r | 0.500 (1/2) |" in markdown
+    assert payload["topdial"]["carp_r"]["target_named_success_rate"] == 0.5

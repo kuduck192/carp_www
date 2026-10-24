@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 DOMAINS = ("food", "movie", "music", "poi")
+_NAME_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_NAME_STOPWORDS = {"the", "a", "an", "of", "and"}
 EVAL_FILES = {
     "topdial": "data/eval/topdial_test200_seed2911.jsonl",
     "durecdial": "data/eval/durecdial_test200_seed2911.jsonl",
@@ -17,11 +20,34 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _name_key(text: Any) -> str:
+    return " ".join(_NAME_TOKEN_RE.findall(str(text or "").lower()))
+
+
+def target_named(result: dict[str, Any]) -> bool:
+    """Whether the dialogue names the target: its full name without a parenthesized branch, the first two content
+    words of a longer name, or a restaurant's brand word (6+ letters, e.g. "Zhongtian")."""
+    core = _name_key(re.sub(r"\(.*?\)", " ", str(result.get("target_item") or "")))
+    if not core:
+        return False
+    words = core.split()
+    content = [word for word in words if word not in _NAME_STOPWORDS]
+    keys = {core}
+    if len(words) >= 3 and len(content) >= 2:
+        keys.add(" ".join(content[:2]))
+    if result.get("domain") == "poi" and len(words) >= 2 and len(words[0]) >= 6:
+        keys.add(words[0])
+    dialogue = " " + " ".join(_name_key(message.get("text")) for message in result.get("transcript") or []) + " "
+    return any(f" {key} " in dialogue for key in keys)
+
+
 def run_record(run_dir: Path) -> dict[str, Any]:
-    """Summary of one run directory plus the turn-level OOD rate of planner runs."""
+    """Summary of one run directory plus the turn-level OOD rate of planner runs and the target-named SR."""
     run_dir = Path(run_dir)
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     results = read_jsonl(run_dir / "results.jsonl")
+    has_transcripts = all("transcript" in result for result in results)
+    named = sum(bool(result.get("success")) and target_named(result) for result in results)
     ood_turns = total_turns = 0
     for result in results:
         meta = result.get("assistant_meta") or {}
@@ -37,6 +63,7 @@ def run_record(run_dir: Path) -> dict[str, Any]:
         "scenario_ids": sorted(str(result["scenario_id"]) for result in results),
         "ood_turn_rate": (ood_turns / total_turns) if total_turns else None,
         "dataset_file": Path(str(config.get("dataset_path") or "")).name or None,
+        "num_named_success": named if results and has_transcripts else None,
     }
 
 
@@ -86,6 +113,29 @@ def render_report(
         lines.append(f"| {method} | " + " | ".join(cells) + " |")
     lines.append("")
 
+    named_rows = []
+    for method in methods:
+        cells = []
+        for dataset in datasets:
+            record = runs[dataset].get(method)
+            named = None if record is None else record.get("num_named_success")
+            total = None if record is None else record["summary"]["num_scenarios"]
+            cells.append("-" if named is None or not total else f"{named / total:.3f} ({named}/{total})")
+        if any(cell != "-" for cell in cells):
+            named_rows.append(f"| {method} | " + " | ".join(cells) + " |")
+    if named_rows:
+        lines += [
+            "## SR with the target named",
+            "",
+            "The moderator also answers yes when the user agrees to some other item. This SR keeps only successes "
+            "whose dialogue names the target (heuristic name match).",
+            "",
+            "| Method | " + " | ".join(datasets) + " |",
+            "|---|" + "---|" * len(datasets),
+            *named_rows,
+            "",
+        ]
+
     for dataset in datasets:
         lines += [f"## {dataset} by domain", ""]
         lines.append("| Method | " + " | ".join(DOMAINS) + " | errors | OOD turns | ids match |")
@@ -109,8 +159,10 @@ def render_report(
                 "-" if ids_match is None else ("yes" if ids_match else "NO"),
             ]
             lines.append(f"| {method} | " + " | ".join(cells) + " |")
+            named = record.get("num_named_success")
             payload.setdefault(dataset, {})[method] = {
                 "success_rate": summary["success_rate"],
+                "target_named_success_rate": None if named is None else named / summary["num_scenarios"],
                 "average_turns": summary["average_turns"],
                 "num_scenarios": summary["num_scenarios"],
                 "error_count": summary.get("error_count", 0),
