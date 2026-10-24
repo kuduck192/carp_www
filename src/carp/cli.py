@@ -345,6 +345,38 @@ def run_annotate_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_report_command(args: argparse.Namespace) -> int:
+    from .report import collect_runs, render_report
+
+    runs = collect_runs(args.runs_root)
+    if not runs:
+        raise SystemExit(f"No <dataset>/<method>/summary.json under {args.runs_root}")
+    markdown, payload = render_report(runs, repo_root=Path(__file__).resolve().parents[2], title=args.out.name)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.with_suffix(".md").write_text(markdown + "\n", encoding="utf-8")
+    args.out.with_suffix(".json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(markdown)
+    return 0
+
+
+def run_freeze_h_cover_command(args: argparse.Namespace) -> int:
+    from .report import select_h_cover
+
+    thresholds = json.loads(args.thresholds.read_text(encoding="utf-8"))
+    best, candidates = select_h_cover(args.runs)
+    frozen = {
+        "h_edge": float(thresholds["h_edge"]),
+        "h_cover": best["h_cover"],
+        "h_cover_over_h_edge": best["h_cover"] / float(thresholds["h_edge"]),
+        "selected_by": "best development SR; ties -> lower OOD turn rate, then smaller H_cover",
+        "development_runs": candidates,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(frozen, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="carp", description="CARP experiments.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -402,6 +434,17 @@ def build_parser() -> argparse.ArgumentParser:
     ann.add_argument("--out-dir", type=Path, required=True)
     ann.add_argument("--model", default=None)
     ann.set_defaults(handler=run_annotate_command)
+
+    report = subparsers.add_parser("report", help="SR / AvgT tables for <runs-root>/<dataset>/<method> runs.")
+    report.add_argument("--runs-root", type=Path, required=True)
+    report.add_argument("--out", type=Path, required=True, help="Output stem; writes .md and .json.")
+    report.set_defaults(handler=run_report_command)
+
+    freeze = subparsers.add_parser("freeze-h-cover", help="Choose H_cover from development runs and freeze it.")
+    freeze.add_argument("--runs", type=Path, nargs="+", required=True)
+    freeze.add_argument("--thresholds", type=Path, required=True, help="thresholds.json written by build-graph.")
+    freeze.add_argument("--out", type=Path, required=True)
+    freeze.set_defaults(handler=run_freeze_h_cover_command)
 
     prep = subparsers.add_parser("prepare-data", help="Build the committed evaluation/dev scenario files.")
     prep.add_argument("--topdial-test-unseen", type=Path, required=True)

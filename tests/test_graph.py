@@ -9,8 +9,8 @@ import pytest
 torch = pytest.importorskip("torch")
 
 import carp.graph.annotate as annotate  # noqa: E402
-from conftest import FakeAnnotationClient  # noqa: E402
 from carp.graph.build import MRNAgentAdapter, _symmetric_pairwise_distance_matrix  # noqa: E402
+from conftest import FakeAnnotationClient  # noqa: E402
 
 
 def test_domain_graphs_and_thresholds(built):
