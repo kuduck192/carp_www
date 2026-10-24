@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 from ..harness.dataset import Message, Scenario
 from ..harness.prompts import (
@@ -283,6 +284,10 @@ class CarpFullAssistant(CarpRAssistant):
     carp_ood_num_candidates: int | None = None
     num_steps_lookahead: int = 2
     max_turns: int = 10
+    # Simulated user turns in the lookahead use the evaluation simulator's client and model; None falls
+    # back to the assistant's (identical when every role shares one backbone).
+    lookahead_client: Any = None
+    lookahead_model: str | None = None
     name: str = "carp_full"
 
     def __post_init__(self) -> None:
@@ -392,9 +397,9 @@ class CarpFullAssistant(CarpRAssistant):
         history: list[Message],
     ) -> str | None:
         prompt = build_user_turn_prompt(scenario, history)
-        raw_text = self.client.generate_text(
+        raw_text = (getattr(self, "lookahead_client", None) or self.client).generate_text(
             prompt,
-            self.model,
+            getattr(self, "lookahead_model", None) or self.model,
             temperature=self.temperature,
             max_output_tokens=self.max_output_tokens,
             timeout_seconds=self.request_timeout_seconds,

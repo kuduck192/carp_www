@@ -54,6 +54,10 @@ def parse_assistant_kwargs(raw_entries: list[str] | None) -> dict[str, Any]:
 def add_eval_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--llm-base-url", default=None, help="vLLM chat endpoint (default $CARP_LLM_BASE_URL).")
     parser.add_argument(
+        "--assistant-llm-base-url", default=None,
+        help="Separate chat endpoint for the assistant only; user simulator and moderator keep --llm-base-url.",
+    )
+    parser.add_argument(
         "--embedding-base-url", default=None, help="vLLM embedding endpoint (default $CARP_EMBEDDING_BASE_URL)."
     )
     parser.add_argument("--dataset-path", type=Path, default=None, help="Scenario JSONL to evaluate.")
@@ -191,6 +195,7 @@ def run_eval_command(args: argparse.Namespace) -> int:
         max_retries=args.max_retries,
         retry_backoff_seconds=args.retry_backoff_seconds,
         llm_base_url=args.llm_base_url,
+        assistant_llm_base_url=args.assistant_llm_base_url,
         embedding_base_url=args.embedding_base_url,
         smoke_test=args.smoke_test,
         num_workers=args.num_workers,

@@ -232,3 +232,18 @@ def test_example_move_reaches_the_runtime(runtime):
     adapter.ensure_runtime_for_scenario(movie_scenario())
     contexts = adapter.runtime_artifacts.guidance_by_node_id.values()
     assert any(c.example_move.startswith("move ") for c in contexts)
+
+
+def test_lookahead_user_turns_use_the_simulator_client(runtime):
+    class Simulator:
+        def __init__(self):
+            self.calls = []
+
+        def generate_text(self, prompt, model=None, **kwargs):
+            self.calls.append(model)
+            return "user: sounds good"
+
+    simulator = Simulator()
+    adapter = make(CarpFullAssistant, runtime, lookahead_client=simulator, lookahead_model="sim-model")
+    reply = adapter._simulate_one_user_turn(movie_scenario(), list(HISTORY))
+    assert reply == "sounds good" and simulator.calls == ["sim-model"] and adapter.client.prompts == []

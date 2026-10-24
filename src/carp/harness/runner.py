@@ -95,6 +95,8 @@ class EvalConfig:
     max_retries: int = 2
     retry_backoff_seconds: float = 2.0
     llm_base_url: str | None = None
+    # Separate endpoint for the assistant only (user simulator and moderator stay on llm_base_url).
+    assistant_llm_base_url: str | None = None
     embedding_base_url: str | None = None
     smoke_test: bool = False
     num_workers: int = 1
@@ -429,6 +431,18 @@ def build_runtime_components(
             default_thinking_level=config.thinking_level,
         )
 
+    assistant_client = llm_client
+    if client is None and assistant is None and config.assistant_llm_base_url:
+        assistant_client = VllmClient(
+            base_url=config.assistant_llm_base_url,
+            embedding_base_url=config.embedding_base_url,
+            max_retries=config.max_retries,
+            retry_backoff_seconds=config.retry_backoff_seconds,
+            default_timeout_seconds=config.request_timeout_seconds,
+            default_thinking_budget=config.thinking_budget,
+            default_thinking_level=config.thinking_level,
+        )
+
     resolved_carp_node_annotations_path = config.carp_node_annotations_path
     resolved_carp_path_guidance_path = config.carp_path_guidance_path
     if config.carp_graph_annotations_path is not None:
@@ -437,7 +451,9 @@ def build_runtime_components(
         resolved_carp_path_guidance_path = (annotations_dir / "path_guidance.jsonl").resolve()
 
     assistant_builder_kwargs = {
-        "client": llm_client,
+        "client": assistant_client,
+        "lookahead_client": llm_client,
+        "lookahead_model": config.user_model,
         "model": config.assistant_model,
         "difftod_generation_path": config.difftod_generation_path,
         "difftod_semantic_guidance_number": config.difftod_semantic_guidance_number,

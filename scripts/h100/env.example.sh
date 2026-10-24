@@ -12,3 +12,6 @@ export CARP_GENERATION_MODEL=Qwen/Qwen3.5-9B
 export CARP_EMBEDDING_MODEL=Qwen/Qwen3-Embedding-8B
 export CARP_LLM_BASE_URL=http://127.0.0.1:8000/v1
 export CARP_EMBEDDING_BASE_URL=http://127.0.0.1:8001/v1
+# Optional assistant-only backbone (scripts/h100/serve_assistant.sh, port 8002).
+export CARP_ASSISTANT_MODEL_PATH=/path/to/models/Qwen3.8-27B-FP8/<snapshot>
+export CARP_ASSISTANT_MODEL=Qwen/Qwen3.8-27B-FP8
