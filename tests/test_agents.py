@@ -194,3 +194,41 @@ def test_registry_requires_artifacts(runtime):
     })
     assert isinstance(adapter, CarpFullAssistant)
     assert (adapter.carp_ood_top_k, adapter.carp_ood_num_candidates) == (5, 10)
+
+
+def test_guided_prompt_options():
+    from carp.agents.carp_r import build_guided_assistant_prompt
+    from carp.harness.prompts import build_assistant_turn_prompt as harness_prompt
+
+    scenario = movie_scenario()
+    guidance = GuidanceContext(
+        source_node_id="v", goal_node_id="g", path_node_ids=("v", "g"), guidance_title="", guidance="go",
+        step_guidance=("Bridge to the target.",), success_signal="User asks for details.", risks=("Pushing.",),
+        current_node_summary_short="User is open.", example_move="Have you seen X?", example_reply="Not yet!",
+    )
+    plain = build_guided_assistant_prompt(scenario, list(HISTORY), guidance)
+    assert "When:" not in plain and "Example move" not in plain
+    rich = build_guided_assistant_prompt(scenario, list(HISTORY), guidance, context=True, example=True)
+    assert rich.startswith(build_assistant_turn_prompt(scenario, list(HISTORY)))
+    for line in ("When: User is open.", "Next move:\n- Bridge to the target.", "Expected user reaction: User asks for details.",
+                 "Avoid: Pushing.", "assistant: Have you seen X?\nuser: Not yet!"):
+        assert line in rich
+    harness = build_guided_assistant_prompt(scenario, list(HISTORY), guidance, base_prompt="harness")
+    assert harness.startswith(harness_prompt(scenario, list(HISTORY)))
+
+
+def test_harness_base_prompt_for_unguided_turns(runtime):
+    from carp.harness.prompts import build_assistant_turn_prompt as harness_prompt
+
+    adapter = make(CarpRAssistant, runtime, carp_h_cover=0.0, carp_base_prompt="harness")
+    adapter.generate_reply(movie_scenario(), [])
+    assert adapter.client.prompts == [harness_prompt(movie_scenario(), [])]
+    with pytest.raises(ValueError, match="carp_base_prompt"):
+        make(CarpRAssistant, runtime, carp_base_prompt="fancy")
+
+
+def test_example_move_reaches_the_runtime(runtime):
+    adapter = make(CarpRAssistant, runtime, carp_h_cover=1e9)
+    adapter.ensure_runtime_for_scenario(movie_scenario())
+    contexts = adapter.runtime_artifacts.guidance_by_node_id.values()
+    assert any(c.example_move.startswith("move ") for c in contexts)

@@ -22,5 +22,11 @@
     "unseen_target_pool": 464,
     "count": 200,
     "ids_sha256": "81c4ce5c2034b82314d1ff0b1a5ba4ec8ad7f00793f2b0f6a02697d2d1840d7d"
+  },
+  "durecdial_dev": {
+    "source": "dialogue_dev.jsonl",
+    "pool": 598,
+    "count": 200,
+    "ids_sha256": "d6156c2cc8e3e06e3fe8d110caef882ba0c2a4095be5869aeaa74b4f1ea1f0fd"
   }
 }

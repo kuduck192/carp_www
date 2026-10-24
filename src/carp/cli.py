@@ -114,6 +114,16 @@ def add_eval_arguments(parser: argparse.ArgumentParser) -> None:
         "among nodes within d_1 + margin.",
     )
     parser.add_argument("--carp-selection-margin", type=float, default=0.25)
+    parser.add_argument(
+        "--carp-guidance-context", action="store_true", help="Covered prompt adds When / Expected user reaction / Avoid."
+    )
+    parser.add_argument(
+        "--carp-guidance-example", action="store_true", help="Covered prompt adds one observed move that advanced."
+    )
+    parser.add_argument(
+        "--carp-base-prompt", choices=("legacy", "harness"), default="legacy",
+        help="Base assistant prompt of the planner: its legacy prompt or the evaluation harness prompt.",
+    )
     parser.add_argument("--user-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--moderator-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--max-turns", type=int, default=10)
@@ -161,6 +171,9 @@ def run_eval_command(args: argparse.Namespace) -> int:
         carp_h_cover=args.carp_h_cover,
         carp_selection=args.carp_selection,
         carp_selection_margin=args.carp_selection_margin,
+        carp_guidance_context=args.carp_guidance_context,
+        carp_guidance_example=args.carp_guidance_example,
+        carp_base_prompt=args.carp_base_prompt,
         user_model=args.user_model,
         moderator_model=args.moderator_model,
         max_turns=args.max_turns,
@@ -562,7 +575,7 @@ def build_parser() -> argparse.ArgumentParser:
     ann.add_argument("--model", default=None)
     ann.add_argument("--llm-base-url", default=None)
     ann.add_argument("--workers", type=int, default=64)
-    ann.add_argument("--prompt-style", choices=("default", "advance"), default="default")
+    ann.add_argument("--prompt-style", choices=("default", "advance", "bridge"), default="default")
     ann.add_argument("--two-stage", action="store_true", help="Legacy node-then-path annotation instead.")
     ann.set_defaults(handler=run_annotate_command)
 

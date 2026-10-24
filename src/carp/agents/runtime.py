@@ -39,6 +39,9 @@ class GuidanceContext:
     next_node_assistant_strategy: str = ""
     # Cost of the annotated path to the goal; used to choose among covered nodes.
     path_distance: float | None = None
+    # One observed move that advanced from this node (another user and target), with the user's reply.
+    example_move: str = ""
+    example_reply: str = ""
 
 
 @dataclass(frozen=True)
@@ -192,6 +195,8 @@ def _build_guidance_context(
         next_node_user_stance=next_user_stance,
         next_node_assistant_strategy=next_assistant_strategy,
         path_distance=(float(record["path_distance"]) if record.get("path_distance") is not None else None),
+        example_move=str(record.get("example_move") or "").strip(),
+        example_reply=str(record.get("example_reply") or "").strip(),
     )
 
 

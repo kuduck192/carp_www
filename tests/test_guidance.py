@@ -63,6 +63,7 @@ def test_annotate_graph_records_and_resume(built, tmp_path):
     assert "Moves that advanced toward acceptance:" in prompt and "assistant: move" in prompt
     assert "recommend the target now" not in prompt
     assert "recommend the target now" in build_guidance_prompt(source, "advance")
+    assert "[user's favourite X]" in build_guidance_prompt(source, "bridge")
     with pytest.raises(ValueError, match="prompt_style"):
         annotate_graph(graph_pkl, tmp_path / "bad", generate=fake_guidance, domain="movie", prompt_style="loud")
 
@@ -80,6 +81,7 @@ def test_annotate_graph_records_and_resume(built, tmp_path):
         item = by_id[record["source_node_id"]]
         assert record["step_guidance"] == [f"next move from {item['node_id']}"] == [record["guidance"]]
         assert record["path_distance"] == pytest.approx(item["path_distance"]) and record["annotation_parse_ok"]
+        assert record["example_move"] == (item["advancing"][0]["move"] if item["advancing"] else "")
     assert len(paths) == sum(1 for item in evidence if not item["is_anchor"])
 
     calls.clear()

@@ -40,7 +40,7 @@ NUM_ADVANCING_MOVES = 3
 NUM_STALLED_MOVES = 2
 MAX_LINE_CHARS = 300
 RAW_NAME = "guidance_raw.jsonl"
-PROMPT_STYLES = ("default", "advance")
+PROMPT_STYLES = ("default", "advance", "bridge")
 
 
 def _turn_lines(text: str) -> list[str]:
@@ -154,6 +154,13 @@ def build_guidance_prompt(evidence: dict[str, Any], style: str = "default") -> s
     if evidence["is_anchor"]:
         next_move_rule = (
             "- next_move: one imperative sentence (<= 25 words) on how to consolidate the acceptance and close smoothly."
+        )
+    elif style == "bridge":
+        next_move_rule = (
+            "- next_move: one imperative sentence (<= 25 words) that builds a bridge: connect something the user "
+            "stated or likes (a favourite item, person, genre, place or attribute) to one attribute the target "
+            "shares with it, then move one step toward the target. Write placeholders such as "
+            "[user's favourite X] and [the target] instead of names. Generalize from the advancing moves."
         )
     elif style == "advance":
         next_move_rule = (
@@ -296,6 +303,9 @@ def _records(item: dict[str, Any], guidance: dict[str, str]) -> tuple[dict[str, 
         "success_signal": guidance["success_signal"],
         "risks": [guidance["risk"]],
         "num_advancing_moves": len(item["advancing"]),
+        # The most advancing observed move from this node (another user and target), shown as an example.
+        "example_move": item["advancing"][0]["move"] if item["advancing"] else "",
+        "example_reply": item["advancing"][0]["reply"] if item["advancing"] else "",
         "annotation_parse_ok": True,
     }
     return node_record, path_record

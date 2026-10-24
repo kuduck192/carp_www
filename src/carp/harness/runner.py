@@ -75,6 +75,9 @@ class EvalConfig:
     carp_h_cover: float | None = None
     carp_selection: str = "min_path"
     carp_selection_margin: float = 0.25
+    carp_guidance_context: bool = False
+    carp_guidance_example: bool = False
+    carp_base_prompt: str = "legacy"
     user_model: str | None = None
     moderator_model: str | None = None
     max_turns: int = 10
@@ -450,6 +453,9 @@ def build_runtime_components(
         "carp_h_cover": config.carp_h_cover,
         "carp_selection": config.carp_selection,
         "carp_selection_margin": config.carp_selection_margin,
+        "carp_guidance_context": config.carp_guidance_context,
+        "carp_guidance_example": config.carp_guidance_example,
+        "carp_base_prompt": config.carp_base_prompt,
         "max_turns": config.max_turns,
         "temperature": config.temperature,
         "max_output_tokens": config.max_output_tokens,

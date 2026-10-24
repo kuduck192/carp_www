@@ -11,6 +11,7 @@ import torch
 from ..graph.build import MRNAgentAdapter, _pairwise_distance_matrix
 from ..harness.dataset import Message, Scenario
 from ..harness.parsing import TextGenerationClient
+from ..harness.prompts import build_assistant_turn_prompt as build_harness_assistant_turn_prompt
 
 # from ..prompts import build_assistant_turn_prompt
 from ..harness.prompts import (
@@ -172,20 +173,47 @@ def resolve_default_graph_samples_path() -> Path:
     return _resolve_default_graph_samples_path()
 
 
+BASE_PROMPTS = ("legacy", "harness")
+
+
+def build_base_assistant_prompt(scenario: Scenario, history: list[Message], base_prompt: str = "legacy") -> str:
+    """Unguided assistant prompt: the planner's legacy prompt or the evaluation harness prompt."""
+    if base_prompt == "harness":
+        return build_harness_assistant_turn_prompt(scenario, history)
+    return build_assistant_turn_prompt(scenario, history)
+
+
 def build_guided_assistant_prompt(
     scenario: Scenario,
     history: list[Message],
     guidance: GuidanceContext,
+    *,
+    context: bool = False,
+    example: bool = False,
+    base_prompt: str = "legacy",
 ) -> str:
-    base_prompt = build_assistant_turn_prompt(scenario, history)
+    """Covered-turn prompt. `context` adds when the guidance applies, the expected user reaction and the
+    risk; `example` adds one observed move that advanced from this node (from another user and target)."""
+    base_prompt = build_base_assistant_prompt(scenario, history, base_prompt)
     next_step = guidance.step_guidance[:1]
 
     lines = [base_prompt, "", "Retrieved Guidance:"]
     # if guidance.guidance:
     #     lines.append(f"Guidance: {guidance.guidance}")
+    if context and guidance.current_node_summary_short:
+        lines.append(f"When: {guidance.current_node_summary_short}")
     if next_step:
         lines.append("Next move:")
         lines.extend(f"- {step}" for step in next_step)
+    if context and guidance.success_signal:
+        lines.append(f"Expected user reaction: {guidance.success_signal}")
+    if context and guidance.risks:
+        lines.append(f"Avoid: {guidance.risks[0]}")
+    if example and guidance.example_move:
+        lines.append("Example move that worked with a different user and target (adapt it; do not copy its names):")
+        lines.append(f"assistant: {guidance.example_move}")
+        if guidance.example_reply:
+            lines.append(f"user: {guidance.example_reply}")
     lines.append("Write the next assistant reply naturally and concisely. Do not mention internal planning.")
     return "\n".join(lines)
 
@@ -210,6 +238,11 @@ class CarpRAssistant:
     # "near_min_path" (smallest path cost among nodes within d_1 + margin).
     carp_selection: str = "min_path"
     carp_selection_margin: float = 0.25
+    # Covered-prompt format: extra guidance context (F1), an observed example move (F2), and the base
+    # prompt used for unguided and guided turns (F3: "harness" is the evaluation harness prompt).
+    carp_guidance_context: bool = False
+    carp_guidance_example: bool = False
+    carp_base_prompt: str = "legacy"
     name: str = "carp_r"
     runtime_artifacts: CarpRuntimeArtifacts | None = None
     _dialogue_is_ood: bool = field(init=False, default=False, repr=False)
@@ -224,6 +257,8 @@ class CarpRAssistant:
     _runtime_artifacts_provided: bool = field(init=False, default=False, repr=False)
 
     def __post_init__(self) -> None:
+        if self.carp_base_prompt not in BASE_PROMPTS:
+            raise ValueError(f"carp_base_prompt must be one of {BASE_PROMPTS}, got {self.carp_base_prompt!r}.")
         if self.carp_selection not in SELECTION_RULES:
             raise ValueError(f"carp_selection must be one of {SELECTION_RULES}, got {self.carp_selection!r}.")
         self._runtime_artifacts_provided = self.runtime_artifacts is not None
@@ -718,6 +753,9 @@ class CarpRAssistant:
             scenario,
             history,
             guidance,
+            context=bool(getattr(self, "carp_guidance_context", False)),
+            example=bool(getattr(self, "carp_guidance_example", False)),
+            base_prompt=getattr(self, "carp_base_prompt", "legacy"),
         )
         raw_text = self.client.generate_text(
             prompt,
@@ -731,7 +769,7 @@ class CarpRAssistant:
         return normalize_role_output(raw_text)
 
     def generate_reply_base(self, scenario: Scenario, history: list[Message]) -> str:
-        prompt = build_assistant_turn_prompt(scenario, history)
+        prompt = build_base_assistant_prompt(scenario, history, getattr(self, "carp_base_prompt", "legacy"))
         raw_text = self.client.generate_text(
             prompt,
             self.model,
