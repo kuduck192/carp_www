@@ -15,9 +15,10 @@ def synthetic_corpus(num_dialogues=40, length=5, dim=16, seed=0):
         base = rng.normal(size=dim)
         states = []
         for t in range(length + 1):
+            turns = "".join(f"system: move {d}-{k}\nuser: reply {d}-{k}\n" for k in range(t)) or "[Empty Conversation]"
             text = (
                 f"[Environment]\nx\n\n[Domain]\n{domain}\n\n[Target Item]\n\"i{d}\"\n\n"
-                f"[User Profile]\np\n\n[Current Dialogue State]\nturn {t}"
+                f"[User Profile]\np\n\n[Current Dialogue State]\n{turns}"
             )
             states.append({"kind": "state", "t": t, "text": text})
             vector = base * 0.1 + np.eye(dim)[t] * 3 + rng.normal(scale=0.1, size=dim)
@@ -40,6 +41,21 @@ def _instance(schema, hint=""):
     if kind in ("integer", "number"):
         return 0
     return f"{hint} text"
+
+
+def fake_guidance(prompt, schema):
+    """Schema-valid guidance for the one-stage annotator."""
+    node_id = schema["properties"]["node_id"]["enum"][0]
+    return json.dumps(
+        {
+            "node_id": node_id,
+            "summary_short": f"situation of {node_id}",
+            "user_stance": "receptive",
+            "next_move": f"next move from {node_id}",
+            "success_signal": "user agrees",
+            "risk": "pushing too hard",
+        }
+    )
 
 
 class FakeAnnotationClient:
@@ -78,25 +94,14 @@ def built(tmp_path_factory):
 
 @pytest.fixture(scope="session")
 def annotated(built):
-    """Annotations for every domain graph in the canonical <root>/path_annotations/carp_graph/<domain>/ layout."""
-    import carp.graph.annotate as annotate
+    """One-stage guidance for every domain graph in the canonical <root>/path_annotations/carp_graph/<domain>/."""
+    from pathlib import Path
+
+    from carp.graph.guidance import annotate_graph
 
     _, _, outputs = built
-    original = annotate.resolve_generation_runtime
-    annotate.resolve_generation_runtime = lambda **_: ("vllm", (), lambda env: "local", FakeAnnotationClient)
-    try:
-        for domain, graph_pkl in outputs.items():
-            graph_pkl = annotate.Path(graph_pkl)
-            annotate.run_annotation(
-                graph_pkl,
-                output_dir=graph_pkl.parent.parent / "path_annotations" / "carp_graph" / domain,
-                model_name="fake",
-                top_k=5,
-                request_shard_size=5,
-                dijkstra_sample_size=5,
-                local_request_max_retries=0,
-                verbose=False,
-            )
-    finally:
-        annotate.resolve_generation_runtime = original
+    for domain, graph_pkl in outputs.items():
+        graph_pkl = Path(graph_pkl)
+        out_dir = graph_pkl.parent.parent / "path_annotations" / "carp_graph" / domain
+        annotate_graph(graph_pkl, out_dir, generate=fake_guidance, domain=domain, workers=4)
     return built

@@ -371,10 +371,45 @@ def run_build_graph_command(args: argparse.Namespace) -> int:
 
 
 def run_annotate_command(args: argparse.Namespace) -> int:
+    graph_pkls = sorted(Path(args.graph_dir).glob("carp_graph_*.pkl"))
+    if not args.two_stage:
+        from .graph.guidance import annotate_graph
+        from .llm.vllm_client import VllmClient
+
+        client = VllmClient(
+            base_url=args.llm_base_url, max_retries=3, retry_backoff_seconds=5.0, default_timeout_seconds=300.0
+        )
+
+        def generate(prompt: str, schema: dict[str, Any]) -> str:
+            return client.generate_text(
+                prompt,
+                args.model,
+                temperature=0.0,
+                max_output_tokens=512,
+                thinking_budget=0,
+                thinking_level="none",
+                response_mime_type="application/json",
+                response_schema=schema,
+            )
+
+        summary = {}
+        for graph_pkl in graph_pkls:
+            domain = graph_pkl.stem.removeprefix("carp_graph_")
+            manifest = annotate_graph(
+                graph_pkl, args.out_dir / domain, generate=generate, domain=domain, workers=args.workers
+            )
+            summary[domain] = {
+                key: manifest[key]
+                for key in ("planning_nodes", "anchors", "nodes_reaching_anchor", "annotated_nodes", "path_guidance_records")
+            } | {"failed_nodes": len(manifest["failed_nodes"])}
+            print(json.dumps({domain: summary[domain]}), flush=True)
+        print(json.dumps(summary, indent=2))
+        return 0
+
     from .graph.annotate import run_annotation
 
     reports = {}
-    for graph_pkl in sorted(Path(args.graph_dir).glob("carp_graph_*.pkl")):
+    for graph_pkl in graph_pkls:
         domain = graph_pkl.stem.removeprefix("carp_graph_")
         result = run_annotation(
             graph_pkl,
@@ -490,10 +525,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     graph.set_defaults(handler=run_build_graph_command)
 
-    ann = subparsers.add_parser("annotate", help="Annotate graph nodes and goal paths into guidance.")
+    ann = subparsers.add_parser("annotate", help="One LLM call per node: guidance from progress-ranked observed moves.")
     ann.add_argument("--graph-dir", type=Path, required=True)
     ann.add_argument("--out-dir", type=Path, required=True)
     ann.add_argument("--model", default=None)
+    ann.add_argument("--llm-base-url", default=None)
+    ann.add_argument("--workers", type=int, default=64)
+    ann.add_argument("--two-stage", action="store_true", help="Legacy node-then-path annotation instead.")
     ann.set_defaults(handler=run_annotate_command)
 
     report = subparsers.add_parser("report", help="SR / AvgT tables for <runs-root>/<dataset>/<method> runs.")
