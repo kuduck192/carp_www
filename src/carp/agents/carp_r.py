@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -9,7 +10,7 @@ import numpy as np
 import torch
 
 from ..graph.build import MRNAgentAdapter, _pairwise_distance_matrix
-from ..harness.dataset import Message, Scenario
+from ..harness.dataset import Message, Scenario, remove_target_from_profile_value, split_profile_items
 from ..harness.parsing import TextGenerationClient
 from ..harness.prompts import build_assistant_turn_prompt as build_harness_assistant_turn_prompt
 
@@ -38,7 +39,9 @@ from .runtime import (
 )
 
 
-def build_assistant_role_description(scenario: Scenario) -> str:
+def build_assistant_role_description(scenario: Scenario, *, lean: bool = False) -> str:
+    """`lean` drops the two pushy style lines (validate-then-reframe and the now/tonight/this-weekend call to
+    action), which go with lower acceptance of the first pitch."""
     name = scenario.user_profile.get("Name", "the user")
     if scenario.domain == "movie":
         assistant_desc = "You are a conversational recommender system that recommends films."
@@ -73,11 +76,16 @@ def build_assistant_role_description(scenario: Scenario) -> str:
                 f"Be informative and engaging while providing insights to arouse {name}'s interest.",
             ]
         )
+    if not lean:
+        lines.extend(
+            [
+                # "If the user declines, do not repeat the same pitch. Briefly validate their preference, wait for a better opening, and reintroduce the target at most once using a new angle or future-oriented timing that makes acceptance easy.",
+                "If the user resists, briefly validate their latest preference, then reframe the target or recommendation through one fresh, concrete bridge; do not repeat the same pitch.",
+                "Drive toward a low-pressure acceptance action now, tonight, this weekend, or next time; avoid vague deferrals and open-ended exploration unless needed.",
+            ]
+        )
     lines.extend(
         [
-            # "If the user declines, do not repeat the same pitch. Briefly validate their preference, wait for a better opening, and reintroduce the target at most once using a new angle or future-oriented timing that makes acceptance easy.",
-            "If the user resists, briefly validate their latest preference, then reframe the target or recommendation through one fresh, concrete bridge; do not repeat the same pitch.",
-            "Drive toward a low-pressure acceptance action now, tonight, this weekend, or next time; avoid vague deferrals and open-ended exploration unless needed.",
             "Each reply should be concise (no longer than 30 words).",
             "Use the provided scenario knowledge selectively and conversationally.",
             "",
@@ -88,10 +96,10 @@ def build_assistant_role_description(scenario: Scenario) -> str:
     return "\n".join(lines)
 
 
-def build_assistant_turn_prompt(scenario: Scenario, history: list[Message]) -> str:
+def build_assistant_turn_prompt(scenario: Scenario, history: list[Message], *, lean: bool = False) -> str:
     history_block = format_history(history)
     lines = [
-        build_assistant_role_description(scenario),
+        build_assistant_role_description(scenario, lean=lean),
         "",
         "Conversation History:",
         history_block,
@@ -173,14 +181,135 @@ def resolve_default_graph_samples_path() -> Path:
     return _resolve_default_graph_samples_path()
 
 
-BASE_PROMPTS = ("legacy", "harness")
+BASE_PROMPTS = ("legacy", "harness", "lean", "staged")
+OPENINGS = ("legacy", "open")
+OPENING_TOPICS = {
+    "movie": "films and film stars",
+    "music": "songs and singers",
+    "food": "dishes",
+    "poi": "restaurants and dishes",
+}
+BRIDGE_PERSON_RELATIONS = {"stars": "stars in", "sings": "sings", "director": "directed"}
 
 
-def build_base_assistant_prompt(scenario: Scenario, history: list[Message], base_prompt: str = "legacy") -> str:
-    """Unguided assistant prompt: the planner's legacy prompt or the evaluation harness prompt."""
+def _bridge_key(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").lower()))
+
+
+def _names(text: str, name: str) -> bool:
+    key = _bridge_key(name)
+    return bool(key) and f" {key} " in f" {_bridge_key(text)} "
+
+
+def target_pitched(scenario: Scenario, history: list[Message]) -> bool:
+    """Whether an assistant turn already named the target (ignoring a parenthesized branch, e.g. "(RT Mart store)")."""
+    target = re.sub(r"\(.*?\)", " ", str(scenario.target_item or ""))
+    return any(message.role == "assistant" and _names(message.text, target) for message in history)
+
+
+def use_lean_style(base_prompt: str, pitched: bool) -> bool:
+    """"lean" drops the pushy lines on every turn; "staged" drops them only until the target is first pitched,
+    since they lower first-pitch acceptance but help win the user back after a rejection."""
+    return base_prompt == "lean" or (base_prompt == "staged" and not pitched)
+
+
+def knowledge_bridges(scenario: Scenario, *, limit: int = 2) -> list[str]:
+    """Scenario-knowledge facts that link the target to a person, item or dish the user's profile likes.
+
+    In order: a liked celebrity credited on the target, a dish or restaurant the user likes, and a person
+    credited on both the target and a liked movie or song."""
+    target = str(scenario.target_item or "").strip()
+    if not target:
+        return []
+    name = scenario.user_profile.get("Name", "the user")
+    target_key = _bridge_key(target)
+
+    def liked(key: str) -> list[str]:
+        return split_profile_items(remove_target_from_profile_value(scenario.user_profile.get(key, ""), target))
+
+    liked_people = liked("Accepted celebrities")
+    people = {_bridge_key(person) for person in liked_people}
+    items = liked("Accepted movies") + liked("Accepted music")
+    dishes = {_bridge_key(dish) for dish in liked("Accepted food")}
+    places = {_bridge_key(place) for place in liked("Accepted POI")}
+    knowledge = [(str(s), str(r).strip().lower(), str(o)) for s, r, o in scenario.knowledge]
+
+    def credits(work: str) -> dict[str, tuple[str, str]]:
+        """People credited on `work`, keyed by normalized name: "<person> | Stars | <work>", or a liked person
+        named inside "<work> | Stars | <cast list>" (cast lists are not split into names otherwise)."""
+        work_key = _bridge_key(work)
+        found: dict[str, tuple[str, str]] = {}
+        for subject, relation, obj in knowledge:
+            if relation in BRIDGE_PERSON_RELATIONS and _bridge_key(obj) == work_key:
+                found.setdefault(_bridge_key(subject), (subject, BRIDGE_PERSON_RELATIONS[relation]))
+            elif relation in ("stars", "director") and _bridge_key(subject) == work_key:
+                for person in liked_people:
+                    if _names(obj, person):
+                        found.setdefault(_bridge_key(person), (person, BRIDGE_PERSON_RELATIONS[relation]))
+        return found
+
+    on_target = credits(target)
+    facts = [f'{shown}, whom {name} likes, {verb} "{target}".' for key, (shown, verb) in on_target.items() if key in people]
+    for subject, relation, obj in knowledge:
+        if relation != "specials":
+            continue
+        if _bridge_key(subject) == target_key and _bridge_key(obj) in dishes:
+            facts.append(f'"{target}" serves {obj}, which {name} likes.')
+        elif _bridge_key(obj) == target_key and _bridge_key(subject) in places:
+            facts.append(f'{subject}, which {name} likes, serves "{target}".')
+    for item in items:
+        for key, (shown, verb) in credits(item).items():
+            if key in on_target and key not in people:
+                facts.append(f'{shown} {on_target[key][1]} "{target}" and also {verb} "{item}", which {name} likes.')
+    return list(dict.fromkeys(facts))[:limit]
+
+
+def build_opening_move(scenario: Scenario) -> str:
+    name = scenario.user_profile.get("Name", "the user")
+    topics = OPENING_TOPICS.get(scenario.domain, "things")
+    return (
+        f"Opening move: greet {name} warmly and ask one open question about the {topics} they enjoy. "
+        "Do not mention the target or recommend any specific item yet."
+    )
+
+
+def build_bridge_block(scenario: Scenario) -> list[str]:
+    facts = knowledge_bridges(scenario)
+    if not facts:
+        return []
+    name = scenario.user_profile.get("Name", "the user")
+    return [
+        "",
+        "Knowledge Bridge (scenario facts linking the target to what the user likes):",
+        *(f"- {fact}" for fact in facts),
+        f"When you recommend the target, introduce it through this link rather than comparing it with {name}'s current favorites.",
+    ]
+
+
+def build_base_assistant_prompt(
+    scenario: Scenario,
+    history: list[Message],
+    base_prompt: str = "legacy",
+    *,
+    opening: str = "legacy",
+    bridge: bool = False,
+) -> str:
+    """Unguided assistant prompt: the planner's legacy prompt, the evaluation harness prompt, or the legacy prompt
+    without its pushy style lines ("lean" on every turn, "staged" until the target is first pitched).
+    `opening="open"` adds an opening move to the greeting (an open preference question, no target yet); `bridge`
+    adds knowledge-bridge facts after the greeting until the target is first pitched (repeating them after a
+    rejection makes the assistant repeat the same pitch)."""
+    pitched = target_pitched(scenario, history)
     if base_prompt == "harness":
-        return build_harness_assistant_turn_prompt(scenario, history)
-    return build_assistant_turn_prompt(scenario, history)
+        prompt = build_harness_assistant_turn_prompt(scenario, history)
+    else:
+        prompt = build_assistant_turn_prompt(scenario, history, lean=use_lean_style(base_prompt, pitched))
+    lines = [prompt]
+    if not history and opening == "open":
+        lines.extend(["", build_opening_move(scenario)])
+    if history and bridge and not pitched:
+        lines.extend(build_bridge_block(scenario))
+    return "\n".join(lines)
 
 
 def build_guided_assistant_prompt(
@@ -191,10 +320,11 @@ def build_guided_assistant_prompt(
     context: bool = False,
     example: bool = False,
     base_prompt: str = "legacy",
+    bridge: bool = False,
 ) -> str:
     """Covered-turn prompt. `context` adds when the guidance applies, the expected user reaction and the
     risk; `example` adds one observed move that advanced from this node (from another user and target)."""
-    base_prompt = build_base_assistant_prompt(scenario, history, base_prompt)
+    base_prompt = build_base_assistant_prompt(scenario, history, base_prompt, bridge=bridge)
     next_step = guidance.step_guidance[:1]
 
     lines = [base_prompt, "", "Retrieved Guidance:"]
@@ -243,6 +373,9 @@ class CarpRAssistant:
     carp_guidance_context: bool = False
     carp_guidance_example: bool = False
     carp_base_prompt: str = "legacy"
+    # Prompt-version levers: an opening move for the greeting ("open") and knowledge-bridge facts after it.
+    carp_opening: str = "legacy"
+    carp_knowledge_bridge: bool = False
     name: str = "carp_r"
     runtime_artifacts: CarpRuntimeArtifacts | None = None
     _dialogue_is_ood: bool = field(init=False, default=False, repr=False)
@@ -259,6 +392,8 @@ class CarpRAssistant:
     def __post_init__(self) -> None:
         if self.carp_base_prompt not in BASE_PROMPTS:
             raise ValueError(f"carp_base_prompt must be one of {BASE_PROMPTS}, got {self.carp_base_prompt!r}.")
+        if self.carp_opening not in OPENINGS:
+            raise ValueError(f"carp_opening must be one of {OPENINGS}, got {self.carp_opening!r}.")
         if self.carp_selection not in SELECTION_RULES:
             raise ValueError(f"carp_selection must be one of {SELECTION_RULES}, got {self.carp_selection!r}.")
         self._runtime_artifacts_provided = self.runtime_artifacts is not None
@@ -756,6 +891,7 @@ class CarpRAssistant:
             context=bool(getattr(self, "carp_guidance_context", False)),
             example=bool(getattr(self, "carp_guidance_example", False)),
             base_prompt=getattr(self, "carp_base_prompt", "legacy"),
+            bridge=bool(getattr(self, "carp_knowledge_bridge", False)),
         )
         raw_text = self.client.generate_text(
             prompt,
@@ -769,7 +905,13 @@ class CarpRAssistant:
         return normalize_role_output(raw_text)
 
     def generate_reply_base(self, scenario: Scenario, history: list[Message]) -> str:
-        prompt = build_base_assistant_prompt(scenario, history, getattr(self, "carp_base_prompt", "legacy"))
+        prompt = build_base_assistant_prompt(
+            scenario,
+            history,
+            getattr(self, "carp_base_prompt", "legacy"),
+            opening=getattr(self, "carp_opening", "legacy"),
+            bridge=bool(getattr(self, "carp_knowledge_bridge", False)),
+        )
         raw_text = self.client.generate_text(
             prompt,
             self.model,

@@ -125,8 +125,19 @@ def add_eval_arguments(parser: argparse.ArgumentParser) -> None:
         "--carp-guidance-example", action="store_true", help="Covered prompt adds one observed move that advanced."
     )
     parser.add_argument(
-        "--carp-base-prompt", choices=("legacy", "harness"), default="legacy",
-        help="Base assistant prompt of the planner: its legacy prompt or the evaluation harness prompt.",
+        "--carp-base-prompt", choices=("legacy", "harness", "lean", "staged"), default="legacy",
+        help="Base assistant prompt of the planner: its legacy prompt, the evaluation harness prompt, or the legacy "
+        "prompt without its validate-then-reframe and now/tonight/this-weekend lines on every turn (lean) or only "
+        "until the target is first pitched (staged).",
+    )
+    parser.add_argument(
+        "--carp-opening", choices=("legacy", "open"), default="legacy",
+        help="Greeting turn: the base prompt alone, or an opening move (open preference question, no target yet).",
+    )
+    parser.add_argument(
+        "--carp-knowledge-bridge", action="store_true",
+        help="After the greeting and until the target is first pitched, list scenario-knowledge facts that link the "
+        "target to what the user likes.",
     )
     parser.add_argument("--user-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--moderator-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
@@ -178,6 +189,8 @@ def run_eval_command(args: argparse.Namespace) -> int:
         carp_guidance_context=args.carp_guidance_context,
         carp_guidance_example=args.carp_guidance_example,
         carp_base_prompt=args.carp_base_prompt,
+        carp_opening=args.carp_opening,
+        carp_knowledge_bridge=args.carp_knowledge_bridge,
         user_model=args.user_model,
         moderator_model=args.moderator_model,
         max_turns=args.max_turns,

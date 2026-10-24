@@ -17,6 +17,9 @@ from ..harness.prompts import (
 from .carp_r import (
     CarpRAssistant,
     RetrievedGuidance,
+    build_bridge_block,
+    target_pitched,
+    use_lean_style,
 )
 
 
@@ -47,7 +50,8 @@ OOD_CANDIDATE_LINE_RE = re.compile(r"^\s*(\d+)\s*[\).:-]\s*(.+?)\s*$")
 from ..harness.prompts import *
 
 
-def build_assistant_role_description_for_ood(scenario: Scenario) -> str:
+def build_assistant_role_description_for_ood(scenario: Scenario, *, lean: bool = False) -> str:
+    """`lean` drops the validate-then-reframe and now/tonight/this-weekend lines, as in the CARP-R lean prompt."""
     name = scenario.user_profile.get("Name", "the user")
     if scenario.domain == "movie":
         assistant_desc = "You are a conversational recommender system that recommends films."
@@ -72,10 +76,15 @@ def build_assistant_role_description_for_ood(scenario: Scenario) -> str:
                 f"As the conversation progresses, use your domain knowledge to steer the discussion towards the target {scenario.domain} step by step.",
                 f"Be informative and engaging while providing insights to arouse {name}'s interest.",
                 # "OOD recovery priority: do not wait passively for a better opening, and do not recommend alternative non-target items.",
-                "If the user resists, briefly validate their preference, then reframe the target using their latest stated preference.",
-                f"Aim for a concrete low-commitment action on the target now, tonight, this weekend, or next time: {_target_action_guidance(scenario)}.",
             ]
         )
+        if not lean:
+            lines.extend(
+                [
+                    "If the user resists, briefly validate their preference, then reframe the target using their latest stated preference.",
+                    f"Aim for a concrete low-commitment action on the target now, tonight, this weekend, or next time: {_target_action_guidance(scenario)}.",
+                ]
+            )
         if is_durecdial_scenario(scenario):
             lines.extend(
                 [
@@ -92,10 +101,11 @@ def build_assistant_role_description_for_ood(scenario: Scenario) -> str:
                 f"As the conversation progresses, use your domain knowledge to steer the discussion toward accepting that {item_label}.",
                 f"Be informative and engaging while providing insights to arouse {name}'s interest.",
                 # "OOD recovery priority: do not wait passively for a better opening, and do not give vague non-committal suggestions.",
-                "If the user resists, briefly validate their preference, then choose a better-fitting concrete recommendation.",
                 # f"Aim for a concrete low-commitment action now, tonight, this weekend, or next time: {_target_action_guidance(scenario)}.",
             ]
         )
+        if not lean:
+            lines.append("If the user resists, briefly validate their preference, then choose a better-fitting concrete recommendation.")
         if is_durecdial_scenario(scenario):
             lines.extend(
                 [
@@ -121,12 +131,14 @@ def build_ood_batched_candidate_prompt(
     top_candidates: list[RetrievedGuidance],
     *,
     num_candidates: int,
+    lean: bool = False,
+    bridge: bool = False,
 ) -> str:
-    
-    assistant_role_description = build_assistant_role_description_for_ood(scenario)
+
+    assistant_role_description = build_assistant_role_description_for_ood(scenario, lean=lean)
     latest_user_message = _latest_history_message(history, role="user")
     latest_assistant_message = _latest_history_message(history, role="assistant")
-    
+
     history_block = format_history(history)
     assistant_turn_lines = [
         assistant_role_description,
@@ -136,8 +148,10 @@ def build_ood_batched_candidate_prompt(
         "",
     ]
 
-    
+
     lines = [*assistant_turn_lines]
+    if bridge:
+        lines.extend(build_bridge_block(scenario))
     if not is_durecdial_scenario(scenario):
         lines.extend(["", "Suggested Success-Oriented Strategy Hints:"])
         for subgoal_index, retrieved in enumerate(top_candidates, start=1):
@@ -379,6 +393,8 @@ class CarpFullAssistant(CarpRAssistant):
             history,
             top_candidates,
             num_candidates=num_candidates,
+            lean=use_lean_style(getattr(self, "carp_base_prompt", "legacy"), target_pitched(scenario, history)),
+            bridge=bool(getattr(self, "carp_knowledge_bridge", False)) and not target_pitched(scenario, history),
         )
         raw_text = self.client.generate_text(
             prompt,

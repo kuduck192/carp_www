@@ -247,3 +247,124 @@ def test_lookahead_user_turns_use_the_simulator_client(runtime):
     adapter = make(CarpFullAssistant, runtime, lookahead_client=simulator, lookahead_model="sim-model")
     reply = adapter._simulate_one_user_turn(movie_scenario(), list(HISTORY))
     assert reply == "sounds good" and simulator.calls == ["sim-model"] and adapter.client.prompts == []
+
+
+def _bridge_scenario(**profile):
+    from carp.harness.dataset import Scenario
+
+    knowledge = [
+        ("Anna Magdalena", "Stars", "Chen Huilin Jinchengwu Aaron Kwok"),
+        ("Aaron Kwok", "Stars", "Anna Magdalena"),
+        ("Kris Wu", "Stars", "Anna Magdalena"),
+        ("Kris Wu", "Sings", "There Is a Place"),
+        ("Anna Magdalena", "Rating", "7.6"),
+    ]
+    return Scenario(
+        id="b", domain="movie", target_action="Movie recommendation", target_item="Anna Magdalena",
+        user_profile={"Name": "Xinbin", **profile}, user_personality={}, knowledge=knowledge,
+    )
+
+
+def test_knowledge_bridges():
+    from carp.agents.carp_r import knowledge_bridges
+    from carp.harness.dataset import Scenario
+
+    scenario = _bridge_scenario(**{"Accepted celebrities": "Aaron Kwok", "Accepted music": "There Is a Place"})
+    assert knowledge_bridges(scenario) == [
+        'Aaron Kwok, whom Xinbin likes, stars in "Anna Magdalena".',
+        'Kris Wu stars in "Anna Magdalena" and also sings "There Is a Place", which Xinbin likes.',
+    ]
+    assert knowledge_bridges(_bridge_scenario()) == []
+    poi = Scenario(
+        id="p", domain="poi", target_action="POI recommendation", target_item="Zhaizhai Hunan Restaurant",
+        user_profile={"Name": "Pingfei", "Accepted food": "Sautéed Beef Fillet"}, user_personality={},
+        knowledge=[("Zhaizhai Hunan Restaurant", "Specials", "Sautéed Beef Fillet"),
+                   ("Zhaizhai Hunan Restaurant", "Specials", "Steamed Fish Head")],
+    )
+    assert knowledge_bridges(poi) == ['"Zhaizhai Hunan Restaurant" serves Sautéed Beef Fillet, which Pingfei likes.']
+
+
+def test_prompt_versions():
+    from carp.agents.carp_r import build_base_assistant_prompt, build_guided_assistant_prompt
+
+    scenario = _bridge_scenario(**{"Accepted celebrities": "Aaron Kwok"})
+    legacy = build_base_assistant_prompt(scenario, list(HISTORY))
+    assert legacy == build_assistant_turn_prompt(scenario, list(HISTORY))
+    lean = build_base_assistant_prompt(scenario, list(HISTORY), "lean")
+    assert "Drive toward" in legacy and "If the user resists" in legacy
+    assert "Drive toward" not in lean and "If the user resists" not in lean
+
+    greeting = build_base_assistant_prompt(scenario, [], opening="open", bridge=True)
+    assert greeting.endswith("Do not mention the target or recommend any specific item yet.")
+    assert "Opening move: greet Xinbin" in greeting and "Knowledge Bridge" not in greeting
+    later = build_base_assistant_prompt(scenario, list(HISTORY), opening="open", bridge=True)
+    assert "Opening move" not in later
+    assert '- Aaron Kwok, whom Xinbin likes, stars in "Anna Magdalena".' in later
+
+    guidance = GuidanceContext(
+        source_node_id="v", goal_node_id="g", path_node_ids=("v", "g"), guidance_title="", guidance="go",
+        step_guidance=("Bridge to the target.",), success_signal="", risks=(),
+    )
+    guided = build_guided_assistant_prompt(scenario, list(HISTORY), guidance, base_prompt="lean", bridge=True)
+    assert guided.index("Knowledge Bridge") < guided.index("Retrieved Guidance:")
+
+    # Once the target has been pitched, the bridge is dropped and "staged" returns to the legacy style lines.
+    pitched = [*HISTORY, Message("assistant", "Have you seen Anna Magdalena?"), Message("user", "Not my genre.")]
+    assert "Drive toward" not in build_base_assistant_prompt(scenario, list(HISTORY), "staged")
+    after = build_base_assistant_prompt(scenario, pitched, "staged", bridge=True)
+    assert after == build_assistant_turn_prompt(scenario, pitched)
+    assert "Knowledge Bridge" not in build_base_assistant_prompt(scenario, pitched, "lean", bridge=True)
+
+
+def test_prompt_versions_reach_the_llm(runtime):
+    from carp.agents.carp_full import build_ood_batched_candidate_prompt
+    from carp.agents.carp_r import build_base_assistant_prompt, knowledge_bridges
+
+    scenario = movie_scenario()
+    assert knowledge_bridges(scenario)
+    adapter = make(CarpRAssistant, runtime, carp_h_cover=0.0, carp_base_prompt="lean", carp_opening="open",
+                   carp_knowledge_bridge=True)
+    adapter.generate_reply(scenario, [])
+    adapter.generate_reply(scenario, list(HISTORY))
+    assert adapter.client.prompts == [
+        build_base_assistant_prompt(scenario, [], "lean", opening="open"),
+        build_base_assistant_prompt(scenario, list(HISTORY), "lean", bridge=True),
+    ]
+    with pytest.raises(ValueError, match="carp_opening"):
+        make(CarpRAssistant, runtime, carp_opening="loud")
+
+    full = make(CarpFullAssistant, runtime, carp_h_cover=0.0, carp_ood_num_candidates=3, carp_base_prompt="lean",
+                carp_knowledge_bridge=True)
+    full.generate_reply(scenario, list(HISTORY))
+    candidate_prompt = full.client.prompts[0]
+    assert "Knowledge Bridge" in candidate_prompt and "now, tonight, this weekend" not in candidate_prompt
+    assert "now, tonight, this weekend" in build_ood_batched_candidate_prompt(scenario, list(HISTORY), [], num_candidates=3)
+
+
+def test_concurrent_workers_share_one_runtime_load(runtime):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from carp.agents.carp_r import _load_agent_checkpoint
+    from carp.agents.runtime import load_runtime_artifacts_impl
+
+    calls = []
+
+    def counting_loader(path):
+        calls.append(path)
+        return _load_agent_checkpoint(path)
+
+    graphs_dir = Path(runtime["carp_graph_path"]).parent
+    annotations = graphs_dir.parent / "path_annotations" / "carp_graph" / "movie"
+    cache = {}
+
+    def load(_):
+        return load_runtime_artifacts_impl(
+            checkpoint_path=runtime["carp_head_path"], graph_path=graphs_dir / "carp_graph_movie.pkl",
+            node_annotations_path=annotations / "node_annotations.jsonl",
+            path_guidance_path=annotations / "path_guidance.jsonl", graph_samples_path=runtime["carp_graph_samples_path"],
+            prototype_block_size=64, load_agent_checkpoint=counting_loader, runtime_cache=cache,
+        )
+
+    with ThreadPoolExecutor(8) as pool:
+        loaded = list(pool.map(load, range(8)))
+    assert len(calls) == 1 and all(item is loaded[0] for item in loaded)

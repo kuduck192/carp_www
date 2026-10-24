@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import pickle
+import threading
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -15,6 +16,8 @@ from ..graph.view import get_subgoal_map
 
 DEFAULT_PROTOTYPE_BLOCK_SIZE = 512
 DEFAULT_INFERENCE_DEVICE = "cpu"
+# Evaluation workers start together; without this lock each thread loads its own copy of the graph samples.
+_RUNTIME_LOAD_LOCK = threading.Lock()
 
 
 @dataclass(frozen=True)
@@ -266,7 +269,31 @@ def load_runtime_artifacts_impl(
     cached = runtime_cache.get(cache_key)
     if cached is not None:
         return cached
+    with _RUNTIME_LOAD_LOCK:
+        cached = runtime_cache.get(cache_key)
+        if cached is None:
+            cached = runtime_cache[cache_key] = _build_runtime_artifacts(
+                resolved_checkpoint_path=resolved_checkpoint_path,
+                resolved_graph_path=resolved_graph_path,
+                resolved_node_annotations_path=resolved_node_annotations_path,
+                resolved_path_guidance_path=resolved_path_guidance_path,
+                resolved_graph_samples_path=resolved_graph_samples_path,
+                prototype_block_size=prototype_block_size,
+                load_agent_checkpoint=load_agent_checkpoint,
+            )
+    return cached
 
+
+def _build_runtime_artifacts(
+    *,
+    resolved_checkpoint_path: Path,
+    resolved_graph_path: Path,
+    resolved_node_annotations_path: Path,
+    resolved_path_guidance_path: Path,
+    resolved_graph_samples_path: Path,
+    prototype_block_size: int,
+    load_agent_checkpoint: Any,
+) -> CarpRuntimeArtifacts:
     agent = load_agent_checkpoint(resolved_checkpoint_path)
     graph_dump = load_pickle(resolved_graph_path)
     config = dict(graph_dump.get("config", {}))
@@ -372,7 +399,6 @@ def load_runtime_artifacts_impl(
         guidance_by_node_id=guidance_by_node_id,
         prototype_features=np.stack(prototype_feats, axis=0).astype(np.float32, copy=False),
     )
-    runtime_cache[cache_key] = artifacts
     return artifacts
 
 
