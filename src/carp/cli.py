@@ -71,7 +71,7 @@ def add_eval_arguments(parser: argparse.ArgumentParser) -> None:
         ),
     )
     parser.add_argument("--output-dir", type=Path, default=None)
-    parser.add_argument("--assistant-adapter", default="difftod", help="difftod | carp_r | carp_full")
+    parser.add_argument("--assistant-adapter", default="difftod", help="llm | difftod | carp_r | carp_full")
     parser.add_argument("--assistant-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument(
         "--assistant-kwarg",

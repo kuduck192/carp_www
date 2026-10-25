@@ -400,3 +400,15 @@ def test_cosine_distance_ablation(runtime):
     assert ranked[0].node_id == artifacts.eligible_node_ids[best]
     assert ranked[0].distance == pytest.approx(float(cos.min()), abs=1e-5)
     assert [r.distance for r in ranked] == sorted(r.distance for r in ranked)
+
+
+def test_direct_llm_baseline_uses_the_harness_prompt_only():
+    from carp.agents import DirectLLMAssistant
+    from carp.harness.prompts import build_assistant_turn_prompt as harness_prompt
+
+    adapter = build_assistant_adapter("llm", client=FakeLLM(), model="gen", carp_head_path="unused")
+    assert isinstance(adapter, DirectLLMAssistant)
+    scenario = movie_scenario()
+    assert adapter.generate_reply(scenario, list(HISTORY)) == "Sounds good."
+    assert adapter.client.prompts == [harness_prompt(scenario, list(HISTORY))]
+    assert "Drive toward" not in adapter.client.prompts[0] and "Opening move" not in adapter.client.prompts[0]
