@@ -521,6 +521,20 @@ def run_annotate_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_quality_command(args: argparse.Namespace) -> int:
+    from .harness.quality import score_runs
+    from .llm.vllm_client import VllmClient, resolve_generation_model
+
+    runs = dict(item.split("=", 1) for item in args.run)
+    client = VllmClient(base_url=args.llm_base_url, max_retries=5, retry_backoff_seconds=5.0, default_timeout_seconds=300.0)
+    summary = score_runs(
+        {label: Path(path) for label, path in runs.items()}, args.dataset_path, args.out_dir, client=client,
+        model=resolve_generation_model(args.model), dataset_kind=args.dataset_kind, workers=args.workers,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
 def run_report_command(args: argparse.Namespace) -> int:
     from .report import collect_runs, render_report
 
@@ -646,6 +660,16 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--out", type=Path, required=True, help="Output stem; writes .md and .json.")
     report.add_argument("--note", default=None, help="Highlighted note printed under the title.")
     report.set_defaults(handler=run_report_command)
+
+    quality = subparsers.add_parser("quality", help="Overall dialogue quality (Ovr., 0-3) scored by an LLM judge.")
+    quality.add_argument("--run", action="append", required=True, help="<label>=<results.jsonl>; repeat per run.")
+    quality.add_argument("--dataset-path", type=Path, required=True)
+    quality.add_argument("--dataset-kind", default="auto")
+    quality.add_argument("--out-dir", type=Path, required=True)
+    quality.add_argument("--model", default=None, help="Judge model (default $CARP_GENERATION_MODEL).")
+    quality.add_argument("--llm-base-url", default=None)
+    quality.add_argument("--workers", type=int, default=32)
+    quality.set_defaults(handler=run_quality_command)
 
     freeze = subparsers.add_parser("freeze-h-cover", help="Choose H_cover from development runs and freeze it.")
     freeze.add_argument("--runs", type=Path, nargs="+", required=True)
