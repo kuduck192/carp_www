@@ -1,0 +1,389 @@
+{
+  "off_map_rate": 0.6489637305699482,
+  "num_states": 772,
+  "methods": [
+    "DiffTOD",
+    "CARP-R",
+    "CARP"
+  ],
+  "representations": {
+    "bellman": {
+      "label": "CARP Bellman",
+      "threshold": 1.0587608814239502,
+      "best_score": "max_distance",
+      "mean_auprc": 0.6408054922131324,
+      "ci95": [
+        0.4241333203504818,
+        0.9144383761398002
+      ],
+      "scores": {
+        "max_distance": {
+          "DiffTOD": {
+            "auprc": 0.4241333203504818,
+            "auroc": 0.5414315742891913,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.9144383761398002,
+            "auroc": 0.9663671685284119,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.5838447801491156,
+            "auroc": 0.8669169795577806,
+            "failure_rate": 0.235
+          }
+        },
+        "off_map_count": {
+          "DiffTOD": {
+            "auprc": 0.37573685439183757,
+            "auroc": 0.5267175572519084,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.9497532135105318,
+            "auroc": 0.9898615832928607,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.516881040868758,
+            "auroc": 0.8553747740230844,
+            "failure_rate": 0.235
+          }
+        },
+        "first_state_distance": {
+          "DiffTOD": {
+            "auprc": 0.3715248012552116,
+            "auroc": 0.5062506914481691,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.33415816632508655,
+            "auroc": 0.549538610976202,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.33012076724608463,
+            "auroc": 0.5637602558753998,
+            "failure_rate": 0.235
+          }
+        }
+      }
+    },
+    "qwen_cosine": {
+      "label": "Qwen3 emb.",
+      "threshold": 0.11284425931891011,
+      "best_score": "off_map_count",
+      "mean_auprc": 0.610526373859056,
+      "ci95": [
+        0.3969479665676505,
+        0.9123626067083418
+      ],
+      "scores": {
+        "max_distance": {
+          "DiffTOD": {
+            "auprc": 0.39174704012140404,
+            "auroc": 0.49419183538001993,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.6565274811649708,
+            "auroc": 0.8430063137445362,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.45443340484735184,
+            "auroc": 0.721457377277152,
+            "failure_rate": 0.235
+          }
+        },
+        "off_map_count": {
+          "DiffTOD": {
+            "auprc": 0.3969479665676505,
+            "auroc": 0.5169266511782277,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.9123626067083419,
+            "auroc": 0.9471830985915494,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.5222685483011753,
+            "auroc": 0.7978028090668892,
+            "failure_rate": 0.235
+          }
+        },
+        "first_state_distance": {
+          "DiffTOD": {
+            "auprc": 0.3455719672435591,
+            "auroc": 0.5089058524173028,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.35358738749429536,
+            "auroc": 0.5465031568722681,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.25888327789059384,
+            "auroc": 0.5477680433875678,
+            "failure_rate": 0.235
+          }
+        }
+      }
+    },
+    "tfidf": {
+      "label": "TF-IDF",
+      "threshold": 0.5625844337343772,
+      "best_score": "off_map_count",
+      "mean_auprc": 0.5679691375827175,
+      "ci95": [
+        0.35138892992637566,
+        0.8486908547652616
+      ],
+      "scores": {
+        "max_distance": {
+          "DiffTOD": {
+            "auprc": 0.34822571493796206,
+            "auroc": 0.4368846111295497,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.45838830892025206,
+            "auroc": 0.7490286546867412,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.33588565068658965,
+            "auroc": 0.6452510082047003,
+            "failure_rate": 0.235
+          }
+        },
+        "off_map_count": {
+          "DiffTOD": {
+            "auprc": 0.3513889299263756,
+            "auroc": 0.4902090939263193,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.8486908547652616,
+            "auroc": 0.9145823215152986,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.5038276280565156,
+            "auroc": 0.746836323181755,
+            "failure_rate": 0.235
+          }
+        },
+        "first_state_distance": {
+          "DiffTOD": {
+            "auprc": 0.2987069508926855,
+            "auroc": 0.4103330014382122,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.24448766314613202,
+            "auroc": 0.3981301602719767,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.2214009364387791,
+            "auroc": 0.4380475594493116,
+            "failure_rate": 0.235
+          }
+        }
+      }
+    },
+    "bm25": {
+      "label": "BM25",
+      "threshold": 0.011622835882008076,
+      "best_score": "off_map_count",
+      "mean_auprc": 0.49992983251340856,
+      "ci95": [
+        0.3628364505266168,
+        0.7334247276954519
+      ],
+      "scores": {
+        "max_distance": {
+          "DiffTOD": {
+            "auprc": 0.3184274838226673,
+            "auroc": 0.45923221595309216,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.25990095728036,
+            "auroc": 0.4250849927149102,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.2088827491632559,
+            "auroc": 0.4237240995689055,
+            "failure_rate": 0.235
+          }
+        },
+        "off_map_count": {
+          "DiffTOD": {
+            "auprc": 0.3628364505266167,
+            "auroc": 0.5044252682818895,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.7334247276954519,
+            "auroc": 0.7280233122875182,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.403528319318157,
+            "auroc": 0.5963009317202058,
+            "failure_rate": 0.235
+          }
+        },
+        "first_state_distance": {
+          "DiffTOD": {
+            "auprc": 0.3184274838226673,
+            "auroc": 0.45923221595309216,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.25990095728036,
+            "auroc": 0.4250849927149102,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.2088827491632559,
+            "auroc": 0.4237240995689055,
+            "failure_rate": 0.235
+          }
+        }
+      }
+    },
+    "bge_large": {
+      "label": "BGE-large",
+      "threshold": 0.06640625,
+      "best_score": "off_map_count",
+      "mean_auprc": 0.49848896966659223,
+      "ci95": [
+        0.3576703731101596,
+        0.7231259012782957
+      ],
+      "scores": {
+        "max_distance": {
+          "DiffTOD": {
+            "auprc": 0.44189746542570574,
+            "auroc": 0.5245049231109636,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.43778433171707415,
+            "auroc": 0.579407479358912,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.3271358187355248,
+            "auroc": 0.571130579891531,
+            "failure_rate": 0.235
+          }
+        },
+        "off_map_count": {
+          "DiffTOD": {
+            "auprc": 0.3576703731101596,
+            "auroc": 0.496072574399823,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.7231259012782957,
+            "auroc": 0.7348834385624089,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.41467063461132136,
+            "auroc": 0.654707272980114,
+            "failure_rate": 0.235
+          }
+        },
+        "first_state_distance": {
+          "DiffTOD": {
+            "auprc": 0.4301790319232881,
+            "auroc": 0.5208540767784047,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.3840813947098609,
+            "auroc": 0.5332685769791161,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.330198423877805,
+            "auroc": 0.5667501042970379,
+            "failure_rate": 0.235
+          }
+        }
+      }
+    },
+    "minilm": {
+      "label": "MiniLM",
+      "threshold": 0.17333984375,
+      "best_score": "off_map_count",
+      "mean_auprc": 0.5272544637748561,
+      "ci95": [
+        0.3608191379283397,
+        0.7495620355572411
+      ],
+      "scores": {
+        "max_distance": {
+          "DiffTOD": {
+            "auprc": 0.4093819819135863,
+            "auroc": 0.4951875207434451,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.4610952593481661,
+            "auroc": 0.615893637688198,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.390255424312633,
+            "auroc": 0.6049923515505493,
+            "failure_rate": 0.235
+          }
+        },
+        "off_map_count": {
+          "DiffTOD": {
+            "auprc": 0.3608191379283397,
+            "auroc": 0.5029870560902754,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.749562035557241,
+            "auroc": 0.7646308887809615,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.4713822178389877,
+            "auroc": 0.7224308162981505,
+            "failure_rate": 0.235
+          }
+        },
+        "first_state_distance": {
+          "DiffTOD": {
+            "auprc": 0.3855595980635217,
+            "auroc": 0.49629383781391745,
+            "failure_rate": 0.345
+          },
+          "CARP-R": {
+            "auprc": 0.37098524451571013,
+            "auroc": 0.5535454103933949,
+            "failure_rate": 0.29
+          },
+          "CARP": {
+            "auprc": 0.3081762813601681,
+            "auroc": 0.5486719510499235,
+            "failure_rate": 0.235
+          }
+        }
+      }
+    }
+  }
+}
