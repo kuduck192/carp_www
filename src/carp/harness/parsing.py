@@ -21,6 +21,8 @@ class TextGenerationClient(Protocol):
         thinking_budget: int | None = DEFAULT_THINKING_BUDGET,
         thinking_level: str | None | object = USE_CLIENT_DEFAULT,
         seed: int | None = None,
+        top_p: float | None = None,
+        top_k: int | None = None,
     ) -> str:
         ...
 

@@ -7,7 +7,26 @@ from ..llm.vllm_client import DEFAULT_EMBEDDING_MODEL
 from .carp_full import CarpFullAssistant
 from .carp_r import CarpRAssistant
 from .difftod import DiffTODAssistantAdapter
+from .enpl import EnPLAssistant
 from .llm import DirectLLMAssistant
+from .procot import ProCoTAssistant
+from .scope import ScopeAssistant
+
+# Required asset paths of the ported baselines (pass them with --assistant-kwarg KEY=PATH).
+BASELINE_REQUIRED_KWARGS = {
+    "enpl": ("enpl_bank_path", "enpl_bank_manifest_path"),
+    "scope": (
+        "scope_llama_guard_path",
+        "scope_llama_guard_manifest_path",
+        "scope_transition_path",
+        "scope_reward_path",
+    ),
+}
+BASELINE_ADAPTERS = {
+    "procot": ProCoTAssistant,
+    "enpl": EnPLAssistant,
+    "scope": ScopeAssistant,
+}
 
 
 def _filter_constructor_kwargs(adapter_cls: type, kwargs: dict[str, Any]) -> dict[str, Any]:
@@ -48,6 +67,15 @@ def build_assistant_adapter(name: str, **kwargs):
         adapter_kwargs.setdefault("temperature", 0.0)
         adapter_kwargs.setdefault("request_timeout_seconds", 60.0)
         return DirectLLMAssistant(**_filter_constructor_kwargs(DirectLLMAssistant, adapter_kwargs))
+    if normalized in BASELINE_ADAPTERS:
+        missing = [key for key in BASELINE_REQUIRED_KWARGS.get(normalized, ()) if kwargs.get(key) is None]
+        if missing:
+            raise ValueError(f"assistant_adapter={normalized} requires --assistant-kwarg for: {', '.join(missing)}.")
+        adapter_kwargs = dict(kwargs)
+        adapter_kwargs.setdefault("temperature", 0.0)
+        adapter_kwargs.setdefault("request_timeout_seconds", 60.0)
+        adapter_cls = BASELINE_ADAPTERS[normalized]
+        return adapter_cls(**_filter_constructor_kwargs(adapter_cls, adapter_kwargs))
     if normalized == "carp_r":
         return _build_carp_adapter(CarpRAssistant, normalized, kwargs)
     if normalized == "carp_full":
@@ -55,4 +83,13 @@ def build_assistant_adapter(name: str, **kwargs):
     raise ValueError(f"Unsupported assistant adapter: {name}")
 
 
-__all__ = ["CarpFullAssistant", "CarpRAssistant", "DiffTODAssistantAdapter", "DirectLLMAssistant", "build_assistant_adapter"]
+__all__ = [
+    "CarpFullAssistant",
+    "CarpRAssistant",
+    "DiffTODAssistantAdapter",
+    "DirectLLMAssistant",
+    "EnPLAssistant",
+    "ProCoTAssistant",
+    "ScopeAssistant",
+    "build_assistant_adapter",
+]

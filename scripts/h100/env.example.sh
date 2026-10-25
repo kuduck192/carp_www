@@ -15,3 +15,8 @@ export CARP_EMBEDDING_BASE_URL=http://127.0.0.1:8001/v1
 # Optional assistant-only backbone (scripts/h100/serve_assistant.sh, port 8002).
 export CARP_ASSISTANT_MODEL_PATH=/path/to/models/Qwen3.8-27B-FP8/<snapshot>
 export CARP_ASSISTANT_MODEL=Qwen/Qwen3.8-27B-FP8
+# Planning baselines of Table 1 (scripts/h100/run_baseline.sh): the colleague's pre-built assets.
+export CARP_ENPL_BANK_DIR=/path/to/enpl/<run>/bank
+export CARP_SCOPE_LLAMA_GUARD=/path/to/scope/assets/Meta-Llama-Guard-2-8B/7d257f3c1a0ec6ed99b2cb715027149dfb9784ef
+export CARP_SCOPE_TRANSITIONS=/path/to/scope/assets/transition_models/deterministic
+export CARP_SCOPE_REWARD_DIR=/path/to/scope/<run>/reward-training
