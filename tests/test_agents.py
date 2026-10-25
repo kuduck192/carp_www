@@ -368,3 +368,35 @@ def test_concurrent_workers_share_one_runtime_load(runtime):
     with ThreadPoolExecutor(8) as pool:
         loaded = list(pool.map(load, range(8)))
     assert len(calls) == 1 and all(item is loaded[0] for item in loaded)
+
+
+def test_random_route_ablation(runtime):
+    scenario = movie_scenario()
+    never = make(CarpFullAssistant, runtime, carp_h_cover=0.0, carp_route="random", carp_route_probability=0.0,
+                 carp_ood_num_candidates=3)
+    never.generate_reply(scenario, list(HISTORY))
+    assert len(never.client.prompts) == 1 and "Retrieved Guidance:" in never.client.prompts[0]
+    assert never.get_assistant_meta()["is_ood"] == [False]
+    always = make(CarpFullAssistant, runtime, carp_h_cover=1e9, carp_route="random", carp_route_probability=1.0,
+                  carp_ood_num_candidates=3)
+    always.generate_reply(scenario, list(HISTORY))
+    assert "Generate exactly 3 candidate responses." in always.client.prompts[0]
+    assert always.get_assistant_meta()["is_ood"] == [True]
+    with pytest.raises(ValueError, match="carp_route"):
+        make(CarpFullAssistant, runtime, carp_route="sometimes")
+
+
+def test_cosine_distance_ablation(runtime):
+    scenario = movie_scenario()
+    adapter = make(CarpFullAssistant, runtime, carp_distance="cosine", carp_h_reach=0.25)
+    adapter.ensure_runtime_for_scenario(scenario)
+    assert adapter._effective_h_reach() == 0.25
+    ranked = adapter._rank_guidance_for_history(scenario, list(HISTORY))
+    query = adapter._build_current_state_feature(scenario, list(HISTORY)).reshape(-1)
+    artifacts = adapter.runtime_artifacts
+    feats = artifacts.prototype_features.reshape(len(artifacts.prototype_node_indices), -1)
+    cos = 1 - feats @ query / (np.linalg.norm(feats, axis=1) * np.linalg.norm(query))
+    best = int(artifacts.prototype_node_indices[int(np.argmin(cos))])
+    assert ranked[0].node_id == artifacts.eligible_node_ids[best]
+    assert ranked[0].distance == pytest.approx(float(cos.min()), abs=1e-5)
+    assert [r.distance for r in ranked] == sorted(r.distance for r in ranked)

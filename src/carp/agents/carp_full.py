@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
+
+import numpy as np
 
 from ..harness.dataset import Message, Scenario
 from ..harness.prompts import (
@@ -45,6 +48,8 @@ def _target_action_guidance(scenario: Scenario) -> str:
     return '"visit", "check out", or "try next meal"'
 
 
+ROUTES = ("distance", "random")
+DISTANCES = ("mrn", "cosine")
 OOD_CANDIDATE_LINE_RE = re.compile(r"^\s*(\d+)\s*[\).:-]\s*(.+?)\s*$")
 
 from ..harness.prompts import *
@@ -302,10 +307,26 @@ class CarpFullAssistant(CarpRAssistant):
     # back to the assistant's (identical when every role shares one backbone).
     lookahead_client: Any = None
     lookahead_model: str | None = None
+    # Rollout-routing ablations. carp_route="random" sends each dispatched state to recovery with probability
+    # carp_route_probability (stable per scenario and turn) instead of thresholding d_1, and otherwise follows the
+    # retrieved guidance without the projection check. carp_distance="cosine" replaces the learned quasimetric by
+    # the cosine distance of the frozen state embeddings in every online role (retrieval, dispatch, rollout
+    # scoring); carp_h_reach then overrides the projection threshold, like carp_h_cover does for dispatch.
+    carp_route: str = "distance"
+    carp_route_probability: float = 0.5
+    carp_route_seed: int = 2911
+    carp_distance: str = "mrn"
+    carp_h_reach: float | None = None
     name: str = "carp_full"
 
     def __post_init__(self) -> None:
         super().__post_init__()
+        if self.carp_route not in ROUTES:
+            raise ValueError(f"carp_route must be one of {ROUTES}, got {self.carp_route!r}.")
+        if self.carp_distance not in DISTANCES:
+            raise ValueError(f"carp_distance must be one of {DISTANCES}, got {self.carp_distance!r}.")
+        if not 0.0 <= float(self.carp_route_probability) <= 1.0:
+            raise ValueError("carp_route_probability must be between 0 and 1.")
         self.carp_ood_top_k = int(self.carp_ood_top_k)
         if self.carp_ood_top_k <= 0:
             raise ValueError("carp_ood_top_k must be positive.")
@@ -465,11 +486,40 @@ class CarpFullAssistant(CarpRAssistant):
             return None
         return float(ranked[0].distance)
 
+    def _effective_h_reach(self) -> float:
+        if getattr(self, "carp_h_reach", None) is not None:
+            return float(self.carp_h_reach)
+        return super()._effective_h_reach()
+
+    def _rank_guidance_by_cosine(self, scenario: Scenario, history: list[Message]) -> list[RetrievedGuidance]:
+        """Nodes ranked by the cosine distance between the live state embedding and their closest prototype."""
+        query = self._build_current_state_feature(scenario, history).reshape(-1)
+        prototypes = np.asarray(self.runtime_artifacts.prototype_features, dtype=np.float32)
+        prototypes = prototypes.reshape(prototypes.shape[0], -1)
+        prototypes = prototypes / np.maximum(np.linalg.norm(prototypes, axis=1, keepdims=True), 1e-8)
+        distances = 1.0 - prototypes @ (query / max(float(np.linalg.norm(query)), 1e-8))
+        node_scores = np.full(len(self.runtime_artifacts.eligible_node_ids), np.inf, dtype=np.float32)
+        np.minimum.at(node_scores, self.runtime_artifacts.prototype_node_indices, distances.astype(np.float32))
+        ranked = []
+        for node_idx in np.argsort(node_scores, kind="stable").tolist():
+            node_id = self.runtime_artifacts.eligible_node_ids[node_idx]
+            guidance = self.runtime_artifacts.guidance_by_node_id[node_id]
+            if self._is_retrievable_guidance_node(guidance):
+                ranked.append(RetrievedGuidance(node_id=node_id, guidance=guidance, distance=float(node_scores[node_idx])))
+        return ranked
+
+    def _random_rollout(self, scenario: Scenario, history: list[Message]) -> bool:
+        payload = f"{int(self.carp_route_seed)}:{scenario.id}:{self._count_completed_turns(history)}".encode()
+        sample = int.from_bytes(hashlib.sha256(payload).digest()[:8], "big") / float(1 << 64)
+        return sample < float(self.carp_route_probability)
+
     def _rank_guidance_for_history(
         self,
         scenario: Scenario,
         history: list[Message],
     ) -> list[RetrievedGuidance]:
+        if getattr(self, "carp_distance", "mrn") == "cosine":
+            return self._rank_guidance_by_cosine(scenario, history)
         query_latent = self._prepare_query_latent(scenario, history)
         ranked = self._rank_guidance(query_latent)
         return [
@@ -615,6 +665,13 @@ class CarpFullAssistant(CarpRAssistant):
 
         ranked = self._rank_guidance_for_history(scenario, history)
         guidance, nearest_distance = self._retrieve_guidance(ranked=ranked)
+
+        if getattr(self, "carp_route", "distance") == "random":
+            if self._random_rollout(scenario, history):
+                return self.ood_handling_route(scenario, history, ranked)
+            reply = self._generate_with_guidance(scenario, history, guidance)
+            self._record_assistant_turn(nearest_distance=nearest_distance, is_ood=False, guidance=guidance)
+            return reply
 
         is_recovery_ood = nearest_distance > self.recovery_threshold
         if is_recovery_ood:

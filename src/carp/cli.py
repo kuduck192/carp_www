@@ -139,6 +139,16 @@ def add_eval_arguments(parser: argparse.ArgumentParser) -> None:
         help="After the greeting and until the target is first pitched, list scenario-knowledge facts that link the "
         "target to what the user likes.",
     )
+    parser.add_argument(
+        "--carp-route", choices=("distance", "random"), default="distance",
+        help="CARP-Full ablation: random sends each state to recovery with --carp-route-probability.",
+    )
+    parser.add_argument("--carp-route-probability", type=float, default=0.5)
+    parser.add_argument(
+        "--carp-distance", choices=("mrn", "cosine"), default="mrn",
+        help="CARP-Full ablation: cosine distance of the frozen embeddings instead of the learned quasimetric.",
+    )
+    parser.add_argument("--carp-h-reach", type=float, default=None, help="Override for the projection threshold.")
     parser.add_argument("--user-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--moderator-model", default=None, help=f"Defaults to {DEFAULT_MODEL}.")
     parser.add_argument("--max-turns", type=int, default=10)
@@ -191,6 +201,10 @@ def run_eval_command(args: argparse.Namespace) -> int:
         carp_base_prompt=args.carp_base_prompt,
         carp_opening=args.carp_opening,
         carp_knowledge_bridge=args.carp_knowledge_bridge,
+        carp_route=args.carp_route,
+        carp_route_probability=args.carp_route_probability,
+        carp_distance=args.carp_distance,
+        carp_h_reach=args.carp_h_reach,
         user_model=args.user_model,
         moderator_model=args.moderator_model,
         max_turns=args.max_turns,

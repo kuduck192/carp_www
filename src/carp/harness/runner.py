@@ -78,6 +78,10 @@ class EvalConfig:
     carp_guidance_context: bool = False
     carp_guidance_example: bool = False
     carp_base_prompt: str = "legacy"
+    carp_route: str = "distance"
+    carp_route_probability: float = 0.5
+    carp_distance: str = "mrn"
+    carp_h_reach: float | None = None
     carp_opening: str = "legacy"
     carp_knowledge_bridge: bool = False
     user_model: str | None = None
@@ -474,6 +478,10 @@ def build_runtime_components(
         "carp_guidance_context": config.carp_guidance_context,
         "carp_guidance_example": config.carp_guidance_example,
         "carp_base_prompt": config.carp_base_prompt,
+        "carp_route": config.carp_route,
+        "carp_route_probability": config.carp_route_probability,
+        "carp_distance": config.carp_distance,
+        "carp_h_reach": config.carp_h_reach,
         "carp_opening": config.carp_opening,
         "carp_knowledge_bridge": config.carp_knowledge_bridge,
         "max_turns": config.max_turns,
