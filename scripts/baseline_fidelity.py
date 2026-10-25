@@ -7,12 +7,17 @@
   equals the colleague's ProCoT-native prompt (the authors' prompt) on every turn of their run.
 - scope: our Llama Guard encoder against the goal and first user-state vectors stored in the colleague's
   reward-training data (cosine and max |diff|), and one search run twice with the same seed.
+- dpdp: on every DPDP turn of the colleague's carp-legacy run, our policy's action probabilities and System 1/2
+  choice; their System-1 realizer prompts and critic cases rebuilt from our prompt functions (request sha256 of
+  their payload format); and their MCTS trees replayed through our search (root visits, Q-values and action).
 
     python scripts/baseline_fidelity.py enpl --run RUN/enpl_domain3/DuRecDial2.0 --dataset durecdial
     python scripts/baseline_fidelity.py procot --prompt-txt LLM-Proactive/topkg/prompt.txt \
         --run RUN/procot_native/DuRecDial2.0 --dataset durecdial
     python scripts/baseline_fidelity.py scope --reward-data REWARD_DATA/TopDial/dev --processed TOPDIAL/dev.jsonl \
         --device cuda
+    python scripts/baseline_fidelity.py dpdp --run LEGACY/dpdp/TopDial --dataset topdial --checkpoint CKPT.pt \
+        --encoder ROBERTA_LARGE_DIR
 Asset paths default to the CARP_ENPL_BANK_DIR / CARP_SCOPE_* variables of scripts/h100/env.sh.
 """
 
@@ -126,6 +131,92 @@ def check_scope(args) -> dict:
     return report
 
 
+def check_dpdp(args) -> dict:
+    from carp.agents import dpdp
+    from carp.agents.dpdp_models import ACTIONS, OpenLoopMCTS, RewardSample
+
+    class ReplayedMCTS(OpenLoopMCTS):
+        """Priors of the recorded tree at each node (the raw policy output at the root)."""
+
+        def __init__(self, tree, root_probabilities, rollout, **kwargs):
+            super().__init__(None, rollout, **kwargs)
+            self.recorded, self.root_probabilities = tree, root_probabilities
+
+        def _expand(self, path, state):
+            priors = self.recorded["/".join(path)]["priors"] if path else self.root_probabilities
+            self.policy = lambda _state: priors
+            super()._expand(path, state)
+
+    runtime = dpdp.load_dpdp_runtime(args.checkpoint, args.encoder, args.device)
+    adapter = object.__new__(dpdp.DPDPAssistant)
+    adapter._runtime = runtime
+    scenarios = eval_scenarios(args.dataset)
+    counts, max_diff = Counter(), 0.0
+    for path in sorted((args.run / "dialogues").glob("*/dialogue.json")):
+        dialogue = json.loads(path.read_text(encoding="utf-8"))
+        scenario = scenarios[dialogue["scenario_id"]]
+        for trace in dialogue["turns_trace"]:
+            compute = (trace.get("plan") or {}).get("compute") or {}
+            if compute.get("selected_system") not in ("system1", "system2"):
+                continue
+            past = [(m["role"], m["content"]) for m in dialogue["history"][: 2 * (trace["turn"] - 1)]]
+            probabilities, _ = adapter.policy(scenario, past)
+            counts["turns"] += 1
+            counts["policy_probabilities"] += probabilities == compute["policy_probabilities"]
+            max_diff = max(max_diff, max(abs(a - b) for a, b in zip(probabilities, compute["policy_probabilities"], strict=False)))
+            top = sorted(probabilities, reverse=True)
+            ours = "system1" if top[0] - top[1] >= dpdp.GATE_THRESHOLD else "system2"
+            counts["system"] += ours == compute["selected_system"]
+            for record in trace["generation"]:
+                if record["role"] == "assistant" and compute["selected_system"] == "system1":
+                    system = dpdp.realizer_system_prompt(scenario, compute["selected_action"])
+                    messages = [{"role": "system", "content": system}] + [{"role": r, "content": t} for r, t in past]
+                    counts["system1_prompts"] += 1
+                    counts["system1_prompt_match"] += request_sha256(record, messages) == record["prompt_sha256"]
+                elif record["role"] == "dpdp_rollout_critic":
+                    branch = record["request_id"].split("/path/")[1].rsplit("/critic/", 1)[0].split("/")
+                    node = compute["mcts_tree"]["/".join(branch[:-1]) or "<root>"]
+                    sample = node["realizations"][branch[-1]][0]
+                    state = [(m["role"], m["content"]) for m in sample["next_state"]]
+                    revise = not record["request_id"].endswith("/attempt/0")
+                    messages = [{"role": "system", "content": dpdp.CRITIC_POLICY},
+                                {"role": "user", "content": dpdp.critic_case(scenario, state, revise)}]
+                    counts["critic_prompts"] += 1
+                    counts["critic_prompt_match"] += (
+                        request_sha256(record, messages, {"choice": list(dpdp.REWARD_VALUES)}) == record["prompt_sha256"]
+                    )
+            if compute["selected_system"] == "system2":
+                tree = compute["mcts_tree"]
+
+                def recorded(state, action_index, branch, simulation, depth, tree=tree):
+                    sample = tree["/".join(branch[:-1]) or "<root>"]["realizations"][ACTIONS[action_index]][0]
+                    return RewardSample(sample["assistant_response"], sample["user_response"], sample["reward"],
+                                        sample["label"], tuple(sample["critic_labels"]),
+                                        sample["deterministic_accepted"], sample["terminal"], sample["refused"],
+                                        tuple((m["role"], m["content"]) for m in sample["next_state"]))
+
+                search = ReplayedMCTS(tree, compute["policy_probabilities"], recorded,
+                                      max_depth=min(5, max(1, 10 - (trace["turn"] - 1))))
+                action_index, _ = search.search(tuple(past))
+                root = search.nodes[()]
+                counts["searches"] += 1
+                counts["search_match"] += (
+                    ACTIONS[action_index] == compute["selected_action"]
+                    and root.visits == compute["mcts_root_visits"]
+                    and all(abs(a - b) < 1e-12 for a, b in zip(root.q_values, compute["mcts_root_q_values"], strict=False))
+                )
+    return {"checkpoint_sha256": runtime.checkpoint_sha256, "max_probability_diff": max_diff, **counts}
+
+
+def request_sha256(record: dict, messages: list[dict], structured: dict | None = None) -> str:
+    """tdrl backend request digest: payload (messages, decoding, seed, template kwargs), role, model provenance."""
+    payload = {"model": record["model"]["model_id"], "messages": messages, **record["decoding"], "seed": record["seed"],
+               "chat_template_kwargs": {"enable_thinking": False}}
+    if structured is not None:
+        payload["structured_outputs"] = structured
+    return digest({"payload": payload, "role": record["role"], "model": record["model"]})
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="method", required=True)
@@ -144,8 +235,14 @@ def main() -> None:
     scope.add_argument("--transitions", type=Path, default=os.environ.get("CARP_SCOPE_TRANSITIONS"))
     scope.add_argument("--reward", type=Path,
                        default=Path(os.environ.get("CARP_SCOPE_REWARD_DIR", ".")) / "TopDial" / "checkpoint-best.pt")
+    dpdp = sub.add_parser("dpdp")
+    dpdp.add_argument("--run", type=Path, required=True, help="carp-legacy dpdp/<dataset> directory (dialogues/)")
+    dpdp.add_argument("--dataset", choices=("topdial", "durecdial"), required=True)
+    dpdp.add_argument("--checkpoint", type=Path, required=True)
+    dpdp.add_argument("--encoder", type=Path, required=True)
+    dpdp.add_argument("--device", default="cuda")
     args = parser.parse_args()
-    check = {"enpl": check_enpl, "procot": check_procot, "scope": check_scope}[args.method]
+    check = {"enpl": check_enpl, "procot": check_procot, "scope": check_scope, "dpdp": check_dpdp}[args.method]
     print(json.dumps(check(args), indent=2))
 
 

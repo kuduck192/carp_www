@@ -20,3 +20,5 @@ export CARP_ENPL_BANK_DIR=/path/to/enpl/<run>/bank
 export CARP_SCOPE_LLAMA_GUARD=/path/to/scope/assets/Meta-Llama-Guard-2-8B/7d257f3c1a0ec6ed99b2cb715027149dfb9784ef
 export CARP_SCOPE_TRANSITIONS=/path/to/scope/assets/transition_models/deterministic
 export CARP_SCOPE_REWARD_DIR=/path/to/scope/<run>/reward-training
+export CARP_DPDP_CHECKPOINT_DIR=/path/to/dpdp/<run>/selfplay
+export CARP_DPDP_ENCODER=/path/to/models/roberta-large/722cf37b1afa9454edce342e7895e588b6ff1d59

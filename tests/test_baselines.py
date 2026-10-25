@@ -3,6 +3,7 @@
 import functools
 import hashlib
 import json
+import threading
 
 import pytest
 
@@ -323,3 +324,114 @@ def test_scope_samples_seeded_candidates_and_picks_by_search(scope_runtime):
     with pytest.raises(ValueError, match="trained on TopDial"):
         adapter.generate_reply(scenario("durecdial"), [])
 
+
+class FakePolicyModel(torch.nn.Module):
+    """Confident (System 1) on short inputs, flat (System 2) on long ones."""
+
+    def __init__(self, threshold):
+        super().__init__()
+        self.threshold = threshold
+        self.anchor = torch.nn.Parameter(torch.zeros(1))
+
+    def forward(self, input_ids, attention_mask):
+        flat = torch.full((1, 6), 1 / 6)
+        sharp = torch.tensor([[0.05, 0.05, 0.05, 0.05, 0.75, 0.05]])
+        probs = sharp if input_ids.shape[1] < self.threshold else flat
+        return {"action_probs": probs, "q_values": torch.zeros(1, 6)}
+
+
+class FakeTokenizer:
+    cls_token_id, sep_token_id = 0, 2
+
+    def encode(self, text, add_special_tokens=False):
+        return [5] * max(1, len(text) // 40)
+
+
+class DPDPClient(FakeLLM):
+    def generate_text(self, prompt, model=None, **kwargs):
+        self.calls.append((prompt, kwargs))
+        if kwargs.get("structured_choice"):
+            return ("interested", "accepted", "no_progress")[kwargs["seed"] % 3]
+        if prompt.startswith("Now enter the role-playing mode"):
+            return "user: Maybe, tell me more."
+        return f"assistant: move {len(self.calls)}"
+
+
+@pytest.fixture()
+def dpdp_runtime(monkeypatch):
+    from carp.agents import dpdp
+
+    def load(threshold):
+        runtime = dpdp.DPDPRuntime(FakePolicyModel(threshold), FakeTokenizer(),
+                                   dpdp.CHECKPOINT_SHA256["topdial"], threading.Lock())
+        monkeypatch.setattr(dpdp, "load_dpdp_runtime", lambda *args, **kwargs: runtime)
+
+    return load
+
+
+def build_dpdp(**kwargs):
+    simulator = DPDPClient()
+    adapter = build_assistant_adapter("dpdp", client=DPDPClient(), lookahead_client=simulator, model="gen",
+                                      lookahead_model="sim", dpdp_checkpoint_path="c.pt", dpdp_encoder_path="enc",
+                                      dpdp_device="cpu", max_output_tokens=64, **kwargs)
+    return adapter, simulator
+
+
+def test_dpdp_opening_and_system1(dpdp_runtime):
+    from carp.agents import dpdp
+
+    with pytest.raises(ValueError, match="dpdp_encoder_path"):
+        build_assistant_adapter("dpdp", client=DPDPClient(), model="gen", dpdp_checkpoint_path="c.pt")
+    dpdp_runtime(threshold=10_000)
+    adapter, simulator = build_dpdp()
+    direct = build_assistant_adapter("llm", client=DPDPClient(), model="gen", max_output_tokens=64)
+    assert adapter.generate_reply(scenario(), []) == direct.generate_reply(scenario(), [])
+    assert adapter.client.calls == direct.client.calls
+    assert adapter.generate_reply(scenario(), list(HISTORY)) == "move 2"
+    prompt, options = adapter.client.calls[-1]
+    assert prompt == dpdp.realizer_system_prompt(scenario(), "recommend") + (
+        '\nassistant: Hi Kunlin! Do you like "July Rhapsody"?\nuser: Yes, I loved it.'
+    )
+    assert options["temperature"] == 0.0 and "seed" not in options and not simulator.calls
+    turn = adapter.get_assistant_meta()["turns"][1]
+    assert (turn["system"], turn["action"], turn["confidence_gap"]) == ("system1", "recommend", pytest.approx(0.7))
+    with pytest.raises(ValueError, match="not the durecdial one"):
+        adapter.generate_reply(scenario("durecdial"), [])
+
+
+def test_dpdp_system2_searches_with_the_harness_simulator_and_seeded_critic(dpdp_runtime):
+    from carp.agents import dpdp
+    from carp.harness.prompts import build_user_turn_prompt
+
+    dpdp_runtime(threshold=0)
+    replies, metas = [], []
+    for _ in range(2):
+        adapter, simulator = build_dpdp()
+        replies.append(adapter.generate_reply(scenario(), list(HISTORY)))
+        metas.append(adapter.get_assistant_meta())
+    assert replies[0] == replies[1] and metas[0] == metas[1]
+    turn = metas[0]["turns"][0]
+    assert turn["system"] == "system2" and sum(turn["root_visits"]) == 10
+    assert replies[0] in {s["assistant"] for node in turn["tree"].values() for v in node["realizations"].values()
+                          for s in v}
+    critic = [(p, o) for p, o in adapter.client.calls if o.get("structured_choice")]
+    assistant = [(p, o) for p, o in adapter.client.calls if not o.get("structured_choice")]
+    assert len(critic) == 10 * len(assistant) == 10 * len(simulator.calls)
+    assert all((o["temperature"], o["top_p"], o["top_k"], o["max_output_tokens"]) == (0.7, 0.8, 20, 8)
+               and o["structured_choice"] == list(dpdp.REWARD_VALUES) for _, o in critic)
+    assert len({o["seed"] for _, o in critic}) == len(critic)
+    assert critic[0][0].startswith(dpdp.CRITIC_POLICY + "\n{")
+    # Equal priors: the first simulation takes the lowest action index.
+    assert assistant[0][0].startswith(dpdp.rollout_system_prompt(scenario(), dpdp.ACTIONS[0]) + "\nassistant: Hi")
+    first_user_prompt, options = simulator.calls[0]
+    realized = [*HISTORY, Message("assistant", "move 1")]
+    assert first_user_prompt == build_user_turn_prompt(scenario(), realized) and options["temperature"] == 0.0
+
+
+def test_dpdp_rollout_rules():
+    from carp.agents.dpdp_models import explicit_acceptance, explicit_refusal
+
+    accepted = [("assistant", "Try Anna Magdalena?"), ("user", "Great, I will watch Anna Magdalena tonight.")]
+    assert explicit_acceptance(accepted, "Anna Magdalena")
+    assert not explicit_acceptance([("user", "Maybe I will watch Anna Magdalena.")], "Anna Magdalena")
+    assert explicit_refusal([("user", "No thanks."), ("user", "ok")]) and not explicit_refusal([("assistant", "no thanks")])

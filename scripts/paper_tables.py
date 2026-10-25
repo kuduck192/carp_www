@@ -33,10 +33,11 @@ ROWS = {
     "procot": ("ProCoT", "table1/{dataset}/procot", "ProCoT"),
     "enpl": ("EnPL", "table1/{dataset}/enpl", "EnPL"),
     "scope": ("SCOPE", "table1/{dataset}/scope", "SCOPE"),
+    "dpdp": ("DPDP", "table1/{dataset}/dpdp", "DPDP"),
     "carp_r": ("CARP-R", "test200/{dataset}/carp_r_V1", "CARP-R"),
     "carp": ("CARP", "test200/{dataset}/carp_full_V1", "CARP"),
 }
-DEFAULT_ROWS = ("qwen35", "difftod", "procot", "enpl", "scope", "carp_r", "carp")
+DEFAULT_ROWS = ("qwen35", "difftod", "procot", "enpl", "scope", "dpdp", "carp_r", "carp")
 
 
 def read_jsonl(path: Path) -> list[dict]:

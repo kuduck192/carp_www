@@ -23,6 +23,7 @@ class TextGenerationClient(Protocol):
         seed: int | None = None,
         top_p: float | None = None,
         top_k: int | None = None,
+        structured_choice: list[str] | None = None,
     ) -> str:
         ...
 

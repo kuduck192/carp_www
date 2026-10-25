@@ -7,6 +7,7 @@ from ..llm.vllm_client import DEFAULT_EMBEDDING_MODEL
 from .carp_full import CarpFullAssistant
 from .carp_r import CarpRAssistant
 from .difftod import DiffTODAssistantAdapter
+from .dpdp import DPDPAssistant
 from .enpl import EnPLAssistant
 from .llm import DirectLLMAssistant
 from .procot import ProCoTAssistant
@@ -15,6 +16,7 @@ from .scope import ScopeAssistant
 # Required asset paths of the ported baselines (pass them with --assistant-kwarg KEY=PATH).
 BASELINE_REQUIRED_KWARGS = {
     "enpl": ("enpl_bank_path", "enpl_bank_manifest_path"),
+    "dpdp": ("dpdp_checkpoint_path", "dpdp_encoder_path"),
     "scope": (
         "scope_llama_guard_path",
         "scope_llama_guard_manifest_path",
@@ -26,6 +28,7 @@ BASELINE_ADAPTERS = {
     "procot": ProCoTAssistant,
     "enpl": EnPLAssistant,
     "scope": ScopeAssistant,
+    "dpdp": DPDPAssistant,
 }
 
 
@@ -86,6 +89,7 @@ def build_assistant_adapter(name: str, **kwargs):
 __all__ = [
     "CarpFullAssistant",
     "CarpRAssistant",
+    "DPDPAssistant",
     "DiffTODAssistantAdapter",
     "DirectLLMAssistant",
     "EnPLAssistant",
