@@ -187,7 +187,7 @@ def plot(result: dict, out: Path, ours: str = "bellman") -> None:
         is_ours = key == ours
         ax.errorbar(rep["mean_auprc"], y, xerr=[[rep["mean_auprc"] - rep["ci95"][0]], [rep["ci95"][1] - rep["mean_auprc"]]],
                     fmt="none", ecolor="#7a2e00" if is_ours else "#111827", elinewidth=1.4 if is_ours else 1.0,
-                    capsize=0 if is_ours else 2.5, zorder=3)
+                    capsize=2.5, capthick=1.4 if is_ours else 1.0, zorder=3)
         ax.scatter(rep["mean_auprc"], y, marker="D", s=30, color="#d55e00" if is_ours else "#0072b2",
                    edgecolor="white", lw=0.6, zorder=4)
         ax.text(1.02, y, f"{rep['mean_auprc']:.3f}", transform=ax.get_yaxis_transform(), va="center", fontsize=8.5)
