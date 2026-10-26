@@ -12,6 +12,7 @@ from .enpl import EnPLAssistant
 from .llm import DirectLLMAssistant
 from .procot import ProCoTAssistant
 from .scope import ScopeAssistant
+from .tepl import TEPLAssistant
 
 # Required asset paths of the ported baselines (pass them with --assistant-kwarg KEY=PATH).
 BASELINE_REQUIRED_KWARGS = {
@@ -23,12 +24,14 @@ BASELINE_REQUIRED_KWARGS = {
         "scope_transition_path",
         "scope_reward_path",
     ),
+    "tepl": ("tepl_checkpoint_path", "tepl_memory_dir", "tepl_encoder_path", "tepl_retrieval_path"),
 }
 BASELINE_ADAPTERS = {
     "procot": ProCoTAssistant,
     "enpl": EnPLAssistant,
     "scope": ScopeAssistant,
     "dpdp": DPDPAssistant,
+    "tepl": TEPLAssistant,
 }
 
 
@@ -95,5 +98,6 @@ __all__ = [
     "EnPLAssistant",
     "ProCoTAssistant",
     "ScopeAssistant",
+    "TEPLAssistant",
     "build_assistant_adapter",
 ]

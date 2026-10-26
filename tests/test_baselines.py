@@ -451,3 +451,102 @@ def test_dpdp_rollout_rules():
     assert explicit_acceptance(accepted, "Anna Magdalena")
     assert not explicit_acceptance([("user", "Maybe I will watch Anna Magdalena.")], "Anna Magdalena")
     assert explicit_refusal([("user", "No thanks."), ("user", "ok")]) and not explicit_refusal([("assistant", "no thanks")])
+
+
+class TEPLPolicyModel(torch.nn.Module):
+    """The same action probabilities for every state."""
+
+    def __init__(self, probabilities):
+        super().__init__()
+        self.probabilities = torch.tensor([probabilities])
+        self.anchor = torch.nn.Parameter(torch.zeros(1))
+
+    def forward(self, input_ids, attention_mask):
+        return self.probabilities
+
+
+class TEPLTokenizer:
+    cls_token_id, sep_token_id = 0, 2
+
+    def tokenize(self, text):
+        return text.split()
+
+    def convert_tokens_to_ids(self, tokens):
+        return [5] * len(tokens)
+
+
+class TEPLClient(FakeLLM):
+    def generate_text(self, prompt, model=None, **kwargs):
+        from carp.agents import tepl
+
+        self.calls.append((prompt, kwargs))
+        if prompt.startswith(tepl.USER_POLICY):
+            return "user: Maybe, tell me more."
+        return f"assistant: move {len(self.calls)}"
+
+
+@pytest.fixture()
+def tepl_runtime(monkeypatch):
+    from carp.agents import tepl
+    from carp.agents.tepl_models import ExperienceMemory
+
+    # An accepted experience whose continuation names the target, and a rejected one.
+    memory = ExperienceMemory(torch.tensor([[1.0, 0.0], [0.0, 1.0]]), [1.0, 0.0], [2, 4],
+                              [["try anna magdalena?"], ["how about a song?"]])
+    runtime = tepl.TEPLRuntime(TEPLPolicyModel([0.04, 0.12, 0.14, 0.2, 0.4, 0.1]), TEPLTokenizer(),
+                               lambda text: torch.tensor([1.0, 0.0] if "move 1" in text else [0.0, 1.0]),
+                               memory, "TopDial", "sha", threading.Lock())
+    monkeypatch.setattr(tepl, "load_tepl_runtime", lambda *args, **kwargs: runtime)
+    return runtime
+
+
+def build_tepl():
+    return build_assistant_adapter("tepl", client=TEPLClient(), model="gen", tepl_checkpoint_path="c.pt",
+                                   tepl_memory_dir="m", tepl_encoder_path="bert", tepl_retrieval_path="minilm",
+                                   tepl_device="cpu", max_output_tokens=64)
+
+
+def test_tepl_memory_value_and_priors(tepl_runtime):
+    import math
+
+    from carp.agents.tepl_models import policy_text, search_priors
+
+    weights = torch.softmax(torch.tensor([1.0, 0.0]), dim=0).tolist()
+    expected = weights[0] * (3.0 + math.exp(-4)) + weights[1] * (-3.0 + math.exp(-8))
+    assert tepl_runtime.memory.value(torch.tensor([1.0, 0.0]), "Anna Magdalena") == pytest.approx(expected)
+    priors = search_priors(torch.tensor([0.04, 0.12, 0.14, 0.2, 0.4, 0.1]))
+    assert priors[0] == 0 and sum(priors) == pytest.approx(1) and priors[4] == pytest.approx(0.4 / 0.96)
+    assert policy_text("Anna", [("assistant", "Hi"), ("user", "Yo")]) == "[PATH]:  [TARGET]: Anna [CONTEXT]: [SYSTEM]Hi[USER]Yo"
+
+
+def test_tepl_opening_search_and_refusal_guard(tepl_runtime):
+    from carp.agents import tepl
+    from carp.agents.dpdp import with_history
+    from carp.agents.tepl_models import ACTIONS
+
+    with pytest.raises(ValueError, match="tepl_retrieval_path"):
+        build_assistant_adapter("tepl", client=TEPLClient(), model="gen", tepl_checkpoint_path="c.pt")
+    adapter = build_tepl()
+    direct = build_assistant_adapter("llm", client=TEPLClient(), model="gen", max_output_tokens=64)
+    assert adapter.generate_reply(scenario(), []) == direct.generate_reply(scenario(), [])
+    assert adapter.client.calls == direct.client.calls
+    adapter = build_tepl()
+    reply = adapter.generate_reply(scenario(), list(HISTORY))
+    turn = adapter.get_assistant_meta()["turns"][-1]
+    # Each of the 5 simulations realizes one new edge (assistant move + simulated user), then one final realization.
+    calls = adapter.client.calls
+    assert turn["realized_edges"] == 5 and len(calls) == 11 and reply == "move 11"
+    assert all((o["temperature"], o["top_p"], o["top_k"], o["max_output_tokens"]) == (0.7, 0.8, 20, 128)
+               for _, o in calls)
+    assert len({o["seed"] for _, o in calls}) == 11
+    state = [(m.role, m.text) for m in HISTORY]
+    # N starts at 1, so the first simulation scores every action 0 and takes index 0 despite its zero prior.
+    assert calls[0][0] == with_history(tepl.rollout_system_prompt(scenario(), ACTIONS[0]), state)
+    assert calls[1][0] == with_history(tepl.simulator_system_prompt(scenario()), [*state, ("assistant", "move 1")])
+    q_values = turn["root_q_values"]
+    assert turn["action"] == ACTIONS[max(range(6), key=lambda i: (q_values[i], -i))]
+    assert calls[-1][0] == with_history(tepl.realizer_system_prompt(scenario(), turn["action"]), state)
+    refused = [*HISTORY, Message("assistant", "Try Anna Magdalena?"), Message("user", "No thanks.")]
+    assert adapter.generate_reply(scenario(), refused) == tepl.REFUSAL_RESPONSE and len(adapter.client.calls) == 11
+    with pytest.raises(ValueError, match="not the durecdial one"):
+        adapter.generate_reply(scenario("durecdial"), [])
