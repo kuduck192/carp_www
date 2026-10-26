@@ -109,9 +109,7 @@ def draw(runs_root: Path, split: str, methods: list[tuple[str, str]], out: Path)
             if col == 0:
                 ax.set_ylabel(ylabel)
             if row == 0:
-                ax.set_title(title, fontweight="semibold", pad=14)
-                ax.text(0.5, 1.015, f"covered {len(covered)} · off-map {len(off_map)} dialogues",
-                        transform=ax.transAxes, ha="center", va="bottom", fontsize=7.5, color=MUTED)
+                ax.set_title(title, fontweight="semibold", pad=6)
             ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0] if metric == "SR" else [0, 2, 4, 6, 8, 10])
         if crowded:
             axes[1][col].set_xticks(xs, [label for _, label in methods], rotation=30, ha="right",
