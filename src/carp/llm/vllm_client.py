@@ -158,6 +158,9 @@ class VllmClient:
         seed: int | None,
         response_mime_type: str | None,
         response_schema: dict[str, Any] | None,
+        top_p: float | None = None,
+        top_k: int | None = None,
+        structured_choice: list[str] | None = None,
     ) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "model": resolve_generation_model(model),
@@ -170,6 +173,14 @@ class VllmClient:
             payload["max_tokens"] = int(max_output_tokens)
         if seed is not None:
             payload["seed"] = int(seed)
+        # Nucleus / top-k sampling, only for callers that sample (sent only when given).
+        if top_p is not None:
+            payload["top_p"] = float(top_p)
+        if top_k is not None:
+            payload["top_k"] = int(top_k)
+        # Constrain the output to one of these strings (vLLM structured outputs).
+        if structured_choice:
+            payload["structured_outputs"] = {"choice": list(structured_choice)}
         if response_mime_type == "application/json":
             if isinstance(response_schema, dict) and response_schema:
                 payload["response_format"] = {
@@ -196,6 +207,9 @@ class VllmClient:
         seed: int | None = None,
         response_mime_type: str | None = None,
         response_schema: dict[str, Any] | None = None,
+        top_p: float | None = None,
+        top_k: int | None = None,
+        structured_choice: list[str] | None = None,
     ) -> str:
         effective_timeout = float(timeout_seconds or self.default_timeout_seconds)
         if thinking_level is USE_CLIENT_DEFAULT or thinking_level is None:
@@ -211,6 +225,9 @@ class VllmClient:
             seed=seed,
             response_mime_type=response_mime_type,
             response_schema=response_schema,
+            top_p=top_p,
+            top_k=top_k,
+            structured_choice=structured_choice,
         )
         last_error: RuntimeError | None = None
         for attempt in range(self.max_retries + 1):
