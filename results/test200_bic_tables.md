@@ -1,7 +1,8 @@
 # Paper Tables 1 and 2 on the batch-invariant test-200 runs
 
 - **Setup:** every role on Qwen3.5-9B with batch-invariant greedy decoding; official CARP prompts (V1, `--carp-opening open`).
-  - The planning baselines ProCoT, EnPL and SCOPE run under the same protocol (`scripts/h100/run_baseline.sh`).
+  - The exception is the Qwen3.5 (direct LLM) row, which uses the colleague's `carp_legacy_v1` direct-LLM records (`direct_llm_v2`): same 200 scenarios, user simulator and moderator, but a shared opening, temperature 0.7 and non-batch-invariant generation. Imported with `scripts/import_carp_legacy.py` (`artifacts/runs/external/test200/<dataset>/direct_llm`); its Ovr. is judged like the other rows. The same baseline run in this harness (`--assistant-adapter llm`: SR 0.396 / 0.581, AvgT 6.96 / 5.93, Ovr. 1.69 / 1.99) is kept outside Table 1 as `qwen35_bic`.
+  - The planning baselines ProCoT, EnPL, SCOPE-V2 and DPDP run under the same protocol (`scripts/h100/run_baseline.sh`).
   - How they were ported and checked: `results/test200_bic_baselines.md`.
 - **SR / AvgT:** means over 1000 bootstrap resamples of the 200 scenarios (seed 2911, the same resampled indices for every method).
   - The indices are drawn once with `numpy.random.default_rng(2911)` over the sorted scenario ids.
@@ -13,11 +14,12 @@
 
 | Method | TopDial SR | TopDial AvgT | TopDial Ovr. | DuRecDial SR | DuRecDial AvgT | DuRecDial Ovr. |
 |---|---|---|---|---|---|---|
-| Qwen3.5 (direct LLM, `--assistant-adapter llm`) | 0.396 | 6.96 | 1.69 | 0.581 | 5.93 | 1.99 |
+| Qwen3.5 (direct LLM) | 0.319 | 7.44 | 1.64 | 0.493 | 6.69 | 2.19 |
 | DiffTOD | 0.479 | 6.63 | 1.81 | 0.653 | 5.34 | 2.24 |
 | ProCoT | 0.326 | 7.45 | 1.57 | 0.511 | 6.68 | 1.84 |
 | EnPL | 0.415 | 6.84 | 1.89 | 0.515 | 6.65 | 2.10 |
-| SCOPE | 0.348 | 7.45 | 1.66 | 0.566 | 5.95 | 2.05 |
+| SCOPE-V2 | 0.466 | 6.76 | 1.79 | 0.665 | 5.33 | 2.22 |
+| DPDP | 0.501 | 6.32 | 1.60 | 0.600 | 6.01 | 2.11 |
 | CARP-R | 0.467 | 6.83 | 1.72 | 0.710 | 4.86 | 2.28 |
 | CARP | 0.572 | 6.48 | 1.97 | 0.765 | 4.77 | 2.35 |
 
@@ -25,12 +27,13 @@ Paired comparison with Qwen3.5 (scenarios won only by the method vs only by Qwen
 
 | Method | TopDial | DuRecDial |
 |---|---|---|
-| CARP | 55–20 (p<0.001) | 56–19 (p<0.001) |
-| CARP-R | 45–31 | 52–26 (p=0.004) |
-| SCOPE | 34–43 | 37–40 |
-| EnPL | 41–37 | 45–58 |
-| ProCoT | 13–27 (p=0.038) | 25–39 |
-| DiffTOD | 46–29 | 53–38 |
+| CARP | 69–18 (p<0.001) | 76–22 (p<0.001) |
+| CARP-R | 58–28 (p=0.002) | 70–27 (p<0.001) |
+| DPDP | 54–17 (p<0.001) | 49–28 (p=0.022) |
+| SCOPE-V2 | 62–32 (p=0.003) | 63–29 (p<0.001) |
+| EnPL | 52–32 (p=0.038) | 46–42 |
+| ProCoT | 32–30 | 41–38 |
+| DiffTOD | 60–27 (p<0.001) | 61–29 (p<0.001) |
 
 How the baseline rows are built (details in `results/test200_bic_baselines.md`):
 - **ProCoT** (Deng et al., 2023):
@@ -40,10 +43,21 @@ How the baseline rows are built (details in `results/test200_bic_baselines.md`):
   - retrieve 3 demonstration plans from the training-only ConvPlan bank;
   - make one planning call;
   - make one response call.
-- **SCOPE** (ICLR 2025):
-  - 5 sampled direct-LLM candidates per turn (seeded; T=0.7, top_p 0.8, top_k 20).
+- **SCOPE-V2**, SCOPE (ICLR 2025) with candidates from CARP's prompt:
+  - 5 sampled candidates per turn (seeded; T=0.7, top_p 0.8, top_k 20) from CARP's unguided prompt: the planner's
+    base prompt plus CARP's opening move.
   - It picks one by semantic-space MCTS: 14 simulations over the released transition models and a goal-conditioned
     reward head.
+  - It replaces SCOPE as published, whose candidates come from the harness prompt (decided with the user). That
+    original SCOPE scored 0.348 / 0.566, with paired comparisons 34–43 / 37–40 against Qwen3.5. SCOPE-V2 beats it
+    55–32 (p=0.018) and 53–33 (p=0.040), but it does not beat greedy decoding of the same CARP prompt (0.468 / 0.748).
+    See `results/test200_bic_baselines.md`.
+- **DPDP** (ACL 2024):
+  - A RoBERTa-large policy over 6 dialogue actions answers alone when it is confident.
+  - Otherwise MCTS (10 simulations) realizes actions with the LLM, simulates the user with the harness simulator,
+    and scores each edge with 10 critic votes.
+  - Like CARP-Full's lookahead, its search therefore sees the user's real next reply. Greedy decoding on the
+    batch-invariant server makes the simulated reply identical to the real one in every System-2 turn.
 
 ## Table 2
 

@@ -11,6 +11,8 @@ Changes for this harness:
 - the search runs a fixed 14 simulations instead of 3 seconds of wall clock;
 - SCOPE also writes the opening turn; the empty dialogue is the empty user turn that the semantic encoder puts in
   front of an assistant-first dialogue.
+`scope_candidate_prompt="carp"` (SCOPE-V2, an analysis variant) samples the candidates from CARP's unguided prompt
+instead: the planner's base prompt with CARP's opening move (the "CARP prompt, no planning" row).
 
 Evaluation workers share one copy of the models per process. Llama Guard forwards and searches each run one at a
 time (searches draw from the process-global torch RNG), which keeps a run reproducible at any worker count.
@@ -29,6 +31,7 @@ from ..harness.dataset import Message, Scenario
 from ..harness.parsing import TextGenerationClient
 from ..harness.prompts import build_assistant_turn_prompt, normalize_role_output
 from .baseline_context import ROOT_SEED, derived_seed, file_sha256, turn_index, visible_context
+from .carp_r import build_base_assistant_prompt
 from .scope_models import (
     LlamaGuardSemanticEncoder,
     SearchConfig,
@@ -41,6 +44,7 @@ from .scope_models import (
 
 SCOPE_POLICY_VERSION = "scope-crs-lite-llamaguard1024-mcts-v1/fixed-simulations"
 REWARD_DATASETS = {"topdial": "TopDial", "durecdial": "DuRecDial2.0"}
+CANDIDATE_PROMPTS = ("harness", "carp")
 
 _LOAD_LOCK = threading.Lock()
 _ENCODE_LOCK = threading.Lock()
@@ -106,6 +110,7 @@ class ScopeAssistant:
     scope_transition_path: str | Path
     scope_reward_path: str | Path
     scope_candidates: int = 5
+    scope_candidate_prompt: str = "harness"
     scope_simulations: int = 14
     scope_candidate_temperature: float = 0.7
     scope_candidate_top_p: float = 0.8
@@ -124,6 +129,8 @@ class ScopeAssistant:
         self.scope_simulations = int(self.scope_simulations)
         if self.scope_candidates < 1 or self.scope_simulations < 1:
             raise ValueError("scope_candidates and scope_simulations must be positive.")
+        if self.scope_candidate_prompt not in CANDIDATE_PROMPTS:
+            raise ValueError(f"scope_candidate_prompt must be one of {CANDIDATE_PROMPTS}.")
         self._runtime = load_scope_runtime(
             self.scope_llama_guard_path,
             self.scope_llama_guard_manifest_path,
@@ -134,7 +141,10 @@ class ScopeAssistant:
         )
 
     def _candidates(self, scenario: Scenario, history: list[Message], seeds: list[int]) -> list[str]:
-        prompt = build_assistant_turn_prompt(scenario, history)
+        if self.scope_candidate_prompt == "carp":
+            prompt = build_base_assistant_prompt(scenario, history, "legacy", opening="open")
+        else:
+            prompt = build_assistant_turn_prompt(scenario, history)
         return [
             normalize_role_output(
                 self.client.generate_text(
@@ -206,6 +216,7 @@ class ScopeAssistant:
         return {
             "method": "SCOPE",
             "policy_version": SCOPE_POLICY_VERSION,
+            "candidate_prompt": self.scope_candidate_prompt,
             "reward_dataset": self._runtime.reward_dataset,
             **self._runtime.provenance,
             "turns": list(self._turns),

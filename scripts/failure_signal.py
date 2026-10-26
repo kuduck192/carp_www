@@ -163,17 +163,21 @@ def analyse(states_path: Path, runs: dict[str, Path], out_dir: Path, *, seed: in
     return result
 
 
-def plot(result: dict, out: Path, ours: str = "bellman") -> None:
+PLOT_FONT = {"font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman", "Liberation Serif", "DejaVu Serif"],
+             "mathtext.fontset": "stix", "pdf.fonttype": 42, "font.size": 9}
+
+
+def representation_order(results: list[dict], ours: str = "bellman") -> list[str]:
+    """`ours` first, then the other representations by their mean AUPRC averaged over `results`."""
+    keys = list(results[0]["representations"])
+    return sorted(keys, key=lambda k: (k != ours, -np.mean([r["representations"][k]["mean_auprc"] for r in results])))
+
+
+def draw_panel(ax, result: dict, order: list[str], ours: str = "bellman") -> None:
+    """One dot-and-CI panel: per-method AUPRC as grey dots, the mean with its 95% CI on top, one row per representation."""
     import matplotlib
 
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.lines import Line2D
-
-    plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "pdf.fonttype": 42,
-                         "font.size": 9})
-    reps = sorted(result["representations"].items(), key=lambda kv: (kv[0] != ours, -kv[1]["mean_auprc"]))
-    fig, ax = plt.subplots(figsize=(3.1, 2.25))
+    reps = [(key, result["representations"][key]) for key in order]
     points = [m["auprc"] for _, r in reps for m in r["scores"][r["best_score"]].values()]
     lo, hi = min(points + [r["ci95"][0] for _, r in reps]), max(points + [r["ci95"][1] for _, r in reps])
     pad = 0.05 * (hi - lo)
@@ -205,10 +209,26 @@ def plot(result: dict, out: Path, ours: str = "bellman") -> None:
     ax.tick_params(axis="y", length=0)
     ax.set_xlabel("AUPRC for failure prediction (↑)")
     ax.text(1.02, len(reps) - 0.35, "Avg.", transform=ax.get_yaxis_transform(), fontsize=8.5, color="#374151")
-    handles = [Line2D([], [], marker="o", ls="", color="#b8bec7", ms=4, label="per-method"),
-               Line2D([], [], marker="D", color="#0072b2", mec="white", ms=5, lw=1.0, label="mean ± 95% CI"),
-               Line2D([], [], marker="D", color="#d55e00", mec="white", ms=5, lw=0, label="CARP Bellman (ours)")]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=7.5, handletextpad=0.3,
+
+
+def legend_handles() -> list:
+    from matplotlib.lines import Line2D
+
+    return [Line2D([], [], marker="o", ls="", color="#b8bec7", ms=4, label="per-method"),
+            Line2D([], [], marker="D", color="#0072b2", mec="white", ms=5, lw=1.0, label="mean ± 95% CI"),
+            Line2D([], [], marker="D", color="#d55e00", mec="white", ms=5, lw=0, label="CARP Bellman (ours)")]
+
+
+def plot(result: dict, out: Path, ours: str = "bellman") -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams.update(PLOT_FONT)
+    fig, ax = plt.subplots(figsize=(3.1, 2.25))
+    draw_panel(ax, result, representation_order([result], ours), ours)
+    fig.legend(handles=legend_handles(), loc="upper center", ncol=3, frameon=False, fontsize=7.5, handletextpad=0.3,
                columnspacing=0.8, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 0.93, 0.93))
     out.parent.mkdir(parents=True, exist_ok=True)

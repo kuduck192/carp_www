@@ -325,6 +325,22 @@ def test_scope_samples_seeded_candidates_and_picks_by_search(scope_runtime):
         adapter.generate_reply(scenario("durecdial"), [])
 
 
+
+def test_scope_v2_samples_candidates_from_the_carp_prompt(scope_runtime):
+    from carp.agents.carp_r import build_base_assistant_prompt
+
+    with pytest.raises(ValueError, match="scope_candidate_prompt"):
+        build_assistant_adapter("scope", client=FakeLLM(), model="gen", scope_candidate_prompt="other", **scope_runtime)
+    adapter = build_assistant_adapter("scope", client=FakeLLM(), model="gen", scope_candidate_prompt="carp",
+                                      **scope_runtime)
+    adapter.generate_reply(scenario(), [])
+    adapter.generate_reply(scenario(), list(HISTORY))
+    prompts = [prompt for prompt, _ in adapter.client.calls]
+    assert prompts[0] == build_base_assistant_prompt(scenario(), [], "legacy", opening="open")
+    assert "Opening move:" in prompts[0] and "Opening move:" not in prompts[-1]
+    assert prompts[-1] == build_base_assistant_prompt(scenario(), list(HISTORY), "legacy", opening="open")
+    assert adapter.get_assistant_meta()["candidate_prompt"] == "carp"
+
 class FakePolicyModel(torch.nn.Module):
     """Confident (System 1) on short inputs, flat (System 2) on long ones."""
 

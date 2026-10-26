@@ -1,0 +1,1601 @@
+dataset,method,assistant_backbone,scenario_id,domain,success,turns,label,num_dispatched_turns,num_covered_turns,num_offmap_turns,first_offmap_turn,turn_pattern,nearest_distance,h_cover
+topdial,carp_r,qwen3.5-9b,s_1231_2,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.979 0.853 0.866 1.362 1.404 1.258 1.206 1.549 1.630,1.0588
+topdial,carp_r,qwen3.5-9b,s_115_1,movie,1,2,covered,1,1,0,,GC,0.756,1.0588
+topdial,carp_r,qwen3.5-9b,s_6073_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_3546_1,music,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.734 0.665 0.801 0.900 1.046 1.129 1.168 1.290 1.318,1.0588
+topdial,carp_r,qwen3.5-9b,s_3186_0,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.028 1.124 1.148 1.109 1.227 1.274 1.247 1.200 1.448,1.0588
+topdial,carp_r,qwen3.5-9b,s_6047_2,music,1,5,covered,4,4,0,,GCCCC,0.855 1.019 0.925 0.890,1.0588
+topdial,carp_r,qwen3.5-9b,s_1378_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.846 0.973 1.120 1.105 1.400 1.667 1.702 1.696 1.695,1.0588
+topdial,carp_r,qwen3.5-9b,s_5188_2,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_2476_0,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.315 1.388 1.476 1.639 1.394 1.651 1.724 1.510 1.974,1.0588
+topdial,carp_r,qwen3.5-9b,s_3624_1,music,0,10,offmap,9,5,4,2,GOOCCCCCOO,1.087 1.068 1.047 0.967 0.928 1.055 0.928 1.170 1.566,1.0588
+topdial,carp_r,qwen3.5-9b,s_4601_2,music,1,3,offmap,2,0,2,2,GOO,1.240 1.175,1.0588
+topdial,carp_r,qwen3.5-9b,s_5119_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_2733_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.771 1.245 1.126 1.240 1.483 1.465 1.536 1.736 1.561,1.0588
+topdial,carp_r,qwen3.5-9b,s_3784_0,movie,1,2,covered,1,1,0,,GC,0.850,1.0588
+topdial,carp_r,qwen3.5-9b,s_5416_2,poi,0,10,offmap,9,7,2,3,GCOCCCCCOC,0.729 1.139 0.857 0.975 0.916 0.956 0.913 1.072 0.858,1.0588
+topdial,carp_r,qwen3.5-9b,s_1014_2,movie,0,10,offmap,9,5,4,4,GCCOCOCOOC,0.754 0.849 1.163 0.866 1.164 1.031 1.247 1.296 1.011,1.0588
+topdial,carp_r,qwen3.5-9b,s_3681_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.924 1.029 1.017 1.176 1.219 1.212 1.252 1.204 1.419,1.0588
+topdial,carp_r,qwen3.5-9b,s_6067_0,music,0,10,offmap,9,2,7,3,GCOOCOOOOO,0.909 1.060 1.242 1.025 1.143 1.124 1.179 1.276 1.330,1.0588
+topdial,carp_r,qwen3.5-9b,s_5580_0,music,0,10,offmap,9,3,6,2,GOOCOOCOOC,1.137 1.365 1.040 1.189 1.113 1.031 1.105 1.132 0.996,1.0588
+topdial,carp_r,qwen3.5-9b,s_4414_2,poi,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.926 1.160 1.102 1.097 1.238 1.233 1.223 1.385 1.346,1.0588
+topdial,carp_r,qwen3.5-9b,s_5844_0,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.945 0.889 1.037 1.135 1.063 1.062 1.217 1.234 1.275,1.0588
+topdial,carp_r,qwen3.5-9b,s_1224_2,movie,1,2,covered,1,1,0,,GC,0.904,1.0588
+topdial,carp_r,qwen3.5-9b,s_5411_1,movie,0,10,offmap,9,4,5,5,GCCCOOOCOO,0.886 1.050 0.871 1.113 1.159 1.095 1.042 1.303 1.509,1.0588
+topdial,carp_r,qwen3.5-9b,s_3877_1,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.570 0.949 1.161 0.874 1.212 1.518 1.635 1.691 1.862,1.0588
+topdial,carp_r,qwen3.5-9b,s_5013_0,movie,0,10,offmap,9,4,5,4,GCCOCCOOOO,0.830 1.003 1.072 1.051 1.041 1.182 1.438 1.363 1.078,1.0588
+topdial,carp_r,qwen3.5-9b,s_3135_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_3891_1,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.102 1.120 1.411 1.512 1.430 1.794 1.844 1.799 1.735,1.0588
+topdial,carp_r,qwen3.5-9b,s_2354_1,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.813 0.984 1.016 1.075 1.259 1.110 1.143 1.118 1.280,1.0588
+topdial,carp_r,qwen3.5-9b,s_2100_1,movie,1,3,offmap,2,1,1,3,GCO,0.690 1.092,1.0588
+topdial,carp_r,qwen3.5-9b,s_1_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_938_2,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.454 0.901 1.097 0.987 1.286 1.178 1.180 1.251 1.458,1.0588
+topdial,carp_r,qwen3.5-9b,s_284_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_878_0,movie,0,10,offmap,9,5,4,3,GCOOCCCCOO,0.865 1.095 1.216 0.930 0.913 1.045 1.038 1.060 1.249,1.0588
+topdial,carp_r,qwen3.5-9b,s_3605_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_3235_1,movie,1,5,offmap,4,3,1,5,GCCCO,0.833 0.865 0.976 1.359,1.0588
+topdial,carp_r,qwen3.5-9b,s_2080_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_4601_0,music,1,3,offmap,2,0,2,2,GOO,1.236 1.098,1.0588
+topdial,carp_r,qwen3.5-9b,s_835_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.816 0.940 0.929 1.187 1.290 1.205 1.436 1.374 1.162,1.0588
+topdial,carp_r,qwen3.5-9b,s_5496_0,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.802 1.056 1.006 1.154 1.244 1.442 1.474 1.621 1.496,1.0588
+topdial,carp_r,qwen3.5-9b,s_927_1,music,1,3,offmap,2,1,1,2,GOC,1.135 0.927,1.0588
+topdial,carp_r,qwen3.5-9b,s_4132_1,movie,1,3,covered,2,2,0,,GCC,1.037 0.804,1.0588
+topdial,carp_r,qwen3.5-9b,s_3261_2,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.259 1.441 1.306 1.492 1.459 1.452 1.837 1.913 2.015,1.0588
+topdial,carp_r,qwen3.5-9b,s_1416_0,music,1,5,offmap,4,1,3,3,GCOOO,1.016 1.083 1.219 1.221,1.0588
+topdial,carp_r,qwen3.5-9b,s_5268_1,movie,1,2,covered,1,1,0,,GC,1.009,1.0588
+topdial,carp_r,qwen3.5-9b,s_65_2,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.866 1.212 1.204 1.257 1.241 1.236 1.279 1.361 1.531,1.0588
+topdial,carp_r,qwen3.5-9b,s_2950_0,movie,1,2,covered,1,1,0,,GC,0.690,1.0588
+topdial,carp_r,qwen3.5-9b,s_5756_2,movie,0,10,offmap,9,5,4,3,GCOCOCCCOO,0.826 1.121 0.880 1.092 0.891 1.019 1.041 1.390 1.213,1.0588
+topdial,carp_r,qwen3.5-9b,s_2203_2,movie,0,10,offmap,9,4,5,4,GCCOCCOOOO,0.705 0.950 1.082 1.058 0.963 1.233 1.136 1.255 1.299,1.0588
+topdial,carp_r,qwen3.5-9b,s_376_2,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.854 1.012 0.782 1.123 1.109 1.266 1.372 1.502 1.796,1.0588
+topdial,carp_r,qwen3.5-9b,s_3128_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.782 1.051 1.164 1.388 1.302 1.640 1.531 1.457 1.450,1.0588
+topdial,carp_r,qwen3.5-9b,s_1231_1,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.004 1.023 1.203 1.316 1.201 1.364 1.265 1.600 1.510,1.0588
+topdial,carp_r,qwen3.5-9b,s_6014_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_5146_0,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.109 1.257 1.260 1.371 1.627 1.638 1.623 1.560 1.859,1.0588
+topdial,carp_r,qwen3.5-9b,s_4986_0,music,1,2,covered,1,1,0,,GC,0.670,1.0588
+topdial,carp_r,qwen3.5-9b,s_4937_0,music,1,3,covered,2,2,0,,GCC,0.860 1.056,1.0588
+topdial,carp_r,qwen3.5-9b,s_878_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_4673_0,movie,0,10,offmap,9,3,6,3,GCOOCOOOOC,1.026 1.301 1.383 1.039 1.308 1.138 1.117 1.106 1.027,1.0588
+topdial,carp_r,qwen3.5-9b,s_4606_0,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.930 1.219 1.216 1.276 1.241 1.632 1.778 2.045 1.946,1.0588
+topdial,carp_r,qwen3.5-9b,s_528_2,music,1,2,covered,1,1,0,,GC,0.838,1.0588
+topdial,carp_r,qwen3.5-9b,s_4272_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_390_0,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.020 0.873 1.077 1.159 1.340 1.265 1.298 1.195 1.330,1.0588
+topdial,carp_r,qwen3.5-9b,s_4944_0,music,1,2,covered,1,1,0,,GC,0.716,1.0588
+topdial,carp_r,qwen3.5-9b,s_906_1,movie,0,10,offmap,9,2,7,2,GOCOCOOOOO,1.172 0.977 1.113 1.026 1.199 1.194 1.188 1.266 1.552,1.0588
+topdial,carp_r,qwen3.5-9b,s_3076_2,movie,0,10,offmap,9,6,3,5,GCCCOCOCOC,0.887 0.991 0.863 1.129 1.029 1.248 0.969 1.135 1.011,1.0588
+topdial,carp_r,qwen3.5-9b,s_6067_1,music,0,10,offmap,9,5,4,5,GCCCOOOCOC,0.657 0.749 0.813 1.155 1.274 1.160 1.030 1.068 0.946,1.0588
+topdial,carp_r,qwen3.5-9b,s_5858_1,movie,1,2,covered,1,1,0,,GC,0.700,1.0588
+topdial,carp_r,qwen3.5-9b,s_1287_2,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.717 1.297 1.096 1.257 1.236 1.202 1.303 1.155 1.247,1.0588
+topdial,carp_r,qwen3.5-9b,s_1221_2,music,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.634 0.892 0.893 1.035 0.874 1.164 1.112 1.457 1.297,1.0588
+topdial,carp_r,qwen3.5-9b,s_5728_2,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.106 1.301 1.383 1.429 1.479 1.821 1.591 1.768 2.182,1.0588
+topdial,carp_r,qwen3.5-9b,s_4132_0,movie,1,8,offmap,7,6,1,2,GOCCCCCC,1.172 1.048 1.022 1.011 0.971 0.858 0.881,1.0588
+topdial,carp_r,qwen3.5-9b,s_2637_1,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.199 1.734 1.651 1.576 1.615 1.504 1.962 2.208 2.529,1.0588
+topdial,carp_r,qwen3.5-9b,s_5599_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.850 0.986 1.088 1.158 1.356 1.365 1.445 1.468 1.475,1.0588
+topdial,carp_r,qwen3.5-9b,s_5599_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.890 1.039 0.991 1.173 1.345 1.370 1.313 1.331 1.539,1.0588
+topdial,carp_r,qwen3.5-9b,s_4198_1,music,0,10,offmap,9,8,1,10,GCCCCCCCCO,0.603 0.747 0.834 0.997 0.905 0.832 1.023 0.973 1.329,1.0588
+topdial,carp_r,qwen3.5-9b,s_3935_2,music,0,10,offmap,9,6,3,6,GCCCCOOOCC,0.896 0.870 0.956 0.945 1.194 1.108 1.140 1.009 0.907,1.0588
+topdial,carp_r,qwen3.5-9b,s_857_2,movie,0,10,offmap,9,2,7,2,GOOCCOOOOO,1.102 1.061 0.948 0.845 1.239 1.417 1.522 1.457 1.321,1.0588
+topdial,carp_r,qwen3.5-9b,s_2298_1,food,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.743 1.026 0.943 1.324 1.661 1.710 1.875 2.118 2.447,1.0588
+topdial,carp_r,qwen3.5-9b,s_3978_2,food,0,10,offmap,9,3,6,3,GCOCOCOOOO,0.688 1.206 1.015 1.089 1.007 1.170 1.184 1.882 1.917,1.0588
+topdial,carp_r,qwen3.5-9b,s_3614_2,music,0,10,offmap,9,6,3,7,GCCCCCOCOO,0.789 0.866 0.781 0.998 0.974 1.272 0.933 1.545 1.730,1.0588
+topdial,carp_r,qwen3.5-9b,s_5547_2,poi,0,10,offmap,9,5,4,4,GCCOOCCOCO,0.592 1.056 1.256 1.192 1.007 1.034 1.242 1.022 1.219,1.0588
+topdial,carp_r,qwen3.5-9b,s_6064_0,music,0,10,offmap,9,3,6,2,GOCCCOOOOO,1.064 0.869 0.977 0.912 1.157 1.418 1.229 1.449 1.418,1.0588
+topdial,carp_r,qwen3.5-9b,s_2871_1,movie,0,10,offmap,9,8,1,8,GCCCCCCOCC,0.637 0.923 0.761 0.855 0.755 0.855 1.179 1.041 0.953,1.0588
+topdial,carp_r,qwen3.5-9b,s_5926_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.753 0.851 0.971 1.169 1.188 1.104 1.402 1.333 1.503,1.0588
+topdial,carp_r,qwen3.5-9b,s_6078_2,music,0,10,offmap,9,4,5,5,GCCCOCOOOO,0.767 0.838 0.779 1.172 0.999 1.133 1.284 1.279 1.347,1.0588
+topdial,carp_r,qwen3.5-9b,s_96_0,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.161 1.178 1.528 1.334 1.435 1.259 1.537 1.670 1.624,1.0588
+topdial,carp_r,qwen3.5-9b,s_1144_1,music,1,7,covered,6,6,0,,GCCCCCC,0.694 0.894 0.896 0.699 0.840 1.048,1.0588
+topdial,carp_r,qwen3.5-9b,s_3491_1,poi,0,10,offmap,9,7,2,9,GCCCCCCCOO,0.888 0.515 0.758 0.925 0.728 0.996 0.852 1.122 1.211,1.0588
+topdial,carp_r,qwen3.5-9b,s_5681_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_2572_2,poi,1,2,covered,1,1,0,,GC,0.692,1.0588
+topdial,carp_r,qwen3.5-9b,s_1808_2,movie,0,10,offmap,9,4,5,2,GOCCCCOOOO,1.141 1.009 1.009 0.871 0.756 1.327 1.350 1.398 1.386,1.0588
+topdial,carp_r,qwen3.5-9b,s_3234_1,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.821 0.861 0.969 1.040 0.780 1.170 1.170 1.104 1.256,1.0588
+topdial,carp_r,qwen3.5-9b,s_5093_0,music,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.809 0.941 1.049 0.910 0.980 0.850 1.088 1.284 1.482,1.0588
+topdial,carp_r,qwen3.5-9b,s_3820_0,movie,1,2,covered,1,1,0,,GC,0.948,1.0588
+topdial,carp_r,qwen3.5-9b,s_5580_1,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.081 1.174 1.238 1.216 1.333 1.434 1.157 1.337 1.307,1.0588
+topdial,carp_r,qwen3.5-9b,s_162_0,music,1,3,offmap,2,1,1,3,GCO,1.024 1.155,1.0588
+topdial,carp_r,qwen3.5-9b,s_3076_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_1_2,poi,0,10,offmap,9,2,7,3,GCOOCOOOOO,0.715 1.255 1.296 1.043 1.147 1.092 1.236 1.182 1.226,1.0588
+topdial,carp_r,qwen3.5-9b,s_6047_1,music,1,2,covered,1,1,0,,GC,0.655,1.0588
+topdial,carp_r,qwen3.5-9b,s_3439_1,music,0,10,offmap,9,5,4,6,GCCCCOOOCO,0.618 0.717 0.837 0.921 1.460 1.218 1.151 1.042 1.522,1.0588
+topdial,carp_r,qwen3.5-9b,s_3691_2,music,1,2,covered,1,1,0,,GC,0.646,1.0588
+topdial,carp_r,qwen3.5-9b,s_3443_2,movie,0,10,offmap,9,6,3,4,GCCOOOCCCC,0.974 1.040 1.140 1.076 1.063 0.868 0.958 0.912 1.046,1.0588
+topdial,carp_r,qwen3.5-9b,s_2136_1,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.056 1.102 1.187 1.311 1.478 1.431 1.357 1.399 1.412,1.0588
+topdial,carp_r,qwen3.5-9b,s_3210_2,movie,1,2,offmap,1,0,1,2,GO,1.307,1.0588
+topdial,carp_r,qwen3.5-9b,s_1402_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.841 1.233 1.397 1.573 1.502 1.987 2.165 2.308 2.214,1.0588
+topdial,carp_r,qwen3.5-9b,s_3953_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_765_0,movie,1,3,offmap,2,1,1,3,GCO,1.002 1.170,1.0588
+topdial,carp_r,qwen3.5-9b,s_5935_0,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.039 1.353 1.446 1.435 1.579 1.549 1.591 1.838 1.688,1.0588
+topdial,carp_r,qwen3.5-9b,s_3458_1,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.007 0.984 1.146 1.130 1.415 1.133 1.432 1.596 1.650,1.0588
+topdial,carp_r,qwen3.5-9b,s_1294_1,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.708 1.238 1.099 1.329 1.336 1.669 1.552 1.827 2.003,1.0588
+topdial,carp_r,qwen3.5-9b,s_1847_2,food,1,3,offmap,2,1,1,3,GCO,0.875 1.378,1.0588
+topdial,carp_r,qwen3.5-9b,s_3452_2,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.773 1.032 1.254 1.204 1.129 1.374 1.597 1.464 1.566,1.0588
+topdial,carp_r,qwen3.5-9b,s_4680_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_5935_2,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,0.898 1.229 1.400 1.194 0.960 1.250 1.130 1.177 1.306,1.0588
+topdial,carp_r,qwen3.5-9b,s_1261_0,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.874 1.051 1.070 1.095 1.136 1.323 1.375 1.181 1.546,1.0588
+topdial,carp_r,qwen3.5-9b,s_5931_1,poi,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.969 0.935 0.848 0.913 1.345 1.198 1.391 1.328 1.249,1.0588
+topdial,carp_r,qwen3.5-9b,s_5938_0,music,1,2,offmap,1,0,1,2,GO,1.288,1.0588
+topdial,carp_r,qwen3.5-9b,s_4865_1,food,0,10,offmap,9,7,2,9,GCCCCCCCOO,0.442 1.000 1.006 0.788 0.865 0.829 1.041 1.111 1.466,1.0588
+topdial,carp_r,qwen3.5-9b,s_3464_1,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.973 0.943 0.930 1.058 1.184 1.197 1.188 1.336 1.463,1.0588
+topdial,carp_r,qwen3.5-9b,s_2115_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_2075_1,music,0,10,offmap,9,2,7,2,GOOCCOOOOO,1.096 1.161 1.012 1.009 1.244 1.089 1.351 1.263 1.354,1.0588
+topdial,carp_r,qwen3.5-9b,s_2480_0,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.954 1.225 1.242 1.382 1.588 1.497 1.580 1.776 1.728,1.0588
+topdial,carp_r,qwen3.5-9b,s_2950_2,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.086 1.265 1.196 1.120 1.315 1.323 1.551 1.510 1.612,1.0588
+topdial,carp_r,qwen3.5-9b,s_5083_1,movie,0,10,offmap,9,4,5,4,GCCOOCCOOO,0.645 0.974 1.147 1.078 0.976 0.876 1.370 1.470 1.598,1.0588
+topdial,carp_r,qwen3.5-9b,s_3176_1,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.419 1.278 1.339 1.395 1.333 1.450 1.588 1.229 1.433,1.0588
+topdial,carp_r,qwen3.5-9b,s_2637_0,movie,0,10,offmap,9,6,3,5,GCCCOCCCOO,0.795 0.979 0.886 1.142 0.927 1.015 1.023 1.113 1.193,1.0588
+topdial,carp_r,qwen3.5-9b,s_3713_0,poi,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.894 1.159 1.078 1.100 1.321 1.385 1.451 1.455 1.334,1.0588
+topdial,carp_r,qwen3.5-9b,s_1436_2,movie,1,3,offmap,2,1,1,3,GCO,0.754 1.061,1.0588
+topdial,carp_r,qwen3.5-9b,s_1493_0,poi,1,4,offmap,3,1,2,3,GCOO,0.925 1.154 1.424,1.0588
+topdial,carp_r,qwen3.5-9b,s_2375_2,movie,1,2,covered,1,1,0,,GC,0.530,1.0588
+topdial,carp_r,qwen3.5-9b,s_6024_2,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.686 1.192 1.374 1.356 1.635 1.499 1.404 1.500 1.548,1.0588
+topdial,carp_r,qwen3.5-9b,s_1458_0,music,0,10,offmap,9,4,5,6,GCCCCOOOOO,1.017 0.988 0.980 1.057 1.261 1.254 1.231 1.433 1.666,1.0588
+topdial,carp_r,qwen3.5-9b,s_474_0,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.932 0.993 1.128 1.016 1.205 1.140 1.333 1.456 1.395,1.0588
+topdial,carp_r,qwen3.5-9b,s_2054_2,movie,0,10,offmap,9,5,4,3,GCOCCCCOOO,1.012 1.128 1.052 0.941 0.931 0.992 1.301 1.233 1.172,1.0588
+topdial,carp_r,qwen3.5-9b,s_3915_1,movie,0,10,offmap,9,8,1,6,GCCCCOCCCC,0.683 1.004 0.788 1.010 1.128 1.037 0.931 0.923 0.858,1.0588
+topdial,carp_r,qwen3.5-9b,s_4484_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_115_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.976 0.810 0.782 1.285 1.147 1.224 1.333 1.156 1.387,1.0588
+topdial,carp_r,qwen3.5-9b,s_5439_1,music,0,10,offmap,9,3,6,3,GCOCCOOOOO,0.830 1.137 0.990 0.952 1.217 1.210 1.333 1.564 1.527,1.0588
+topdial,carp_r,qwen3.5-9b,s_1451_1,movie,1,3,offmap,2,0,2,2,GOO,1.101 1.486,1.0588
+topdial,carp_r,qwen3.5-9b,s_3128_0,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.987 0.769 1.058 1.087 1.553 1.639 1.552 1.632 1.810,1.0588
+topdial,carp_r,qwen3.5-9b,s_3651_0,poi,1,2,covered,1,1,0,,GC,0.383,1.0588
+topdial,carp_r,qwen3.5-9b,s_5578_0,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.906 1.136 1.169 1.329 1.279 1.484 1.632 1.528 1.671,1.0588
+topdial,carp_r,qwen3.5-9b,s_431_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_4980_0,movie,0,10,offmap,9,1,8,2,GOOOOCOOOO,1.177 1.159 1.359 1.097 1.057 1.224 1.264 1.355 1.281,1.0588
+topdial,carp_r,qwen3.5-9b,s_1385_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_3299_2,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.658 0.877 0.942 0.992 1.178 1.339 1.523 2.048 2.132,1.0588
+topdial,carp_r,qwen3.5-9b,s_3357_0,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.925 0.863 1.092 1.211 1.227 1.295 1.207 1.178 1.532,1.0588
+topdial,carp_r,qwen3.5-9b,s_1255_0,poi,1,2,offmap,1,0,1,2,GO,1.250,1.0588
+topdial,carp_r,qwen3.5-9b,s_3261_1,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.127 1.086 1.060 1.102 1.470 1.459 1.625 1.479 1.760,1.0588
+topdial,carp_r,qwen3.5-9b,s_2390_0,music,1,3,offmap,2,1,1,3,GCO,0.707 1.118,1.0588
+topdial,carp_r,qwen3.5-9b,s_5598_1,music,0,10,offmap,9,7,2,5,GCCCOCCOCC,0.650 0.842 0.770 1.145 0.943 0.901 1.159 0.967 0.897,1.0588
+topdial,carp_r,qwen3.5-9b,s_5598_2,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.994 1.370 1.352 1.538 1.624 2.091 1.959 1.982 2.136,1.0588
+topdial,carp_r,qwen3.5-9b,s_2871_0,movie,1,8,offmap,7,1,6,2,GOCOOOOO,1.154 1.052 1.101 1.184 1.848 1.819 1.690,1.0588
+topdial,carp_r,qwen3.5-9b,s_1231_0,music,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.879 0.920 1.063 1.026 1.252 1.082 1.088 1.272 1.356,1.0588
+topdial,carp_r,qwen3.5-9b,s_156_1,poi,0,10,offmap,9,6,3,6,GCCCCOCCOO,0.951 0.904 0.917 0.946 1.195 1.038 0.908 1.166 1.439,1.0588
+topdial,carp_r,qwen3.5-9b,s_2441_0,music,1,4,covered,3,3,0,,GCCC,0.956 0.848 0.983,1.0588
+topdial,carp_r,qwen3.5-9b,s_1156_1,poi,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.877 1.001 1.232 1.247 1.088 1.117 1.080 1.580 1.434,1.0588
+topdial,carp_r,qwen3.5-9b,s_1281_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_550_2,movie,0,10,offmap,9,5,4,6,GCCCCOOCOO,1.032 0.886 0.989 1.010 1.092 1.153 0.985 1.114 1.203,1.0588
+topdial,carp_r,qwen3.5-9b,s_1416_1,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.021 1.140 1.223 1.228 1.350 1.433 1.470 1.633 1.677,1.0588
+topdial,carp_r,qwen3.5-9b,s_1493_1,poi,0,10,covered,9,9,0,,GCCCCCCCCC,0.479 0.748 0.895 1.054 1.057 0.819 0.839 0.977 0.839,1.0588
+topdial,carp_r,qwen3.5-9b,s_2476_1,music,1,10,offmap,9,3,6,5,GCCCOOOOOO,0.787 0.780 1.006 1.089 1.151 1.187 1.492 1.490 1.564,1.0588
+topdial,carp_r,qwen3.5-9b,s_4096_2,music,0,10,offmap,9,2,7,2,GOCOOOOCOO,1.103 0.573 1.141 1.281 1.150 1.098 1.032 1.413 1.411,1.0588
+topdial,carp_r,qwen3.5-9b,s_1241_2,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_5279_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.724 0.909 1.055 1.099 1.112 1.236 1.108 1.220 1.264,1.0588
+topdial,carp_r,qwen3.5-9b,s_857_1,movie,0,10,offmap,9,4,5,2,GOCCOOCCOO,1.190 0.890 0.905 1.118 1.217 0.866 0.832 1.479 1.583,1.0588
+topdial,carp_r,qwen3.5-9b,s_1875_2,food,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.611 0.902 1.009 0.940 1.324 1.680 1.727 2.294 2.466,1.0588
+topdial,carp_r,qwen3.5-9b,s_28_0,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.871 1.009 1.147 1.217 1.155 1.654 1.662 1.664 1.801,1.0588
+topdial,carp_r,qwen3.5-9b,s_1923_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_4066_0,music,1,2,covered,1,1,0,,GC,0.998,1.0588
+topdial,carp_r,qwen3.5-9b,s_1168_1,food,1,9,offmap,8,4,4,6,GCCCCOOOO,0.903 0.910 0.655 0.859 1.316 1.612 1.538 1.594,1.0588
+topdial,carp_r,qwen3.5-9b,s_1407_1,music,1,2,offmap,1,0,1,2,GO,1.102,1.0588
+topdial,carp_r,qwen3.5-9b,s_1912_1,music,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.677 0.815 0.708 1.022 0.949 0.954 1.099 1.124 1.224,1.0588
+topdial,carp_r,qwen3.5-9b,s_5268_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.798 1.000 0.770 1.125 1.072 1.301 1.471 1.541 1.357,1.0588
+topdial,carp_r,qwen3.5-9b,s_2916_1,music,1,3,offmap,2,0,2,2,GOO,1.095 1.344,1.0588
+topdial,carp_r,qwen3.5-9b,s_6078_0,music,1,2,offmap,1,0,1,2,GO,1.110,1.0588
+topdial,carp_r,qwen3.5-9b,s_5407_2,movie,0,10,offmap,9,2,7,3,GCOOCOOOOO,0.586 1.198 1.182 1.024 1.351 1.730 1.589 1.751 1.748,1.0588
+topdial,carp_r,qwen3.5-9b,s_2359_2,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.784 0.944 1.085 1.011 1.210 1.478 1.543 1.656 1.736,1.0588
+topdial,carp_r,qwen3.5-9b,s_66_1,food,1,3,covered,2,2,0,,GCC,0.673 0.997,1.0588
+topdial,carp_r,qwen3.5-9b,s_1589_0,movie,0,10,offmap,9,7,2,8,GCCCCCCOCO,0.605 0.965 0.744 0.870 0.847 0.955 1.065 0.847 1.115,1.0588
+topdial,carp_r,qwen3.5-9b,s_390_2,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.995 1.067 1.207 1.343 1.335 1.421 1.410 1.492 1.372,1.0588
+topdial,carp_r,qwen3.5-9b,s_5077_0,movie,0,10,offmap,9,3,6,3,GCOCCOOOOO,0.692 1.109 1.034 0.782 1.202 1.269 1.163 1.417 1.426,1.0588
+topdial,carp_r,qwen3.5-9b,s_3514_2,music,1,2,covered,1,1,0,,GC,0.914,1.0588
+topdial,carp_r,qwen3.5-9b,s_2916_0,music,0,10,offmap,9,8,1,7,GCCCCCOCCC,0.812 0.891 0.912 0.910 0.973 1.119 0.972 0.812 0.904,1.0588
+topdial,carp_r,qwen3.5-9b,s_2115_2,poi,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.854 1.165 1.236 1.336 1.477 1.305 1.520 1.709 1.671,1.0588
+topdial,carp_r,qwen3.5-9b,s_5369_0,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.715 0.937 1.018 1.100 1.385 1.495 1.525 1.557 1.858,1.0588
+topdial,carp_r,qwen3.5-9b,s_6006_2,music,1,5,covered,4,4,0,,GCCCC,0.419 0.873 1.043 0.929,1.0588
+topdial,carp_r,qwen3.5-9b,s_1784_2,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.877 0.649 1.002 0.991 1.102 1.264 1.321 1.359 1.573,1.0588
+topdial,carp_r,qwen3.5-9b,s_2926_0,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.899 1.161 1.127 1.302 1.353 1.204 1.183 1.313 1.568,1.0588
+topdial,carp_r,qwen3.5-9b,s_2054_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.5-9b,s_5870_0,music,1,3,covered,2,2,0,,GCC,1.014 1.031,1.0588
+topdial,carp_r,qwen3.5-9b,s_2390_1,music,1,2,covered,1,1,0,,GC,0.933,1.0588
+topdial,carp_r,qwen3.5-9b,s_3235_0,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.847 0.990 0.827 0.863 0.921 0.803 0.732 0.611 0.678,1.0588
+topdial,carp_r,qwen3.5-9b,s_4029_2,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.274 1.443 1.574 1.202 1.199 1.846 1.826 1.910 1.733,1.0588
+topdial,carp_r,qwen3.5-9b,s_65_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.858 1.249 1.313 1.574 1.638 1.747 1.972 2.115 2.094,1.0588
+topdial,carp_r,qwen3.5-9b,s_4402_2,movie,1,2,covered,1,1,0,,GC,0.600,1.0588
+topdial,carp_r,qwen3.5-9b,s_892_1,food,1,3,covered,2,2,0,,GCC,0.870 1.041,1.0588
+topdial,carp_r,qwen3.5-9b,s_1318_0,food,1,2,covered,1,1,0,,GC,0.562,1.0588
+topdial,carp_r,qwen3.5-9b,s_3128_2,movie,0,10,offmap,9,4,5,5,GCCCOOOCOO,0.963 0.959 0.912 1.100 1.254 1.311 0.971 1.327 1.212,1.0588
+topdial,carp_r,qwen3.5-9b,s_5911_1,movie,1,2,covered,1,1,0,,GC,0.980,1.0588
+topdial,carp_r,qwen3.5-9b,s_6002_2,music,1,10,offmap,9,1,8,2,GOCOOOOOOO,1.118 0.938 1.106 1.411 1.608 1.914 1.937 2.074 2.095,1.0588
+topdial,carp_full,qwen3.5-9b,s_1231_2,music,0,10,offmap,9,2,7,3,GCOOOOOOOC,1.189 1.068 1.328 1.232 1.193 1.117 1.129 1.009 1.189,1.0588
+topdial,carp_full,qwen3.5-9b,s_115_1,movie,1,2,covered,1,1,0,,GC,0.861,1.0588
+topdial,carp_full,qwen3.5-9b,s_6073_1,music,1,9,offmap,8,7,1,9,GCCCCCCCO,0.706 0.790 0.682 0.684 0.658 0.661 1.072 1.019,1.0588
+topdial,carp_full,qwen3.5-9b,s_3546_1,music,0,10,offmap,9,6,3,7,GCCCCCOCOO,0.665 0.775 0.900 1.046 1.129 1.058 1.284 1.166 1.072,1.0588
+topdial,carp_full,qwen3.5-9b,s_3186_0,movie,1,4,offmap,3,1,2,3,GCOO,1.124 1.089 1.090,1.0588
+topdial,carp_full,qwen3.5-9b,s_6047_2,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_1378_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.903 1.047 1.129 1.287 1.274 1.311 1.344 1.384 1.427,1.0588
+topdial,carp_full,qwen3.5-9b,s_5188_2,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_2476_0,music,1,3,offmap,2,0,2,2,GOO,1.310 1.192,1.0588
+topdial,carp_full,qwen3.5-9b,s_3624_1,music,1,9,offmap,8,1,7,2,GOOCOOOOO,1.066 0.987 1.215 1.071 1.195 1.280 1.467 1.679,1.0588
+topdial,carp_full,qwen3.5-9b,s_4601_2,music,1,2,offmap,1,0,1,2,GO,0.960,1.0588
+topdial,carp_full,qwen3.5-9b,s_5119_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_2733_1,movie,1,4,offmap,3,1,2,3,GCOO,1.165 1.094 1.186,1.0588
+topdial,carp_full,qwen3.5-9b,s_3784_0,movie,1,2,covered,1,1,0,,GC,1.013,1.0588
+topdial,carp_full,qwen3.5-9b,s_5416_2,poi,1,2,covered,1,1,0,,GC,1.007,1.0588
+topdial,carp_full,qwen3.5-9b,s_1014_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.991 0.948 0.757 0.922 0.817 0.860 1.023 1.024 0.806,1.0588
+topdial,carp_full,qwen3.5-9b,s_3681_1,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,1.027 1.018 0.930 1.333 1.291 1.288 1.231 1.158 1.343,1.0588
+topdial,carp_full,qwen3.5-9b,s_6067_0,music,0,10,offmap,9,4,5,5,GCCCOCOOOO,1.035 1.005 1.233 1.039 1.267 1.079 1.085 1.215 1.436,1.0588
+topdial,carp_full,qwen3.5-9b,s_5580_0,music,1,3,offmap,2,0,2,2,GOO,0.896 0.819,1.0588
+topdial,carp_full,qwen3.5-9b,s_4414_2,poi,0,10,offmap,9,4,5,3,GCOOCOCCOO,1.229 0.901 0.954 1.266 0.904 1.027 1.211 1.188 2.196,1.0588
+topdial,carp_full,qwen3.5-9b,s_5844_0,movie,1,3,covered,2,2,0,,GCC,1.128 1.405,1.0588
+topdial,carp_full,qwen3.5-9b,s_1224_2,movie,1,2,covered,1,1,0,,GC,1.137,1.0588
+topdial,carp_full,qwen3.5-9b,s_5411_1,movie,0,10,offmap,9,4,5,5,GCCCOCOOOO,1.050 0.871 1.113 0.846 1.071 1.093 1.166 1.071 1.102,1.0588
+topdial,carp_full,qwen3.5-9b,s_3877_1,movie,0,10,offmap,9,4,5,4,GCCOCCOOOO,0.949 1.141 0.878 0.908 1.255 1.252 1.440 1.313 1.417,1.0588
+topdial,carp_full,qwen3.5-9b,s_5013_0,movie,1,3,covered,2,2,0,,GCC,0.802 0.879,1.0588
+topdial,carp_full,qwen3.5-9b,s_3135_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_3891_1,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.959 1.218 1.181 1.119 1.126 1.223 1.458 1.421 1.589,1.0588
+topdial,carp_full,qwen3.5-9b,s_2354_1,music,0,10,offmap,9,4,5,5,GCCCOOCOOO,0.849 0.771 1.222 1.103 1.045 1.216 1.135 1.000 0.962,1.0588
+topdial,carp_full,qwen3.5-9b,s_2100_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.015 1.197 0.988 1.144 1.073 1.233 1.359 1.429 1.626,1.0588
+topdial,carp_full,qwen3.5-9b,s_1_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_938_2,movie,1,4,offmap,3,2,1,4,GCCO,0.925 1.086 0.993,1.0588
+topdial,carp_full,qwen3.5-9b,s_284_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_878_0,movie,0,10,offmap,9,4,5,3,GCOOCOCCOO,1.095 0.814 0.767 1.091 0.813 1.029 1.126 1.494 1.378,1.0588
+topdial,carp_full,qwen3.5-9b,s_3605_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_3235_1,movie,1,2,covered,1,1,0,,GC,1.055,1.0588
+topdial,carp_full,qwen3.5-9b,s_2080_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_4601_0,music,1,3,offmap,2,0,2,2,GOO,0.985 1.142,1.0588
+topdial,carp_full,qwen3.5-9b,s_835_1,movie,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.061 1.033 1.224 1.208 1.093 1.219 1.254 1.376 1.429,1.0588
+topdial,carp_full,qwen3.5-9b,s_5496_0,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.998 1.006 1.154 1.165 1.324 1.414 1.528 1.373 1.894,1.0588
+topdial,carp_full,qwen3.5-9b,s_927_1,music,0,10,offmap,9,7,2,8,GCCCCCCOOC,0.739 0.967 1.031 0.743 0.912 1.225 1.137 1.028 0.950,1.0588
+topdial,carp_full,qwen3.5-9b,s_4132_1,movie,1,3,covered,2,2,0,,GCC,1.018 0.926,1.0588
+topdial,carp_full,qwen3.5-9b,s_3261_2,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.268 1.207 1.185 1.378 1.515 1.614 1.695 1.874 2.103,1.0588
+topdial,carp_full,qwen3.5-9b,s_1416_0,music,1,8,offmap,7,2,5,3,GCOOOCOO,1.059 1.015 1.052 1.030 1.235 1.133 1.146,1.0588
+topdial,carp_full,qwen3.5-9b,s_5268_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.984 1.203 1.124 1.086 0.968 1.091 1.235 1.463 1.483,1.0588
+topdial,carp_full,qwen3.5-9b,s_65_2,movie,0,10,offmap,9,4,5,3,GCOOOOCCCO,1.219 1.133 1.043 1.089 1.027 0.870 0.997 1.183 1.062,1.0588
+topdial,carp_full,qwen3.5-9b,s_2950_0,movie,1,2,covered,1,1,0,,GC,0.964,1.0588
+topdial,carp_full,qwen3.5-9b,s_5756_2,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,1.045 1.111 0.937 1.323 1.259 1.353 1.457 1.480 1.623,1.0588
+topdial,carp_full,qwen3.5-9b,s_2203_2,movie,0,10,offmap,9,3,6,4,GCCOOOOOCO,0.950 1.082 0.986 1.061 1.111 1.201 0.929 1.263 1.429,1.0588
+topdial,carp_full,qwen3.5-9b,s_376_2,music,1,5,offmap,4,3,1,5,GCCCO,1.012 0.782 1.123 1.184,1.0588
+topdial,carp_full,qwen3.5-9b,s_3128_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.051 1.164 1.253 1.206 1.251 1.164 1.250 1.359 1.587,1.0588
+topdial,carp_full,qwen3.5-9b,s_1231_1,music,1,6,offmap,5,2,3,4,GCCOOO,1.023 1.203 1.205 1.132 1.102,1.0588
+topdial,carp_full,qwen3.5-9b,s_6014_0,music,1,3,covered,2,2,0,,GCC,0.991 1.011,1.0588
+topdial,carp_full,qwen3.5-9b,s_5146_0,movie,1,4,offmap,3,0,3,2,GOOO,1.086 1.116 1.181,1.0588
+topdial,carp_full,qwen3.5-9b,s_4986_0,music,1,2,covered,1,1,0,,GC,0.724,1.0588
+topdial,carp_full,qwen3.5-9b,s_4937_0,music,1,3,covered,2,2,0,,GCC,1.056 0.803,1.0588
+topdial,carp_full,qwen3.5-9b,s_878_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_4673_0,movie,1,5,offmap,4,1,3,3,GCOOO,1.301 1.310 1.248 1.230,1.0588
+topdial,carp_full,qwen3.5-9b,s_4606_0,food,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.268 1.012 1.345 1.083 1.095 1.264 1.440 1.608 1.743,1.0588
+topdial,carp_full,qwen3.5-9b,s_528_2,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.934 1.016 1.161 1.164 1.119 1.325 1.346 1.407 1.577,1.0588
+topdial,carp_full,qwen3.5-9b,s_4272_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_390_0,music,1,3,offmap,2,1,1,2,GOC,0.921 1.030,1.0588
+topdial,carp_full,qwen3.5-9b,s_4944_0,music,1,2,covered,1,1,0,,GC,0.883,1.0588
+topdial,carp_full,qwen3.5-9b,s_906_1,movie,0,10,offmap,9,4,5,2,GOOCCOCCOO,1.052 0.817 0.876 1.038 0.951 1.049 1.182 1.099 1.252,1.0588
+topdial,carp_full,qwen3.5-9b,s_3076_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.991 0.863 1.129 1.066 1.172 1.176 1.367 1.316 1.463,1.0588
+topdial,carp_full,qwen3.5-9b,s_6067_1,music,0,10,covered,9,9,0,,GCCCCCCCCC,0.964 0.913 1.029 1.055 0.998 0.791 0.784 0.893 0.859,1.0588
+topdial,carp_full,qwen3.5-9b,s_5858_1,movie,1,2,covered,1,1,0,,GC,0.857,1.0588
+topdial,carp_full,qwen3.5-9b,s_1287_2,movie,0,10,offmap,9,4,5,3,GCOCOCOCOO,1.297 0.999 1.158 1.032 1.076 0.887 1.298 1.163 1.244,1.0588
+topdial,carp_full,qwen3.5-9b,s_1221_2,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_5728_2,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.023 1.203 1.410 1.512 1.535 1.541 1.535 1.605 1.630,1.0588
+topdial,carp_full,qwen3.5-9b,s_4132_0,movie,1,5,offmap,4,2,2,2,GOOCC,0.809 0.859 1.010 1.138,1.0588
+topdial,carp_full,qwen3.5-9b,s_2637_1,movie,1,2,offmap,1,0,1,2,GO,1.032,1.0588
+topdial,carp_full,qwen3.5-9b,s_5599_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.127 1.210 1.114 1.175 1.324 1.343 1.466 1.403 1.479,1.0588
+topdial,carp_full,qwen3.5-9b,s_5599_2,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,1.030 1.085 0.924 1.507 1.570 1.630 1.562 1.433 1.584,1.0588
+topdial,carp_full,qwen3.5-9b,s_4198_1,music,1,7,offmap,6,5,1,7,GCCCCCO,0.747 0.763 0.945 1.003 1.140 0.890,1.0588
+topdial,carp_full,qwen3.5-9b,s_3935_2,music,1,6,offmap,5,4,1,6,GCCCCO,0.766 0.919 0.978 1.170 0.847,1.0588
+topdial,carp_full,qwen3.5-9b,s_857_2,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.155 1.160 1.129 1.117 1.255 1.121 1.122 1.086 1.093,1.0588
+topdial,carp_full,qwen3.5-9b,s_2298_1,food,0,10,offmap,9,3,6,5,GCCCOOOOOO,1.026 0.848 1.288 1.396 1.239 1.403 1.647 1.962 2.067,1.0588
+topdial,carp_full,qwen3.5-9b,s_3978_2,food,1,7,offmap,6,3,3,3,GCOCCOO,1.206 0.935 1.062 1.099 1.074 1.179,1.0588
+topdial,carp_full,qwen3.5-9b,s_3614_2,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.871 0.969 1.219 1.154 1.258 1.322 1.201 1.106 1.459,1.0588
+topdial,carp_full,qwen3.5-9b,s_5547_2,poi,1,8,covered,7,7,0,,GCCCCCCC,0.980 0.864 0.688 1.007 0.852 1.023 1.196,1.0588
+topdial,carp_full,qwen3.5-9b,s_6064_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_2871_1,movie,0,10,offmap,9,8,1,6,GCCCCOCCCC,0.878 0.966 0.973 1.270 0.880 1.041 0.882 0.764 1.067,1.0588
+topdial,carp_full,qwen3.5-9b,s_5926_1,movie,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.851 0.979 1.028 1.006 0.996 1.199 1.091 1.314 1.342,1.0588
+topdial,carp_full,qwen3.5-9b,s_6078_2,music,1,6,offmap,5,4,1,2,GOCCCC,0.863 0.832 1.054 0.943 1.120,1.0588
+topdial,carp_full,qwen3.5-9b,s_96_0,movie,1,3,offmap,2,1,1,2,GOC,0.931 0.907,1.0588
+topdial,carp_full,qwen3.5-9b,s_1144_1,music,1,7,covered,6,6,0,,GCCCCCC,0.894 0.896 0.680 0.840 1.048 1.164,1.0588
+topdial,carp_full,qwen3.5-9b,s_3491_1,poi,0,10,offmap,9,8,1,9,GCCCCCCCOC,0.515 0.758 0.925 0.586 0.881 1.052 1.070 0.889 0.911,1.0588
+topdial,carp_full,qwen3.5-9b,s_5681_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_2572_2,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_1808_2,movie,1,6,offmap,5,3,2,2,GOCCCO,0.878 0.843 0.741 1.315 0.991,1.0588
+topdial,carp_full,qwen3.5-9b,s_3234_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.861 0.969 1.273 1.083 1.293 1.193 1.185 1.203 1.239,1.0588
+topdial,carp_full,qwen3.5-9b,s_5093_0,music,1,6,covered,5,5,0,,GCCCCC,0.941 1.049 0.940 1.083 1.114,1.0588
+topdial,carp_full,qwen3.5-9b,s_3820_0,movie,1,2,covered,1,1,0,,GC,1.057,1.0588
+topdial,carp_full,qwen3.5-9b,s_5580_1,music,0,10,offmap,9,2,7,2,GOOCOCOOOO,0.987 0.897 1.095 1.050 1.335 1.409 1.487 1.621 1.718,1.0588
+topdial,carp_full,qwen3.5-9b,s_162_0,music,1,2,covered,1,1,0,,GC,0.970,1.0588
+topdial,carp_full,qwen3.5-9b,s_3076_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_1_2,poi,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.290 1.107 1.074 1.193 1.274 1.280 1.241 1.214 1.181,1.0588
+topdial,carp_full,qwen3.5-9b,s_6047_1,music,1,2,covered,1,1,0,,GC,0.950,1.0588
+topdial,carp_full,qwen3.5-9b,s_3439_1,music,0,10,offmap,9,6,3,6,GCCCCOOCCO,0.717 0.837 0.921 1.460 0.883 0.982 0.894 1.166 1.431,1.0588
+topdial,carp_full,qwen3.5-9b,s_3691_2,music,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.779 0.793 0.959 0.903 1.008 1.176 1.162 1.228 1.415,1.0588
+topdial,carp_full,qwen3.5-9b,s_3443_2,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,1.040 1.107 1.024 1.244 1.137 1.144 1.352 1.308 1.364,1.0588
+topdial,carp_full,qwen3.5-9b,s_2136_1,music,0,10,offmap,9,5,4,2,GOCOOCCCOC,1.034 1.214 0.807 0.995 1.015 1.028 1.347 0.988 1.037,1.0588
+topdial,carp_full,qwen3.5-9b,s_3210_2,movie,1,3,offmap,2,1,1,2,GOC,0.988 0.957,1.0588
+topdial,carp_full,qwen3.5-9b,s_1402_1,movie,0,10,offmap,9,2,7,3,GCOOOOOOCO,1.520 1.455 1.150 1.116 1.238 1.141 0.922 1.413 1.450,1.0588
+topdial,carp_full,qwen3.5-9b,s_3953_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_765_0,movie,1,5,offmap,4,1,3,3,GCOOO,1.170 1.157 1.134 1.452,1.0588
+topdial,carp_full,qwen3.5-9b,s_5935_0,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,1.245 1.167 1.028 1.046 1.380 1.262 1.325 1.493 1.522,1.0588
+topdial,carp_full,qwen3.5-9b,s_3458_1,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.986 1.302 1.063 1.130 1.225 1.218 1.440 1.412 1.465,1.0588
+topdial,carp_full,qwen3.5-9b,s_1294_1,music,0,10,offmap,9,3,6,3,GCOCCOOOOO,1.175 0.987 0.909 1.134 1.211 1.283 1.267 1.309 1.278,1.0588
+topdial,carp_full,qwen3.5-9b,s_1847_2,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.378 1.098 0.990 1.286 1.278 1.312 1.678 1.814 1.924,1.0588
+topdial,carp_full,qwen3.5-9b,s_3452_2,movie,1,6,offmap,5,1,4,3,GCOOOO,1.065 1.203 1.124 1.146 1.276,1.0588
+topdial,carp_full,qwen3.5-9b,s_4680_1,movie,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.105 1.057 1.107 1.320 1.330 1.317 1.402 1.454 1.460,1.0588
+topdial,carp_full,qwen3.5-9b,s_5935_2,movie,0,10,offmap,9,5,4,3,GCOCCCOOCO,1.109 1.011 1.021 0.917 1.012 1.090 1.015 1.481 1.253,1.0588
+topdial,carp_full,qwen3.5-9b,s_1261_0,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.865 1.275 1.149 1.075 1.248 1.370 1.298 1.271 1.390,1.0588
+topdial,carp_full,qwen3.5-9b,s_5931_1,poi,1,5,covered,4,4,0,,GCCCC,0.670 1.052 0.995 1.089,1.0588
+topdial,carp_full,qwen3.5-9b,s_5938_0,music,1,2,offmap,1,0,1,2,GO,1.179,1.0588
+topdial,carp_full,qwen3.5-9b,s_4865_1,food,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.981 1.287 0.962 1.094 1.219 1.320 1.279 1.557 1.802,1.0588
+topdial,carp_full,qwen3.5-9b,s_3464_1,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.943 0.827 1.030 0.899 1.129 1.234 1.184 1.166 1.265,1.0588
+topdial,carp_full,qwen3.5-9b,s_2115_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_2075_1,music,0,10,offmap,9,2,7,2,GOOOCOCOOO,1.045 0.946 0.906 1.220 0.974 1.258 1.057 1.009 1.001,1.0588
+topdial,carp_full,qwen3.5-9b,s_2480_0,movie,0,10,offmap,9,3,6,4,GCCOOCOOOO,1.051 1.097 1.023 1.029 1.206 1.098 1.149 1.127 1.142,1.0588
+topdial,carp_full,qwen3.5-9b,s_2950_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_5083_1,movie,0,10,offmap,9,4,5,5,GCCCOCOOOO,1.004 1.056 1.076 0.946 1.364 1.212 1.267 1.329 1.141,1.0588
+topdial,carp_full,qwen3.5-9b,s_3176_1,music,1,2,offmap,1,0,1,2,GO,1.199,1.0588
+topdial,carp_full,qwen3.5-9b,s_2637_0,movie,0,10,offmap,9,4,5,5,GCCCOCOOOO,0.979 0.886 1.120 0.760 1.254 1.001 1.074 1.081 1.033,1.0588
+topdial,carp_full,qwen3.5-9b,s_3713_0,poi,1,3,offmap,2,1,1,3,GCO,1.159 0.968,1.0588
+topdial,carp_full,qwen3.5-9b,s_1436_2,movie,0,10,offmap,9,4,5,4,GCCOOCOOCO,1.003 1.097 1.165 1.054 1.449 1.072 0.982 1.138 1.329,1.0588
+topdial,carp_full,qwen3.5-9b,s_1493_0,poi,1,4,offmap,3,1,2,2,GOCO,0.963 1.066 0.859,1.0588
+topdial,carp_full,qwen3.5-9b,s_2375_2,movie,1,6,offmap,5,3,2,5,GCCCOO,0.767 0.980 1.183 1.171 1.293,1.0588
+topdial,carp_full,qwen3.5-9b,s_6024_2,music,1,3,offmap,2,1,1,3,GCO,1.134 1.157,1.0588
+topdial,carp_full,qwen3.5-9b,s_1458_0,music,1,7,offmap,6,3,3,5,GCCCOOO,0.988 0.956 1.116 1.104 1.074 1.256,1.0588
+topdial,carp_full,qwen3.5-9b,s_474_0,movie,1,9,offmap,8,2,6,4,GCCOOOOOO,0.987 0.948 1.152 1.186 1.300 1.293 1.331 1.315,1.0588
+topdial,carp_full,qwen3.5-9b,s_2054_2,movie,0,10,offmap,9,7,2,3,GCOCCCCCCO,1.128 0.770 0.742 0.906 0.629 0.807 1.029 1.354 1.591,1.0588
+topdial,carp_full,qwen3.5-9b,s_3915_1,movie,1,8,offmap,7,4,3,5,GCCCOCOO,0.672 0.770 1.119 0.948 1.085 1.143 0.944,1.0588
+topdial,carp_full,qwen3.5-9b,s_4484_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_115_2,movie,0,10,offmap,9,3,6,3,GCOCOOOOCO,1.073 0.893 1.264 1.171 1.180 1.053 1.034 1.278 1.130,1.0588
+topdial,carp_full,qwen3.5-9b,s_5439_1,music,0,10,offmap,9,5,4,7,GCCCCCOOOO,1.009 0.992 1.027 1.267 1.314 1.271 1.290 1.371 1.619,1.0588
+topdial,carp_full,qwen3.5-9b,s_1451_1,movie,0,10,offmap,9,3,6,2,GOCOCCOOOO,0.911 1.180 0.877 0.821 1.257 1.526 1.446 1.645 1.536,1.0588
+topdial,carp_full,qwen3.5-9b,s_3128_0,movie,1,4,offmap,3,1,2,3,GCOO,1.078 1.184 1.229,1.0588
+topdial,carp_full,qwen3.5-9b,s_3651_0,poi,1,2,covered,1,1,0,,GC,0.542,1.0588
+topdial,carp_full,qwen3.5-9b,s_5578_0,music,1,8,offmap,7,1,6,3,GCOOOOOO,1.095 1.148 1.135 1.293 1.293 1.247 1.198,1.0588
+topdial,carp_full,qwen3.5-9b,s_431_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_4980_0,movie,0,10,offmap,9,7,2,2,GOCOCCCCCC,1.052 1.170 0.967 1.041 0.938 1.023 1.023 0.987 1.020,1.0588
+topdial,carp_full,qwen3.5-9b,s_1385_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_3299_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.864 1.024 1.333 1.190 1.178 1.262 1.685 1.460 1.644,1.0588
+topdial,carp_full,qwen3.5-9b,s_3357_0,movie,0,10,offmap,9,3,6,4,GCCOOOOOCO,0.863 1.138 1.184 1.067 1.089 1.080 1.057 1.499 1.360,1.0588
+topdial,carp_full,qwen3.5-9b,s_1255_0,poi,1,2,offmap,1,0,1,2,GO,1.087,1.0588
+topdial,carp_full,qwen3.5-9b,s_3261_1,music,0,10,offmap,9,4,5,2,GOCCCOCOOO,0.901 0.821 1.009 1.289 1.022 1.322 1.438 1.615 1.608,1.0588
+topdial,carp_full,qwen3.5-9b,s_2390_0,music,1,3,offmap,2,1,1,3,GCO,1.118 0.826,1.0588
+topdial,carp_full,qwen3.5-9b,s_5598_1,music,0,10,offmap,9,5,4,6,GCCCCOOCOO,0.842 0.770 0.917 1.182 0.887 0.981 1.273 1.076 1.142,1.0588
+topdial,carp_full,qwen3.5-9b,s_5598_2,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.370 1.069 1.269 1.321 1.361 1.267 1.176 1.094 1.145,1.0588
+topdial,carp_full,qwen3.5-9b,s_2871_0,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.962 1.367 1.401 1.248 1.132 1.291 1.180 1.244 1.189,1.0588
+topdial,carp_full,qwen3.5-9b,s_1231_0,music,0,10,offmap,9,5,4,4,GCCOOCCOCO,0.920 1.063 1.033 0.903 0.970 1.065 0.913 1.234 1.147,1.0588
+topdial,carp_full,qwen3.5-9b,s_156_1,poi,1,4,offmap,3,2,1,4,GCCO,0.853 1.632 1.181,1.0588
+topdial,carp_full,qwen3.5-9b,s_2441_0,music,1,7,offmap,6,3,3,3,GCOCOCO,0.848 0.989 1.071 0.949 1.350 1.380,1.0588
+topdial,carp_full,qwen3.5-9b,s_1156_1,poi,1,5,offmap,4,2,2,4,GCCOO,1.002 1.253 0.958 0.831,1.0588
+topdial,carp_full,qwen3.5-9b,s_1281_0,music,1,9,offmap,8,3,5,4,GCCOCOOOO,0.929 1.071 1.019 1.103 1.382 1.367 1.397 1.237,1.0588
+topdial,carp_full,qwen3.5-9b,s_550_2,movie,0,10,offmap,9,6,3,5,GCCCOCCCOO,0.959 1.003 1.150 0.884 1.054 0.998 1.293 1.122 1.300,1.0588
+topdial,carp_full,qwen3.5-9b,s_1416_1,music,1,3,offmap,2,1,1,3,GCO,1.301 1.103,1.0588
+topdial,carp_full,qwen3.5-9b,s_1493_1,poi,0,10,offmap,9,8,1,7,GCCCCCOCCC,0.727 0.887 0.992 1.013 1.070 0.879 0.857 0.886 0.836,1.0588
+topdial,carp_full,qwen3.5-9b,s_2476_1,music,1,3,offmap,2,1,1,3,GCO,1.067 0.952,1.0588
+topdial,carp_full,qwen3.5-9b,s_4096_2,music,1,9,offmap,8,3,5,2,GOCCCOOOO,0.812 1.027 0.707 1.193 1.215 1.210 1.230 1.385,1.0588
+topdial,carp_full,qwen3.5-9b,s_1241_2,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_5279_1,movie,0,10,offmap,9,6,3,7,GCCCCCOOCO,0.873 1.018 1.028 0.837 1.076 1.094 0.965 1.206 1.159,1.0588
+topdial,carp_full,qwen3.5-9b,s_857_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.913 1.280 1.194 1.061 1.120 1.203 1.354 1.327 1.250,1.0588
+topdial,carp_full,qwen3.5-9b,s_1875_2,food,0,10,offmap,9,3,6,3,GCOCCOOOOO,1.099 0.695 0.934 1.185 1.468 1.608 1.822 2.076 2.468,1.0588
+topdial,carp_full,qwen3.5-9b,s_28_0,movie,0,10,offmap,9,4,5,5,GCCCOOOCOO,1.009 1.146 1.264 1.137 0.995 0.984 1.188 1.227 1.193,1.0588
+topdial,carp_full,qwen3.5-9b,s_1923_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_4066_0,music,1,2,covered,1,1,0,,GC,1.064,1.0588
+topdial,carp_full,qwen3.5-9b,s_1168_1,food,1,5,covered,4,4,0,,GCCCC,0.910 0.913 0.892 1.049,1.0588
+topdial,carp_full,qwen3.5-9b,s_1407_1,music,1,7,offmap,6,4,2,2,GOCCCCO,0.859 0.834 0.978 1.003 1.193 0.844,1.0588
+topdial,carp_full,qwen3.5-9b,s_1912_1,music,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.815 0.713 1.032 0.750 1.031 1.165 1.115 1.183 1.268,1.0588
+topdial,carp_full,qwen3.5-9b,s_5268_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,1.000 0.770 1.125 1.185 1.149 1.286 1.274 1.223 1.243,1.0588
+topdial,carp_full,qwen3.5-9b,s_2916_1,music,0,10,offmap,9,2,7,2,GOCCOOOOOO,0.962 0.885 1.267 1.077 1.167 1.184 1.184 1.218 1.279,1.0588
+topdial,carp_full,qwen3.5-9b,s_6078_0,music,1,2,offmap,1,0,1,2,GO,1.114,1.0588
+topdial,carp_full,qwen3.5-9b,s_5407_2,movie,1,2,covered,1,1,0,,GC,0.980,1.0588
+topdial,carp_full,qwen3.5-9b,s_2359_2,movie,0,10,offmap,9,3,6,4,GCCOOOOOCO,1.033 1.115 1.059 1.198 1.234 1.123 0.960 1.178 1.384,1.0588
+topdial,carp_full,qwen3.5-9b,s_66_1,food,1,3,covered,2,2,0,,GCC,0.997 0.913,1.0588
+topdial,carp_full,qwen3.5-9b,s_1589_0,movie,1,7,covered,6,6,0,,GCCCCCC,0.768 0.802 0.741 0.810 0.992 1.122,1.0588
+topdial,carp_full,qwen3.5-9b,s_390_2,music,1,3,covered,2,2,0,,GCC,0.913 1.003,1.0588
+topdial,carp_full,qwen3.5-9b,s_5077_0,movie,0,10,offmap,9,5,4,4,GCCOCOCCOO,1.037 1.110 0.788 1.125 1.023 0.945 1.123 1.226 1.200,1.0588
+topdial,carp_full,qwen3.5-9b,s_3514_2,music,1,2,covered,1,1,0,,GC,1.266,1.0588
+topdial,carp_full,qwen3.5-9b,s_2916_0,music,1,5,offmap,4,1,3,3,GCOOO,1.149 0.837 1.113 1.158,1.0588
+topdial,carp_full,qwen3.5-9b,s_2115_2,poi,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.165 1.213 1.330 1.307 1.677 1.679 1.809 1.750 1.859,1.0588
+topdial,carp_full,qwen3.5-9b,s_5369_0,movie,1,6,offmap,5,2,3,3,GCOOCO,1.168 1.025 1.038 1.220 1.060,1.0588
+topdial,carp_full,qwen3.5-9b,s_6006_2,music,1,5,offmap,4,3,1,4,GCCOC,0.873 1.147 0.913 1.174,1.0588
+topdial,carp_full,qwen3.5-9b,s_1784_2,movie,1,9,offmap,8,2,6,2,GOCOOCOOO,0.904 1.072 1.009 0.921 1.288 1.187 1.078 1.056,1.0588
+topdial,carp_full,qwen3.5-9b,s_2926_0,movie,0,10,offmap,9,5,4,2,GOOCCCOCCO,0.788 0.886 0.908 0.987 1.247 0.922 0.942 1.487 1.477,1.0588
+topdial,carp_full,qwen3.5-9b,s_2054_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.5-9b,s_5870_0,music,1,3,covered,2,2,0,,GCC,1.031 0.990,1.0588
+topdial,carp_full,qwen3.5-9b,s_2390_1,music,1,3,offmap,2,1,1,3,GCO,1.084 0.880,1.0588
+topdial,carp_full,qwen3.5-9b,s_3235_0,movie,0,10,covered,9,9,0,,GCCCCCCCCC,1.024 0.827 0.863 0.891 0.661 0.729 0.644 0.726 0.783,1.0588
+topdial,carp_full,qwen3.5-9b,s_4029_2,movie,1,6,offmap,5,2,3,2,GOOOCC,1.093 1.164 1.012 0.961 1.621,1.0588
+topdial,carp_full,qwen3.5-9b,s_65_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.249 1.224 1.316 1.265 1.385 1.227 1.227 1.439 1.481,1.0588
+topdial,carp_full,qwen3.5-9b,s_4402_2,movie,1,2,covered,1,1,0,,GC,0.807,1.0588
+topdial,carp_full,qwen3.5-9b,s_892_1,food,1,5,offmap,4,3,1,5,GCCCO,0.998 1.057 1.069 1.003,1.0588
+topdial,carp_full,qwen3.5-9b,s_1318_0,food,1,2,covered,1,1,0,,GC,1.083,1.0588
+topdial,carp_full,qwen3.5-9b,s_3128_2,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.890 0.829 0.992 0.945 1.191 1.190 1.126 1.180 1.177,1.0588
+topdial,carp_full,qwen3.5-9b,s_5911_1,movie,1,2,covered,1,1,0,,GC,1.071,1.0588
+topdial,carp_full,qwen3.5-9b,s_6002_2,music,1,5,offmap,4,2,2,2,GOCCO,0.885 1.035 1.345 1.513,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00232,music,1,2,covered,1,1,0,,GC,0.746,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00639,music,0,10,offmap,9,3,6,2,GOCCCOOOOO,1.158 1.025 0.915 0.953 1.171 1.203 1.243 1.466 1.435,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01278,food,1,3,offmap,2,0,2,2,GOO,1.349 1.312,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01376,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.147 1.278 1.128 1.091 1.313 1.499 1.403 1.509 1.400,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00023,movie,1,3,offmap,2,1,1,3,GCO,0.925 1.171,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01567,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.805 1.313 1.409 1.155 1.675 1.570 1.667 1.578 1.544,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00265,poi,1,2,offmap,1,0,1,2,GO,1.083,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00291,music,1,2,covered,1,1,0,,GC,0.983,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01002,movie,1,4,covered,3,3,0,,GCCC,0.767 1.016 1.031,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00251,movie,1,2,offmap,1,0,1,2,GO,1.098,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00022,music,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.726 0.938 1.111 0.893 1.061 1.417 1.216 1.327 1.338,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00534,poi,1,2,covered,1,1,0,,GC,0.925,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00925,food,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.123 1.481 1.216 1.593 1.695 1.760 1.922 2.503 2.098,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00604,music,1,3,offmap,2,1,1,3,GCO,1.048 1.074,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00822,movie,0,10,offmap,9,3,6,3,GCOCCOOOOO,0.996 1.107 0.941 0.955 1.243 1.386 1.550 1.421 1.744,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01474,movie,1,2,covered,1,1,0,,GC,0.888,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01524,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.037 1.175 1.590 1.832 1.850 1.824 1.783 2.160 2.624,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01490,movie,1,2,covered,1,1,0,,GC,0.865,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00175,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.169 1.412 1.095 1.089 1.156 1.408 1.504 1.542 1.369,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00860,poi,1,8,offmap,7,2,5,3,GCOOCOOO,1.025 1.094 1.256 1.035 1.247 1.189 1.245,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00887,music,1,2,offmap,1,0,1,2,GO,1.107,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01115,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.938 0.917 0.982 1.143 1.250 1.400 1.426 1.688 1.862,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01332,music,1,7,offmap,6,1,5,3,GCOOOOO,0.996 1.143 1.321 1.131 1.403 1.195,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01656,music,1,7,offmap,6,3,3,2,GOCCCOO,1.097 0.988 0.950 1.046 1.377 1.290,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00416,poi,1,2,covered,1,1,0,,GC,0.942,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00861,movie,1,2,covered,1,1,0,,GC,0.657,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01149,movie,0,10,offmap,9,4,5,2,GOCOOOCOCC,1.083 0.966 1.070 1.155 1.169 1.056 1.067 0.967 0.926,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00714,music,1,2,offmap,1,0,1,2,GO,1.094,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01658,movie,1,6,offmap,5,0,5,2,GOOOOO,1.089 1.351 1.476 1.373 1.376,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00292,music,0,10,offmap,9,1,8,2,GOOOCOOOOO,1.156 1.106 1.099 0.965 1.184 1.655 1.790 2.231 2.381,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01708,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.107 1.336 1.483 1.463 1.434 1.560 1.769 1.715 1.717,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00906,movie,1,2,offmap,1,0,1,2,GO,1.136,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00429,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.878 0.832 0.921 1.140 1.314 1.635 1.791 1.853 1.825,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00677,music,1,2,covered,1,1,0,,GC,1.049,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01550,movie,1,4,offmap,3,1,2,3,GCOO,0.891 1.111 1.282,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00733,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.094 1.045 1.367 1.675 1.327 1.587 1.637 1.661 1.822,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00172,music,1,3,offmap,2,1,1,3,GCO,0.956 1.145,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00051,movie,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.142 1.346 1.038 1.138 1.295 1.536 1.675 1.547 1.710,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00105,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.246 1.099 1.454 1.557 1.613 1.473 1.546 1.461 1.362,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00794,music,1,4,offmap,3,1,2,3,GCOO,0.916 1.073 1.060,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01585,movie,1,9,offmap,8,2,6,4,GCCOOOOOO,0.903 1.058 1.210 1.394 1.241 1.480 1.625 1.825,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01695,music,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.039 1.234 1.010 1.061 1.451 1.603 1.570 1.592 1.560,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00563,food,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.695 1.020 0.854 0.957 1.485 1.970 2.066 2.126 2.168,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01100,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.096 1.142 1.474 1.255 1.397 1.518 1.544 1.576 1.642,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00966,movie,1,5,offmap,4,3,1,3,GCOCC,0.992 1.151 1.035 0.904,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01169,movie,1,3,covered,2,2,0,,GCC,0.964 1.044,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00515,movie,1,2,covered,1,1,0,,GC,0.972,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01614,movie,1,2,offmap,1,0,1,2,GO,1.402,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01571,music,1,7,offmap,6,3,3,4,GCCOOCO,0.853 0.916 1.062 1.207 0.952 1.065,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01040,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.818 0.958 0.951 1.247 1.163 1.356 1.131 1.155 1.116,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01385,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.743 1.200 1.435 1.257 1.442 1.401 1.469 1.345 1.839,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01326,food,1,4,covered,3,3,0,,GCCC,0.957 0.946 0.931,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00726,movie,1,4,covered,3,3,0,,GCCC,0.773 1.035 0.844,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01198,music,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.844 0.910 0.977 0.811 1.041 1.091 1.124 1.132 1.512,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00188,poi,1,3,covered,2,2,0,,GCC,1.052 0.946,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01390,music,1,2,covered,1,1,0,,GC,1.032,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00508,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.869 1.726 1.365 1.595 1.731 1.550 1.487 1.705 2.066,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01561,movie,1,2,covered,1,1,0,,GC,1.003,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01699,music,1,2,covered,1,1,0,,GC,1.004,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00932,poi,1,2,covered,1,1,0,,GC,0.680,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01453,music,1,3,covered,2,2,0,,GCC,0.621 0.718,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01172,music,1,2,covered,1,1,0,,GC,1.025,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01276,music,1,3,offmap,2,1,1,2,GOC,1.097 0.954,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00364,music,1,2,covered,1,1,0,,GC,0.971,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01629,music,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.936 1.034 1.092 1.039 1.084 1.133 1.197 1.344 1.251,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00121,poi,1,5,offmap,4,3,1,5,GCCCO,0.624 1.048 1.054 1.104,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00901,poi,1,2,covered,1,1,0,,GC,0.972,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00987,movie,1,3,offmap,2,1,1,3,GCO,0.925 1.156,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00943,poi,1,2,covered,1,1,0,,GC,0.813,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01099,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.983 1.097 1.184 1.225 1.301 1.446 1.398 1.336 1.390,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00300,movie,0,10,offmap,9,5,4,3,GCOCCCCOOO,1.039 1.300 0.876 0.824 0.911 0.988 1.550 1.442 1.634,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01397,music,0,10,offmap,9,6,3,2,GOOCCCCCCO,1.124 1.173 1.054 1.000 1.027 1.019 0.967 0.943 1.061,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01132,movie,0,10,offmap,9,1,8,2,GOOOCOOOOO,1.184 1.109 1.162 0.988 1.247 1.333 1.209 1.109 1.265,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00435,movie,1,4,offmap,3,2,1,4,GCCO,0.906 1.021 1.170,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01044,music,1,2,covered,1,1,0,,GC,0.647,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00667,movie,0,10,offmap,9,1,8,2,GOOOOOOOOC,1.159 1.066 1.477 1.344 1.501 1.509 1.321 1.158 0.980,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00688,movie,1,3,offmap,2,1,1,3,GCO,1.042 1.066,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01085,movie,1,2,covered,1,1,0,,GC,1.043,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01032,music,0,10,offmap,9,2,7,3,GCOCOOOOOO,0.777 1.131 1.035 1.282 1.367 1.336 1.641 1.628 1.652,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00166,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.118 1.203 1.250 1.122 1.241 1.428 1.638 1.649 1.792,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00836,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.195 1.228 1.188 1.546 1.696 1.601 1.675 1.671 1.928,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00718,music,1,8,offmap,7,3,4,2,GOCCCOOO,1.167 1.016 1.055 0.900 1.164 1.429 1.395,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01230,movie,0,10,offmap,9,5,4,3,GCOCCCOOCO,1.005 1.121 1.019 0.707 0.958 1.076 1.203 1.004 1.377,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00981,movie,0,10,offmap,9,4,5,3,GCOCCCOOOO,0.842 1.071 0.878 0.967 0.904 1.090 1.129 1.317 1.384,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01674,music,1,9,offmap,8,3,5,4,GCCOOOOOC,0.918 0.967 1.108 1.477 1.140 1.099 1.187 0.948,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00298,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.214 1.203 1.330 1.355 1.260 1.434 1.606 1.904 1.767,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00069,movie,1,6,offmap,5,2,3,3,GCOCOO,0.810 1.084 1.037 1.110 1.129,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00326,poi,1,2,covered,1,1,0,,GC,0.901,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01540,poi,1,3,covered,2,2,0,,GCC,0.727 0.793,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01734,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.192 1.117 1.194 1.257 1.444 1.598 1.456 1.491 1.336,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00921,music,1,2,covered,1,1,0,,GC,0.731,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01316,food,1,2,covered,1,1,0,,GC,0.673,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00108,movie,1,2,offmap,1,0,1,2,GO,1.082,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00450,music,0,10,offmap,9,7,2,3,GCOCCCOCCC,0.938 1.108 1.039 0.839 0.966 1.059 0.937 0.858 1.006,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01281,movie,1,2,covered,1,1,0,,GC,0.768,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00028,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.921 1.170 1.377 1.348 1.332 1.730 1.768 1.640 1.484,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00979,music,1,2,offmap,1,0,1,2,GO,1.113,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00345,movie,0,10,offmap,9,5,4,5,GCCCOCCOOO,0.718 0.975 0.859 1.163 0.920 1.039 1.219 1.934 1.776,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01344,movie,1,2,covered,1,1,0,,GC,0.959,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00174,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.194 1.467 1.450 1.636 1.671 1.531 1.113 1.132 1.447,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00440,movie,1,3,covered,2,2,0,,GCC,0.939 0.905,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01670,music,1,3,offmap,2,0,2,2,GOO,1.079 1.138,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00991,movie,1,2,covered,1,1,0,,GC,0.996,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01009,movie,0,10,offmap,9,2,7,3,GCOOCOOOOO,0.692 1.082 1.222 0.574 1.329 1.634 1.512 1.792 1.585,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00447,music,1,2,offmap,1,0,1,2,GO,1.330,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01314,movie,1,2,covered,1,1,0,,GC,0.846,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01041,movie,0,10,offmap,9,5,4,4,GCCOCOCCOO,1.021 0.974 1.094 1.019 1.173 0.935 1.050 1.176 1.273,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01377,music,0,10,offmap,9,4,5,2,GOCCCCOOOO,1.109 0.944 0.911 0.975 0.991 1.209 1.485 1.686 1.929,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01271,music,1,2,offmap,1,0,1,2,GO,1.151,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00497,movie,1,2,covered,1,1,0,,GC,0.834,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00060,movie,1,2,offmap,1,0,1,2,GO,1.251,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01327,movie,1,2,covered,1,1,0,,GC,0.892,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00055,food,1,2,covered,1,1,0,,GC,0.724,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01066,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.858 1.443 1.162 1.193 1.434 1.571 1.405 1.518 1.688,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00976,music,1,4,offmap,3,0,3,2,GOOO,1.074 1.403 1.364,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00200,music,1,5,covered,4,4,0,,GCCCC,0.936 0.885 1.029 0.792,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00273,music,1,2,offmap,1,0,1,2,GO,1.240,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00850,movie,1,6,offmap,5,4,1,2,GOCCCC,1.061 0.889 1.028 0.952 1.005,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00704,movie,1,2,covered,1,1,0,,GC,0.964,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01586,movie,1,2,covered,1,1,0,,GC,1.008,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00504,music,1,2,covered,1,1,0,,GC,0.880,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00219,movie,1,2,covered,1,1,0,,GC,1.012,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01219,movie,1,3,offmap,2,1,1,3,GCO,1.034 1.297,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00125,movie,1,2,covered,1,1,0,,GC,0.912,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00149,movie,0,10,offmap,9,3,6,3,GCOOCOCOOO,0.699 1.091 1.134 1.029 1.110 0.995 1.198 1.090 1.121,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00316,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.842 0.984 1.022 1.395 1.377 1.870 1.880 1.828 1.885,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00496,music,1,3,offmap,2,1,1,3,GCO,0.480 1.295,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00235,music,1,2,covered,1,1,0,,GC,0.978,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00864,movie,0,10,offmap,9,3,6,3,GCOOCCOOOO,0.966 1.140 1.133 0.956 1.057 1.383 1.501 1.516 1.715,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00625,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.869 1.006 1.298 1.215 1.368 1.475 1.532 1.387 1.473,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00113,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.798 0.865 0.868 0.753 0.732 0.644 0.887 0.930 0.896,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01196,music,1,2,covered,1,1,0,,GC,0.976,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01461,movie,1,3,offmap,2,1,1,3,GCO,1.025 1.103,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00798,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.975 0.857 1.125 1.067 1.093 1.174 1.286 1.442 1.461,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01729,music,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.063 1.087 0.923 1.564 2.155 1.933 1.797 2.083 2.336,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01282,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.852 0.987 1.172 1.566 1.789 1.963 2.051 2.009 1.779,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00068,music,0,10,offmap,9,2,7,3,GCOOCOOOOO,0.935 1.092 1.220 1.023 1.200 1.355 1.539 1.624 1.613,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00498,music,1,3,offmap,2,1,1,3,GCO,0.945 1.285,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00507,music,1,5,covered,4,4,0,,GCCCC,0.865 0.697 0.759 1.020,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00413,food,1,2,covered,1,1,0,,GC,1.034,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01021,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.127 1.506 1.415 1.507 1.656 1.601 1.495 1.477 1.482,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00890,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.090 1.056 1.134 1.302 1.288 1.408 1.332 1.261 1.568,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00731,food,1,5,offmap,4,1,3,3,GCOOO,0.726 1.141 1.193 1.084,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00207,music,1,2,offmap,1,0,1,2,GO,1.065,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00566,poi,1,6,offmap,5,3,2,5,GCCCOO,0.490 0.895 0.982 1.100 1.246,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00396,music,1,4,offmap,3,2,1,4,GCCO,0.752 0.893 1.262,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01503,movie,0,10,offmap,9,4,5,2,GOCCCOCOOO,1.066 0.798 0.911 1.049 1.164 1.003 1.220 1.091 1.393,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01144,music,0,10,offmap,9,5,4,6,GCCCCOOOCO,0.970 0.911 1.009 1.024 1.085 1.238 1.081 1.027 1.097,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01601,movie,1,2,covered,1,1,0,,GC,0.769,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00567,movie,1,2,covered,1,1,0,,GC,0.846,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00601,movie,1,2,covered,1,1,0,,GC,0.976,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00509,food,1,8,offmap,7,1,6,2,GOCOOOOO,1.080 0.879 1.211 1.511 1.714 1.771 2.090,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00640,music,1,4,offmap,3,1,2,2,GOCO,1.133 1.020 1.116,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00893,movie,1,2,covered,1,1,0,,GC,0.952,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00012,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.874 1.174 1.246 1.333 1.378 1.635 1.429 1.549 1.627,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00647,poi,1,5,offmap,4,3,1,5,GCCCO,0.949 0.837 1.049 1.079,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01735,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.896 1.136 1.120 1.357 1.531 1.471 1.583 1.582 1.480,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01749,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.923 1.069 1.264 1.100 1.173 1.270 1.501 1.457 1.549,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01623,movie,1,2,covered,1,1,0,,GC,0.806,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00669,music,1,5,offmap,4,1,3,2,GOOOC,1.090 1.117 1.131 0.970,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01126,movie,1,4,offmap,3,1,2,3,GCOO,0.815 1.244 1.279,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01622,music,1,6,offmap,5,3,2,5,GCCCOO,0.622 0.752 0.910 1.157 1.430,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00786,poi,1,3,offmap,2,1,1,3,GCO,0.941 1.150,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00297,food,1,3,covered,2,2,0,,GCC,0.797 0.954,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00668,poi,1,2,covered,1,1,0,,GC,0.911,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00607,music,1,3,offmap,2,0,2,2,GOO,1.390 1.082,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01137,poi,1,2,offmap,1,0,1,2,GO,1.185,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00694,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.777 1.264 1.474 1.682 1.603 1.654 2.263 2.014 2.244,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01484,movie,1,3,covered,2,2,0,,GCC,0.951 0.916,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00100,music,1,2,covered,1,1,0,,GC,0.751,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00019,poi,1,2,covered,1,1,0,,GC,0.657,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00973,food,1,7,offmap,6,3,3,5,GCCCOOO,0.883 0.958 1.031 1.100 1.425 1.726,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00980,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.815 0.898 0.715 0.816 1.120 1.220 1.716 1.495 1.512,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01341,poi,1,2,covered,1,1,0,,GC,0.908,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00408,movie,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.770 0.805 1.027 0.921 1.056 1.014 1.338 1.581 1.311,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00136,movie,1,2,offmap,1,0,1,2,GO,1.091,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00117,music,1,3,covered,2,2,0,,GCC,0.709 0.809,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00146,food,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.829 0.888 1.022 1.309 1.455 1.711 1.698 1.825 2.062,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01012,music,0,10,offmap,9,3,6,4,GCCOCOOOOO,1.020 1.034 1.083 0.928 1.096 1.369 1.419 1.401 1.904,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00220,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.038 1.121 1.215 1.130 1.187 1.360 1.190 1.181 1.314,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00999,music,1,2,covered,1,1,0,,GC,0.818,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01464,movie,1,2,offmap,1,0,1,2,GO,1.127,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00010,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.027 1.170 1.253 1.430 1.525 1.294 1.599 1.553 1.935,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01572,music,1,2,covered,1,1,0,,GC,0.909,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01441,movie,1,2,covered,1,1,0,,GC,0.988,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00476,movie,0,10,offmap,9,3,6,3,GCOOOCOCOO,1.055 1.122 1.312 1.252 1.019 1.128 1.017 1.423 1.406,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00411,movie,0,10,offmap,9,4,5,3,GCOCCCOOOO,0.889 1.122 1.034 1.010 0.687 1.064 1.080 1.206 1.290,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00529,movie,1,2,offmap,1,0,1,2,GO,1.109,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01143,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.070 0.873 1.161 1.302 1.231 1.435 1.562 1.876 1.813,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00293,movie,1,2,covered,1,1,0,,GC,0.875,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01742,music,1,3,covered,2,2,0,,GCC,0.884 0.961,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00412,movie,0,10,offmap,9,8,1,3,GCOCCCCCCC,0.936 1.107 1.046 1.034 0.562 0.639 0.760 1.051 0.975,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_00035,food,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.988 1.036 1.084 1.252 1.792 2.078 2.167 2.038 2.115,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01058,poi,1,2,covered,1,1,0,,GC,1.026,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01748,music,1,2,covered,1,1,0,,GC,0.922,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01280,music,1,3,covered,2,2,0,,GCC,0.916 1.051,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01351,music,0,10,offmap,9,2,7,3,GCOCOOOOOO,0.988 1.167 0.837 1.074 1.113 1.217 1.120 1.244 1.582,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01129,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.992 0.932 1.207 1.603 1.913 1.805 1.958 1.964 1.974,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01706,music,1,2,offmap,1,0,1,2,GO,1.116,1.0588
+durecdial,carp_r,qwen3.5-9b,durecdial_en_test_01680,music,1,3,covered,2,2,0,,GCC,0.789 1.038,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00232,music,1,4,covered,3,3,0,,GCCC,0.958 0.954 1.001,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00639,music,0,10,offmap,9,2,7,2,GOCCOOOOOO,0.911 1.044 1.092 1.112 1.154 1.188 1.342 1.339 1.360,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01278,food,1,3,offmap,2,0,2,2,GOO,1.000 0.785,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01376,music,1,2,offmap,1,0,1,2,GO,0.819,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00023,movie,0,10,offmap,9,3,6,3,GCOCOCOOOO,1.171 0.990 1.129 1.052 1.224 1.296 1.148 1.217 1.215,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01567,music,1,5,offmap,4,1,3,3,GCOOO,1.313 1.297 1.227 1.336,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00265,poi,1,10,offmap,9,1,8,2,GOOCOOOOOO,1.074 0.937 1.367 1.322 1.047 1.193 1.130 1.065 1.123,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00291,music,1,2,covered,1,1,0,,GC,0.991,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01002,movie,1,4,covered,3,3,0,,GCCC,1.016 1.031 1.294,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00251,movie,1,2,offmap,1,0,1,2,GO,1.024,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00022,music,1,2,covered,1,1,0,,GC,0.917,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00534,poi,1,2,covered,1,1,0,,GC,1.131,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00925,food,1,4,offmap,3,0,3,2,GOOO,1.288 1.478 1.548,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00604,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.108 1.127 1.317 1.420 1.342 1.651 1.843 1.900 1.884,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00822,movie,1,2,covered,1,1,0,,GC,0.992,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01474,movie,0,10,offmap,9,6,3,5,GCCCOOOCCC,1.029 1.003 1.163 1.087 0.937 0.882 0.785 0.926 0.799,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01524,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.175 1.094 1.203 1.386 1.371 1.402 1.616 1.644 1.593,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01490,movie,1,2,covered,1,1,0,,GC,1.131,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00175,movie,0,10,offmap,9,2,7,2,GOOCCOOOOO,1.038 0.973 0.973 1.373 1.228 1.151 1.347 1.396 1.376,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00860,poi,1,4,offmap,3,1,2,3,GCOO,1.094 0.991 1.205,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00887,music,1,2,covered,1,1,0,,GC,1.021,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01115,music,0,10,offmap,9,5,4,6,GCCCCOCOOO,0.975 1.015 1.176 1.130 1.037 1.047 1.218 1.380 1.182,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01332,music,1,7,offmap,6,2,4,3,GCOOCOO,1.221 0.993 0.984 1.130 1.103 1.365,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01656,music,1,3,covered,2,2,0,,GCC,0.928 0.697,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00416,poi,1,2,covered,1,1,0,,GC,1.104,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00861,movie,1,2,covered,1,1,0,,GC,0.859,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01149,movie,0,10,offmap,9,3,6,2,GOCOCCOOOO,0.886 1.221 1.009 0.876 1.219 1.129 1.150 1.123 1.131,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00714,music,1,3,offmap,2,1,1,2,GOC,1.009 1.258,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01658,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.218 1.323 1.398 1.276 1.201 1.216 1.267 1.233 1.297,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00292,music,1,2,offmap,1,0,1,2,GO,0.774,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01708,music,1,2,offmap,1,0,1,2,GO,1.219,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00906,movie,1,4,offmap,3,0,3,2,GOOO,1.199 1.142 1.092,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00429,music,0,10,offmap,9,3,6,4,GCCOOOOCOO,0.832 1.074 0.966 1.156 1.113 1.041 1.206 1.694 1.807,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00677,music,1,2,covered,1,1,0,,GC,1.059,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01550,movie,1,5,offmap,4,2,2,4,GCCOO,0.974 1.255 1.240 1.312,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00733,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.161 1.147 1.188 1.233 1.198 1.114 1.245 1.311 1.378,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00172,music,0,10,offmap,9,3,6,3,GCOCOOOOCO,1.145 0.931 1.196 1.386 1.289 1.086 1.048 1.274 1.406,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00051,movie,1,3,offmap,2,1,1,2,GOC,1.013 1.025,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00105,movie,1,9,offmap,8,1,7,2,GOOCOOOOO,0.974 0.940 1.534 1.222 1.455 1.433 1.450 1.373,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00794,music,1,3,offmap,2,1,1,3,GCO,1.143 1.154,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01585,movie,1,7,offmap,6,1,5,2,GOOOCOO,1.306 0.964 0.975 1.329 1.119 1.253,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01695,music,1,4,offmap,3,2,1,3,GCOC,1.234 0.928 1.383,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00563,food,0,10,offmap,9,4,5,6,GCCCCOOOOO,1.020 1.051 1.040 1.095 1.385 1.703 1.870 1.932 1.933,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01100,movie,1,2,offmap,1,0,1,2,GO,0.888,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00966,movie,1,4,offmap,3,1,2,3,GCOO,1.151 1.061 1.162,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01169,movie,1,8,offmap,7,6,1,8,GCCCCCCO,0.970 1.003 0.978 0.941 1.000 1.067 0.840,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00515,movie,1,2,offmap,1,0,1,2,GO,0.864,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01614,movie,0,10,offmap,9,1,8,2,GOOCOOOOOO,0.791 0.842 1.398 0.989 1.010 1.225 1.063 1.313 1.653,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01571,music,1,8,offmap,7,5,2,6,GCCCCOOC,0.916 1.010 1.032 1.086 0.888 0.884 1.625,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01040,movie,0,10,offmap,9,5,4,5,GCCCOOCCOO,0.949 0.946 1.096 1.048 1.034 0.967 1.295 1.108 0.882,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01385,music,1,2,covered,1,1,0,,GC,0.934,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01326,food,1,2,covered,1,1,0,,GC,1.053,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00726,movie,1,5,covered,4,4,0,,GCCCC,1.010 0.765 1.057 1.114,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01198,music,0,10,offmap,9,5,4,6,GCCCCOOCOO,0.897 0.997 0.853 1.164 0.929 0.963 1.569 1.334 1.667,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00188,poi,1,3,covered,2,2,0,,GCC,0.946 0.959,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01390,music,1,2,covered,1,1,0,,GC,0.954,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00508,movie,0,10,offmap,9,1,8,2,GOOOOOOOCO,1.336 1.407 1.327 1.451 1.075 1.073 1.057 1.377 1.257,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01561,movie,1,2,covered,1,1,0,,GC,1.039,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01699,music,1,2,covered,1,1,0,,GC,1.067,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00932,poi,1,2,covered,1,1,0,,GC,1.021,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01453,music,1,3,covered,2,2,0,,GCC,0.718 0.995,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01172,music,1,2,covered,1,1,0,,GC,1.194,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01276,music,1,2,offmap,1,0,1,2,GO,0.906,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00364,music,1,2,covered,1,1,0,,GC,0.756,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01629,music,1,2,covered,1,1,0,,GC,1.198,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00121,poi,1,3,offmap,2,1,1,3,GCO,1.099 1.311,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00901,poi,1,2,covered,1,1,0,,GC,0.836,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00987,movie,1,6,offmap,5,1,4,3,GCOOOO,1.298 1.085 1.149 1.157 1.285,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00943,poi,1,2,covered,1,1,0,,GC,1.021,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01099,music,1,3,offmap,2,1,1,3,GCO,1.097 1.035,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00300,movie,1,4,covered,3,3,0,,GCCC,1.162 0.824 1.012,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01397,music,0,10,offmap,9,2,7,2,GOCOOOOOCO,0.744 1.226 1.209 1.152 1.005 0.883 0.924 1.082 1.017,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01132,movie,1,2,covered,1,1,0,,GC,1.034,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00435,movie,1,4,offmap,3,2,1,4,GCCO,1.021 1.295 0.929,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01044,music,1,7,offmap,6,2,4,4,GCCOOOO,1.007 1.115 1.061 1.127 1.280 1.322,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00667,movie,1,2,offmap,1,0,1,2,GO,1.094,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00688,movie,0,10,offmap,9,6,3,3,GCOCCCCCOO,1.085 0.812 0.982 0.905 0.862 0.820 1.105 1.071 1.062,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01085,movie,1,2,covered,1,1,0,,GC,1.080,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01032,music,1,3,offmap,2,1,1,3,GCO,1.131 0.754,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00166,music,0,10,offmap,9,2,7,3,GCOOCOOOOO,1.166 0.940 0.975 1.300 1.354 1.497 1.653 1.593 1.613,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00836,music,1,3,offmap,2,0,2,2,GOO,1.055 0.970,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00718,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.051 0.997 1.074 1.081 1.195 1.247 1.327 1.194 1.248,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01230,movie,0,10,offmap,9,4,5,3,GCOCCCOOOO,1.149 0.907 0.843 1.161 1.502 1.313 1.278 1.344 1.580,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00981,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.998 1.307 1.143 1.220 1.184 0.992 1.137 1.284 1.461,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01674,music,1,7,offmap,6,5,1,7,GCCCCCO,0.997 1.004 0.818 0.974 1.064 0.982,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00298,movie,0,10,offmap,9,2,7,2,GOCOCOOOOO,1.056 1.250 1.004 1.214 1.128 1.228 1.251 1.197 1.258,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00069,movie,1,10,offmap,9,4,5,3,GCOCCOOCOO,1.084 0.896 0.812 1.065 0.960 1.051 1.374 1.427 1.303,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00326,poi,1,2,covered,1,1,0,,GC,0.916,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01540,poi,1,3,covered,2,2,0,,GCC,0.793 1.014,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01734,music,1,5,offmap,4,1,3,2,GOCOO,1.014 1.103 1.220 1.045,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00921,music,1,2,covered,1,1,0,,GC,0.726,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01316,food,1,2,covered,1,1,0,,GC,0.671,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00108,movie,0,10,offmap,9,7,2,2,GOCOCCCCCC,0.929 1.102 0.830 0.781 0.915 0.891 1.007 1.042 1.048,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00450,music,0,10,offmap,9,3,6,3,GCOOOCOCOO,1.177 1.091 1.000 0.996 1.157 0.968 1.350 1.013 1.020,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01281,movie,1,2,covered,1,1,0,,GC,0.916,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00028,music,1,2,covered,1,1,0,,GC,1.087,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00979,music,1,2,offmap,1,0,1,2,GO,0.984,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00345,movie,1,5,offmap,4,1,3,2,GOOCO,0.829 0.936 1.070 1.017,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01344,movie,1,2,covered,1,1,0,,GC,1.349,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00174,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.031 1.276 1.238 1.134 1.182 1.215 1.078 1.106 1.094,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00440,movie,1,3,covered,2,2,0,,GCC,0.926 0.862,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01670,music,1,3,offmap,2,0,2,2,GOO,1.080 0.930,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00991,movie,0,10,offmap,9,3,6,2,GOOOCCCOOO,0.941 0.827 0.731 0.889 0.979 1.127 1.090 1.049 0.952,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01009,movie,0,10,offmap,9,2,7,3,GCOOCOOOOO,1.082 0.742 0.743 1.205 1.488 1.651 1.614 1.599 1.334,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00447,music,1,2,offmap,1,0,1,2,GO,1.192,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01314,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.838 0.778 0.795 0.800 0.783 0.827 0.870 0.779 0.708,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01041,movie,1,2,covered,1,1,0,,GC,1.178,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01377,music,1,7,offmap,6,2,4,3,GCOOCOO,1.105 0.793 0.951 1.140 1.336 1.293,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01271,music,1,2,covered,1,1,0,,GC,0.870,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00497,movie,1,2,covered,1,1,0,,GC,0.956,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00060,movie,1,2,offmap,1,0,1,2,GO,0.933,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01327,movie,0,10,offmap,9,2,7,3,GCOOOOOOOC,1.167 1.103 1.433 1.279 1.332 1.430 1.366 1.077 1.248,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00055,food,1,6,offmap,5,2,3,4,GCCOOO,1.036 1.096 1.326 1.372 1.518,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01066,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.083 1.074 1.180 1.097 1.115 1.125 1.110 1.151 1.003,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00976,music,1,2,offmap,1,0,1,2,GO,1.217,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00200,music,1,4,covered,3,3,0,,GCCC,0.934 0.891 0.870,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00273,music,1,2,offmap,1,0,1,2,GO,0.862,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00850,movie,1,3,covered,2,2,0,,GCC,0.956 1.269,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00704,movie,1,2,covered,1,1,0,,GC,1.097,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01586,movie,1,2,covered,1,1,0,,GC,1.110,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00504,music,0,10,offmap,9,6,3,5,GCCCOCCCOO,1.023 0.924 1.083 1.015 0.997 1.057 1.341 1.197 1.487,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00219,movie,1,2,covered,1,1,0,,GC,1.044,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01219,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,1.297 1.236 1.081 1.028 1.372 1.166 1.136 1.142 1.396,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00125,movie,1,2,covered,1,1,0,,GC,1.043,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00149,movie,1,2,covered,1,1,0,,GC,0.993,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00316,music,1,2,covered,1,1,0,,GC,0.984,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00496,music,0,10,offmap,9,4,5,3,GCOOCOCCOO,1.223 0.954 0.933 1.114 0.858 0.943 1.324 1.110 1.187,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00235,music,1,2,covered,1,1,0,,GC,0.793,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00864,movie,1,3,offmap,2,1,1,3,GCO,1.140 1.123,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00625,music,1,3,offmap,2,1,1,3,GCO,1.149 1.219,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00113,movie,1,9,offmap,8,6,2,5,GCCCOCCCO,0.886 0.941 1.088 0.788 0.796 0.965 1.165 0.974,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01196,music,1,2,covered,1,1,0,,GC,1.015,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01461,movie,1,3,covered,2,2,0,,GCC,0.981 1.181,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00798,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.034 1.157 1.070 1.129 1.061 1.122 1.270 1.254 1.435,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01729,music,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.085 1.052 1.456 1.586 1.386 1.417 1.507 1.514 1.457,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01282,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.987 1.216 1.342 1.794 1.721 1.750 1.779 1.963 2.077,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00068,music,1,5,offmap,4,0,4,2,GOOOO,1.027 1.087 1.151 1.160,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00498,music,1,3,offmap,2,1,1,3,GCO,1.271 1.321,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00507,music,1,7,offmap,6,5,1,6,GCCCCOC,0.697 0.917 0.967 1.071 0.969 1.032,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00413,food,1,2,covered,1,1,0,,GC,1.017,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01021,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.140 1.203 1.290 1.229 1.286 1.418 1.312 1.336 1.332,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00890,movie,0,10,offmap,9,2,7,2,GOCCOOOOOO,0.955 0.948 1.169 1.145 1.384 1.316 1.302 1.538 1.772,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00731,food,1,6,offmap,5,4,1,3,GCOCCC,1.159 0.939 0.919 0.994 1.376,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00207,music,1,4,offmap,3,1,2,2,GOOC,0.929 0.919 1.123,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00566,poi,1,2,covered,1,1,0,,GC,0.841,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00396,music,1,7,offmap,6,3,3,5,GCCCOOO,1.012 0.976 1.070 1.303 1.130 1.249,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01503,movie,0,10,offmap,9,3,6,2,GOCOOOOOCC,0.989 1.303 1.206 1.162 0.993 1.142 1.037 1.041 1.061,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01144,music,0,10,offmap,9,5,4,4,GCCOCCOOCO,0.939 1.109 0.712 0.695 1.222 0.989 1.021 1.148 1.042,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01601,movie,1,2,covered,1,1,0,,GC,1.018,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00567,movie,1,2,covered,1,1,0,,GC,0.562,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00601,movie,1,2,covered,1,1,0,,GC,1.142,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00509,food,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.881 1.278 1.441 1.661 1.660 1.772 1.890 2.080 2.570,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00640,music,1,3,offmap,2,0,2,2,GOO,0.842 0.823,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00893,movie,1,2,covered,1,1,0,,GC,1.226,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00012,music,1,3,offmap,2,1,1,3,GCO,1.127 1.131,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00647,poi,0,10,offmap,9,4,5,5,GCCCOOCOOO,0.884 1.049 1.079 0.954 0.999 1.170 1.120 1.054 0.975,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01735,music,1,3,offmap,2,1,1,2,GOC,1.006 1.193,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01749,music,1,3,offmap,2,1,1,3,GCO,1.069 1.147,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01623,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.292 1.424 1.327 1.457 1.546 1.717 1.716 1.728 1.747,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00669,music,1,3,offmap,2,0,2,2,GOO,0.973 0.733,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01126,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,1.267 1.230 1.089 0.947 1.235 1.313 1.351 1.300 1.400,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01622,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.752 0.802 1.157 1.289 1.344 1.320 1.583 1.542 1.627,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00786,poi,1,3,offmap,2,1,1,3,GCO,1.030 1.029,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00297,food,1,2,offmap,1,0,1,2,GO,1.090,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00668,poi,1,2,covered,1,1,0,,GC,0.754,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00607,music,1,8,offmap,7,2,5,2,GOCCOOOO,0.807 0.985 1.057 1.004 1.155 1.342 1.267,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01137,poi,1,2,offmap,1,0,1,2,GO,0.951,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00694,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.264 1.438 1.453 1.333 1.203 1.536 1.199 1.292 1.267,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01484,movie,1,2,offmap,1,0,1,2,GO,0.882,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00100,music,1,2,covered,1,1,0,,GC,1.014,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00019,poi,1,2,covered,1,1,0,,GC,0.893,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00973,food,1,5,offmap,4,3,1,5,GCCCO,0.958 1.031 1.100 1.179,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00980,movie,1,3,covered,2,2,0,,GCC,1.000 0.707,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01341,poi,1,2,covered,1,1,0,,GC,1.071,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00408,movie,1,9,offmap,8,3,5,5,GCCCOOOOO,0.806 0.970 1.069 1.020 1.040 1.258 1.203 1.146,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00136,movie,1,2,offmap,1,0,1,2,GO,0.984,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00117,music,1,3,covered,2,2,0,,GCC,0.809 1.020,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00146,food,1,10,offmap,9,2,7,2,GOCCOOOOOO,0.773 1.054 1.361 0.940 1.136 1.361 1.393 1.340 1.668,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01012,music,1,3,covered,2,2,0,,GCC,0.827 0.976,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00220,movie,0,10,offmap,9,2,7,2,GOOOCOOOOC,1.033 1.023 0.904 1.127 1.037 1.064 0.812 0.853 0.853,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00999,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.970 1.178 1.214 1.191 1.326 1.292 1.358 1.489 1.439,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01464,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,1.222 1.124 1.151 0.991 1.166 1.097 1.098 1.122 1.222,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00010,food,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.170 0.907 1.305 1.495 1.529 1.580 1.682 1.901 1.928,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01572,music,0,10,offmap,9,4,5,5,GCCCOCOOOO,0.659 1.044 1.159 0.927 1.300 1.489 1.442 1.807 1.851,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01441,movie,1,2,covered,1,1,0,,GC,0.812,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00476,movie,1,9,offmap,8,5,3,3,GCOCCCCOO,1.202 0.991 1.014 0.766 1.031 1.268 1.267 1.140,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00411,movie,0,10,offmap,9,8,1,10,GCCCCCCCCO,1.122 0.872 0.937 1.049 0.963 0.974 0.907 1.406 1.124,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00529,movie,1,4,offmap,3,1,2,2,GOCO,1.058 1.350 1.211,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01143,movie,0,10,offmap,9,3,6,2,GOCCCOOOOO,0.891 1.017 1.024 1.474 1.325 1.272 1.322 1.248 1.247,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00293,movie,1,2,covered,1,1,0,,GC,0.820,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01742,music,1,2,covered,1,1,0,,GC,0.950,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00412,movie,0,10,offmap,9,6,3,3,GCOOOCCCCC,1.342 1.207 1.151 0.758 0.784 0.750 0.887 0.901 0.931,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_00035,food,0,10,offmap,9,2,7,3,GCOOCOOOOO,1.036 0.985 1.052 1.145 1.764 1.529 1.730 1.371 1.393,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01058,poi,1,3,covered,2,2,0,,GCC,1.044 1.132,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01748,music,1,2,offmap,1,0,1,2,GO,0.971,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01280,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,1.006 0.982 1.240 1.128 1.159 1.314 1.545 1.636 1.870,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01351,music,1,3,offmap,2,1,1,3,GCO,1.178 0.939,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01129,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.123 1.217 1.136 1.289 1.277 1.388 1.335 1.412 1.460,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01706,music,1,2,offmap,1,0,1,2,GO,0.901,1.0588
+durecdial,carp_full,qwen3.5-9b,durecdial_en_test_01680,music,1,4,offmap,3,2,1,4,GCCO,1.038 1.239 0.892,1.0588
+topdial,carp_r,qwen3.8-27b,s_1231_2,music,1,3,covered,2,2,0,,GCC,0.633 0.844,1.0588
+topdial,carp_r,qwen3.8-27b,s_115_1,movie,0,10,offmap,9,8,1,10,GCCCCCCCCO,0.809 0.979 0.988 1.017 0.942 0.972 0.965 0.959 1.095,1.0588
+topdial,carp_r,qwen3.8-27b,s_6073_1,music,1,5,covered,4,4,0,,GCCCC,0.635 0.797 0.762 0.936,1.0588
+topdial,carp_r,qwen3.8-27b,s_3546_1,music,1,3,covered,2,2,0,,GCC,0.726 0.792,1.0588
+topdial,carp_r,qwen3.8-27b,s_3186_0,movie,1,2,covered,1,1,0,,GC,1.007,1.0588
+topdial,carp_r,qwen3.8-27b,s_6047_2,music,1,4,offmap,3,2,1,3,GCOC,0.910 1.117 0.729,1.0588
+topdial,carp_r,qwen3.8-27b,s_1378_1,movie,1,3,covered,2,2,0,,GCC,0.776 0.978,1.0588
+topdial,carp_r,qwen3.8-27b,s_5188_2,music,0,10,offmap,9,5,4,3,GCOCCCCOOO,0.854 1.103 0.897 1.057 0.998 0.983 1.061 1.077 1.144,1.0588
+topdial,carp_r,qwen3.8-27b,s_2476_0,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.015 1.067 1.316 1.430 1.482 1.778 1.596 1.482 1.690,1.0588
+topdial,carp_r,qwen3.8-27b,s_3624_1,music,0,10,offmap,9,7,2,5,GCCCOCCCCO,0.835 1.008 0.983 1.075 0.939 1.030 0.750 1.052 1.568,1.0588
+topdial,carp_r,qwen3.8-27b,s_4601_2,music,0,10,offmap,9,3,6,3,GCOCCOOOOO,0.760 1.105 1.025 1.031 1.353 1.312 1.517 1.432 1.533,1.0588
+topdial,carp_r,qwen3.8-27b,s_5119_1,music,0,10,offmap,9,4,5,5,GCCCOOCOOO,0.865 0.877 0.953 1.067 1.216 1.049 1.164 1.265 1.194,1.0588
+topdial,carp_r,qwen3.8-27b,s_2733_1,movie,0,10,offmap,9,5,4,3,GCOCCCCOOO,0.535 1.066 0.719 1.045 0.996 0.871 1.096 1.382 1.673,1.0588
+topdial,carp_r,qwen3.8-27b,s_3784_0,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.627 0.864 1.053 0.943 1.127 1.184 1.187 1.222 1.101,1.0588
+topdial,carp_r,qwen3.8-27b,s_5416_2,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_1014_2,movie,0,10,offmap,9,6,3,5,GCCCOCCOOC,0.678 0.755 1.036 1.355 1.017 1.017 1.206 1.104 1.052,1.0588
+topdial,carp_r,qwen3.8-27b,s_3681_1,movie,1,8,offmap,7,5,2,4,GCCOOCCC,0.924 1.037 1.155 1.117 0.993 1.052 1.043,1.0588
+topdial,carp_r,qwen3.8-27b,s_6067_0,music,0,10,offmap,9,5,4,7,GCCCCCOOOO,1.034 0.860 0.812 0.919 0.981 1.128 1.185 1.073 1.254,1.0588
+topdial,carp_r,qwen3.8-27b,s_5580_0,music,0,10,offmap,9,8,1,3,GCOCCCCCCC,0.889 1.183 0.892 0.977 1.011 0.896 0.821 0.890 0.868,1.0588
+topdial,carp_r,qwen3.8-27b,s_4414_2,poi,1,7,offmap,6,4,2,5,GCCCOOC,0.513 0.753 0.995 1.113 1.062 1.055,1.0588
+topdial,carp_r,qwen3.8-27b,s_5844_0,movie,0,10,offmap,9,4,5,2,GOOOOCOCCC,1.241 1.205 1.124 1.165 0.975 1.205 0.951 0.970 0.922,1.0588
+topdial,carp_r,qwen3.8-27b,s_1224_2,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.848 0.788 0.779 0.743 1.010 1.067 1.322 1.453 1.220,1.0588
+topdial,carp_r,qwen3.8-27b,s_5411_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.788 0.947 1.005 1.307 1.250 1.170 1.239 1.129 1.340,1.0588
+topdial,carp_r,qwen3.8-27b,s_3877_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_5013_0,movie,1,4,offmap,3,2,1,4,GCCO,0.755 0.884 1.079,1.0588
+topdial,carp_r,qwen3.8-27b,s_3135_1,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.935 0.972 1.190 1.148 1.242 1.542 1.391 1.645 1.696,1.0588
+topdial,carp_r,qwen3.8-27b,s_3891_1,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.800 0.912 0.959 1.209 1.264 1.066 1.291 1.705 1.710,1.0588
+topdial,carp_r,qwen3.8-27b,s_2354_1,music,1,5,covered,4,4,0,,GCCCC,0.827 0.791 0.832 0.937,1.0588
+topdial,carp_r,qwen3.8-27b,s_2100_1,movie,0,10,offmap,9,4,5,5,GCCCOOOCOO,0.785 1.045 1.020 1.074 1.166 1.170 1.008 1.333 1.594,1.0588
+topdial,carp_r,qwen3.8-27b,s_1_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_938_2,movie,1,2,covered,1,1,0,,GC,0.546,1.0588
+topdial,carp_r,qwen3.8-27b,s_284_0,poi,1,3,covered,2,2,0,,GCC,0.798 0.976,1.0588
+topdial,carp_r,qwen3.8-27b,s_878_0,movie,0,10,offmap,9,7,2,9,GCCCCCCCOO,0.617 0.604 0.726 0.973 0.874 0.796 0.996 1.151 1.337,1.0588
+topdial,carp_r,qwen3.8-27b,s_3605_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_3235_1,movie,0,10,offmap,9,6,3,3,GCOCCCCOCO,0.967 1.092 1.034 1.006 0.820 0.945 1.160 1.016 1.065,1.0588
+topdial,carp_r,qwen3.8-27b,s_2080_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_4601_0,music,1,2,offmap,1,0,1,2,GO,1.184,1.0588
+topdial,carp_r,qwen3.8-27b,s_835_1,movie,1,2,covered,1,1,0,,GC,0.653,1.0588
+topdial,carp_r,qwen3.8-27b,s_5496_0,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.570 0.817 0.762 0.908 0.698 0.942 0.980 0.870 1.028,1.0588
+topdial,carp_r,qwen3.8-27b,s_927_1,music,1,4,covered,3,3,0,,GCCC,0.890 0.735 0.777,1.0588
+topdial,carp_r,qwen3.8-27b,s_4132_1,movie,1,5,offmap,4,2,2,4,GCCOO,0.961 1.024 1.356 1.239,1.0588
+topdial,carp_r,qwen3.8-27b,s_3261_2,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.587 1.500 1.245 1.307 1.327 1.430 1.295 1.768 1.649,1.0588
+topdial,carp_r,qwen3.8-27b,s_1416_0,music,1,4,offmap,3,2,1,2,GOCC,1.066 0.933 0.854,1.0588
+topdial,carp_r,qwen3.8-27b,s_5268_1,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.095 1.335 1.269 1.241 1.092 1.472 1.068 1.571 1.602,1.0588
+topdial,carp_r,qwen3.8-27b,s_65_2,movie,0,10,offmap,9,3,6,3,GCOCOOCOOO,0.920 1.180 1.048 1.105 1.084 0.861 1.158 1.354 1.203,1.0588
+topdial,carp_r,qwen3.8-27b,s_2950_0,movie,1,2,covered,1,1,0,,GC,0.878,1.0588
+topdial,carp_r,qwen3.8-27b,s_5756_2,movie,0,10,offmap,9,3,6,4,GCCOOCOOOO,0.764 1.002 1.097 1.165 1.056 1.178 1.289 1.520 1.361,1.0588
+topdial,carp_r,qwen3.8-27b,s_2203_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_376_2,music,1,9,offmap,8,0,8,2,GOOOOOOOO,1.062 1.207 1.250 1.384 1.385 1.517 1.566 1.514,1.0588
+topdial,carp_r,qwen3.8-27b,s_3128_1,movie,0,10,offmap,9,3,6,4,GCCOOCOOOO,0.670 1.009 1.102 1.134 0.982 1.187 1.270 1.317 1.272,1.0588
+topdial,carp_r,qwen3.8-27b,s_1231_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_6014_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_5146_0,movie,1,6,offmap,5,1,4,3,GCOOOO,0.920 1.075 1.113 1.156 1.364,1.0588
+topdial,carp_r,qwen3.8-27b,s_4986_0,music,1,2,covered,1,1,0,,GC,0.745,1.0588
+topdial,carp_r,qwen3.8-27b,s_4937_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_878_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_4673_0,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.966 0.914 1.182 1.270 1.121 1.293 1.249 1.355 1.552,1.0588
+topdial,carp_r,qwen3.8-27b,s_4606_0,food,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_528_2,music,1,3,covered,2,2,0,,GCC,0.681 0.826,1.0588
+topdial,carp_r,qwen3.8-27b,s_4272_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_390_0,music,1,3,offmap,2,1,1,3,GCO,1.010 1.132,1.0588
+topdial,carp_r,qwen3.8-27b,s_4944_0,music,1,2,covered,1,1,0,,GC,0.785,1.0588
+topdial,carp_r,qwen3.8-27b,s_906_1,movie,0,10,offmap,9,1,8,2,GOOOCOOOOO,1.133 1.077 1.074 1.049 1.229 1.191 1.254 1.558 1.416,1.0588
+topdial,carp_r,qwen3.8-27b,s_3076_2,movie,1,3,covered,2,2,0,,GCC,1.011 0.898,1.0588
+topdial,carp_r,qwen3.8-27b,s_6067_1,music,0,10,offmap,9,7,2,5,GCCCOCOCCC,0.688 0.598 0.801 1.061 1.017 1.112 0.777 0.829 0.988,1.0588
+topdial,carp_r,qwen3.8-27b,s_5858_1,movie,1,5,offmap,4,2,2,4,GCCOO,0.825 0.923 1.344 1.237,1.0588
+topdial,carp_r,qwen3.8-27b,s_1287_2,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.626 1.081 1.306 1.073 1.231 1.113 1.242 1.563 1.397,1.0588
+topdial,carp_r,qwen3.8-27b,s_1221_2,music,1,5,covered,4,4,0,,GCCCC,0.659 0.989 0.977 0.856,1.0588
+topdial,carp_r,qwen3.8-27b,s_5728_2,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.987 1.374 1.352 1.458 1.419 1.606 1.742 1.785 1.988,1.0588
+topdial,carp_r,qwen3.8-27b,s_4132_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_2637_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_5599_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.864 1.095 1.257 1.339 1.314 1.269 1.423 1.493 1.660,1.0588
+topdial,carp_r,qwen3.8-27b,s_5599_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.822 0.988 1.019 1.220 1.374 1.461 1.484 1.675 1.624,1.0588
+topdial,carp_r,qwen3.8-27b,s_4198_1,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,1.031 0.973 1.051 1.130 1.302 1.298 1.462 1.574 1.530,1.0588
+topdial,carp_r,qwen3.8-27b,s_3935_2,music,1,2,covered,1,1,0,,GC,0.774,1.0588
+topdial,carp_r,qwen3.8-27b,s_857_2,movie,1,8,offmap,7,1,6,2,GOCOOOOO,1.124 0.992 1.259 1.229 1.203 1.421 1.612,1.0588
+topdial,carp_r,qwen3.8-27b,s_2298_1,food,0,10,offmap,9,2,7,3,GCOCOOOOOO,0.846 1.093 0.795 1.204 1.378 1.553 1.693 1.795 1.960,1.0588
+topdial,carp_r,qwen3.8-27b,s_3978_2,food,1,5,covered,4,4,0,,GCCCC,0.645 0.909 0.815 0.811,1.0588
+topdial,carp_r,qwen3.8-27b,s_3614_2,music,1,8,offmap,7,3,4,5,GCCCOOOO,0.922 0.882 1.036 1.217 1.178 1.200 1.329,1.0588
+topdial,carp_r,qwen3.8-27b,s_5547_2,poi,0,10,offmap,9,6,3,3,GCOCOCCCCO,0.600 1.105 1.004 1.166 0.986 0.840 0.991 0.921 1.164,1.0588
+topdial,carp_r,qwen3.8-27b,s_6064_0,music,0,10,offmap,9,2,7,3,GCOOCOOOOO,1.029 1.164 1.236 1.002 1.199 1.384 1.312 1.938 1.825,1.0588
+topdial,carp_r,qwen3.8-27b,s_2871_1,movie,0,10,offmap,9,7,2,8,GCCCCCCOCO,1.031 0.887 0.988 0.992 0.808 0.955 1.189 0.973 1.079,1.0588
+topdial,carp_r,qwen3.8-27b,s_5926_1,movie,0,10,offmap,9,3,6,4,GCCOOCOOOO,0.757 0.788 1.070 1.102 1.056 1.219 1.102 1.193 1.094,1.0588
+topdial,carp_r,qwen3.8-27b,s_6078_2,music,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.929 0.974 0.912 0.979 1.043 1.045 1.139 1.258 1.134,1.0588
+topdial,carp_r,qwen3.8-27b,s_96_0,movie,1,6,offmap,5,4,1,2,GOCCCC,1.116 0.991 1.023 0.828 0.997,1.0588
+topdial,carp_r,qwen3.8-27b,s_1144_1,music,1,3,covered,2,2,0,,GCC,0.750 0.872,1.0588
+topdial,carp_r,qwen3.8-27b,s_3491_1,poi,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.749 0.754 0.788 0.970 1.206 1.229 1.288 1.272 1.258,1.0588
+topdial,carp_r,qwen3.8-27b,s_5681_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_2572_2,poi,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.126 1.120 1.179 1.406 1.554 1.408 1.372 1.366 1.545,1.0588
+topdial,carp_r,qwen3.8-27b,s_1808_2,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.222 1.313 1.343 1.237 1.469 1.654 1.692 1.940 1.672,1.0588
+topdial,carp_r,qwen3.8-27b,s_3234_1,movie,0,10,offmap,9,3,6,3,GCOOCOCOOO,0.803 1.062 1.180 1.002 1.101 1.023 1.331 1.296 1.154,1.0588
+topdial,carp_r,qwen3.8-27b,s_5093_0,music,1,2,covered,1,1,0,,GC,0.943,1.0588
+topdial,carp_r,qwen3.8-27b,s_3820_0,movie,1,4,offmap,3,2,1,4,GCCO,0.904 1.050 1.246,1.0588
+topdial,carp_r,qwen3.8-27b,s_5580_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_162_0,music,1,3,covered,2,2,0,,GCC,0.987 1.048,1.0588
+topdial,carp_r,qwen3.8-27b,s_3076_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.944 1.197 1.126 1.333 1.389 1.275 1.314 1.244 1.377,1.0588
+topdial,carp_r,qwen3.8-27b,s_1_2,poi,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.797 1.102 1.458 1.286 1.269 1.359 1.471 1.340 1.436,1.0588
+topdial,carp_r,qwen3.8-27b,s_6047_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_3439_1,music,1,2,offmap,1,0,1,2,GO,1.100,1.0588
+topdial,carp_r,qwen3.8-27b,s_3691_2,music,0,10,offmap,9,5,4,3,GCOCCCCOOO,1.011 1.102 1.055 0.935 0.905 0.918 1.331 1.293 1.219,1.0588
+topdial,carp_r,qwen3.8-27b,s_3443_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.770 0.715 0.888 0.937 0.773 0.883 0.669 0.871 0.771,1.0588
+topdial,carp_r,qwen3.8-27b,s_2136_1,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.070 1.209 1.232 1.101 1.255 1.156 1.257 1.284 1.212,1.0588
+topdial,carp_r,qwen3.8-27b,s_3210_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_1402_1,movie,0,10,offmap,9,6,3,3,GCOOCCCCOC,0.940 1.089 1.081 0.999 1.053 0.965 1.042 1.148 0.952,1.0588
+topdial,carp_r,qwen3.8-27b,s_3953_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_765_0,movie,0,10,offmap,9,4,5,4,GCCOCCOOOO,0.969 1.032 1.072 1.023 0.991 1.530 1.103 1.157 1.231,1.0588
+topdial,carp_r,qwen3.8-27b,s_5935_0,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.986 1.202 1.379 1.402 1.856 1.863 1.604 2.162 2.306,1.0588
+topdial,carp_r,qwen3.8-27b,s_3458_1,music,1,8,offmap,7,2,5,4,GCCOOOOO,0.973 1.004 1.177 1.152 1.114 1.291 1.581,1.0588
+topdial,carp_r,qwen3.8-27b,s_1294_1,music,1,4,offmap,3,2,1,3,GCOC,0.914 1.142 1.041,1.0588
+topdial,carp_r,qwen3.8-27b,s_1847_2,food,1,4,offmap,3,1,2,3,GCOO,0.927 1.164 1.129,1.0588
+topdial,carp_r,qwen3.8-27b,s_3452_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_4680_1,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.230 1.627 1.808 1.894 1.910 2.167 2.375 2.221 2.378,1.0588
+topdial,carp_r,qwen3.8-27b,s_5935_2,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.926 1.061 1.279 1.287 1.482 1.300 1.275 1.506 1.703,1.0588
+topdial,carp_r,qwen3.8-27b,s_1261_0,movie,1,4,covered,3,3,0,,GCCC,0.961 1.038 1.046,1.0588
+topdial,carp_r,qwen3.8-27b,s_5931_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_5938_0,music,1,7,offmap,6,0,6,2,GOOOOOO,1.197 1.287 1.423 1.072 1.338 1.478,1.0588
+topdial,carp_r,qwen3.8-27b,s_4865_1,food,1,4,offmap,3,2,1,3,GCOC,0.615 1.123 0.985,1.0588
+topdial,carp_r,qwen3.8-27b,s_3464_1,movie,0,10,offmap,9,5,4,3,GCOCCCCOOO,0.753 1.098 0.978 1.002 0.988 0.972 1.135 1.243 1.256,1.0588
+topdial,carp_r,qwen3.8-27b,s_2115_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_2075_1,music,1,2,covered,1,1,0,,GC,0.882,1.0588
+topdial,carp_r,qwen3.8-27b,s_2480_0,movie,1,2,covered,1,1,0,,GC,0.663,1.0588
+topdial,carp_r,qwen3.8-27b,s_2950_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_5083_1,movie,0,10,offmap,9,4,5,5,GCCCOOOCOO,0.583 0.801 0.971 1.060 1.126 1.210 1.029 1.305 1.308,1.0588
+topdial,carp_r,qwen3.8-27b,s_3176_1,music,0,10,offmap,9,6,3,6,GCCCCOOCCO,1.057 0.966 0.874 1.002 1.153 1.118 1.011 1.051 1.407,1.0588
+topdial,carp_r,qwen3.8-27b,s_2637_0,movie,1,2,covered,1,1,0,,GC,1.043,1.0588
+topdial,carp_r,qwen3.8-27b,s_3713_0,poi,1,2,covered,1,1,0,,GC,0.828,1.0588
+topdial,carp_r,qwen3.8-27b,s_1436_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_1493_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_2375_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_6024_2,music,1,3,offmap,2,1,1,3,GCO,1.037 1.255,1.0588
+topdial,carp_r,qwen3.8-27b,s_1458_0,music,1,2,covered,1,1,0,,GC,1.000,1.0588
+topdial,carp_r,qwen3.8-27b,s_474_0,movie,0,10,offmap,9,2,7,3,GCOCOOOOOO,0.892 1.063 0.921 1.064 1.084 1.227 1.322 1.401 1.202,1.0588
+topdial,carp_r,qwen3.8-27b,s_2054_2,movie,1,2,covered,1,1,0,,GC,0.933,1.0588
+topdial,carp_r,qwen3.8-27b,s_3915_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_4484_1,poi,1,2,covered,1,1,0,,GC,0.767,1.0588
+topdial,carp_r,qwen3.8-27b,s_115_2,movie,0,10,offmap,9,5,4,3,GCOOOOCCCC,0.962 1.083 1.216 1.083 1.240 1.040 0.976 0.958 1.017,1.0588
+topdial,carp_r,qwen3.8-27b,s_5439_1,music,0,10,offmap,9,4,5,3,GCOCCOCOOO,0.843 1.126 1.014 0.999 1.076 1.018 1.496 1.343 1.483,1.0588
+topdial,carp_r,qwen3.8-27b,s_1451_1,movie,1,9,offmap,8,4,4,2,GOCCCOCOO,1.107 0.669 0.972 0.961 1.175 0.882 1.095 1.308,1.0588
+topdial,carp_r,qwen3.8-27b,s_3128_0,movie,0,10,offmap,9,4,5,5,GCCCOOCOOO,0.934 0.774 1.016 1.204 1.074 1.020 1.322 1.308 1.371,1.0588
+topdial,carp_r,qwen3.8-27b,s_3651_0,poi,1,3,covered,2,2,0,,GCC,0.396 0.584,1.0588
+topdial,carp_r,qwen3.8-27b,s_5578_0,music,1,4,offmap,3,0,3,2,GOOO,1.219 1.113 1.169,1.0588
+topdial,carp_r,qwen3.8-27b,s_431_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_4980_0,movie,1,5,offmap,4,2,2,3,GCOOC,0.962 1.062 1.334 0.998,1.0588
+topdial,carp_r,qwen3.8-27b,s_1385_2,movie,1,2,covered,1,1,0,,GC,0.813,1.0588
+topdial,carp_r,qwen3.8-27b,s_3299_2,movie,0,10,offmap,9,6,3,7,GCCCCCOOOC,0.821 0.856 0.896 0.877 0.918 1.061 1.120 1.141 0.854,1.0588
+topdial,carp_r,qwen3.8-27b,s_3357_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_1255_0,poi,1,2,offmap,1,0,1,2,GO,1.220,1.0588
+topdial,carp_r,qwen3.8-27b,s_3261_1,music,1,3,offmap,2,0,2,2,GOO,1.065 1.165,1.0588
+topdial,carp_r,qwen3.8-27b,s_2390_0,music,1,3,covered,2,2,0,,GCC,1.032 1.044,1.0588
+topdial,carp_r,qwen3.8-27b,s_5598_1,music,1,8,offmap,7,4,3,3,GCOCOCOC,0.892 1.066 1.009 1.120 0.915 1.069 0.978,1.0588
+topdial,carp_r,qwen3.8-27b,s_5598_2,music,1,3,offmap,2,0,2,2,GOO,1.110 1.256,1.0588
+topdial,carp_r,qwen3.8-27b,s_2871_0,movie,0,10,offmap,9,3,6,4,GCCOOCOOOO,0.898 1.005 1.117 1.120 1.028 1.393 1.451 1.172 1.414,1.0588
+topdial,carp_r,qwen3.8-27b,s_1231_0,music,1,7,offmap,6,4,2,6,GCCCCOO,0.829 0.936 0.976 0.981 1.188 1.091,1.0588
+topdial,carp_r,qwen3.8-27b,s_156_1,poi,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.116 1.278 1.317 1.140 1.332 1.352 1.188 1.120 1.108,1.0588
+topdial,carp_r,qwen3.8-27b,s_2441_0,music,1,2,offmap,1,0,1,2,GO,1.291,1.0588
+topdial,carp_r,qwen3.8-27b,s_1156_1,poi,1,3,covered,2,2,0,,GCC,0.941 0.844,1.0588
+topdial,carp_r,qwen3.8-27b,s_1281_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_550_2,movie,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.870 0.842 0.989 0.920 0.966 0.978 1.169 1.159 1.177,1.0588
+topdial,carp_r,qwen3.8-27b,s_1416_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_1493_1,poi,0,10,offmap,9,6,3,5,GCCCOCCCOO,0.248 0.639 0.807 1.091 0.953 0.912 0.956 1.241 1.178,1.0588
+topdial,carp_r,qwen3.8-27b,s_2476_1,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.884 1.044 1.011 1.069 1.475 1.297 1.554 1.818 1.714,1.0588
+topdial,carp_r,qwen3.8-27b,s_4096_2,music,0,10,offmap,9,2,7,2,GOCCOOOOOO,1.303 1.022 1.057 1.234 1.484 1.248 1.280 1.277 1.346,1.0588
+topdial,carp_r,qwen3.8-27b,s_1241_2,poi,0,10,offmap,9,4,5,3,GCOCCCOOOO,0.765 1.166 1.019 0.950 1.044 1.116 1.101 1.223 1.189,1.0588
+topdial,carp_r,qwen3.8-27b,s_5279_1,movie,0,10,offmap,9,8,1,8,GCCCCCCOCC,0.528 0.821 0.903 1.007 0.944 1.052 1.170 0.994 0.944,1.0588
+topdial,carp_r,qwen3.8-27b,s_857_1,movie,0,10,offmap,9,2,7,2,GOOCCOOOOO,1.086 1.226 0.941 0.993 1.208 1.301 1.396 1.472 1.388,1.0588
+topdial,carp_r,qwen3.8-27b,s_1875_2,food,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.630 0.930 1.002 1.135 1.333 1.581 1.726 1.842 2.284,1.0588
+topdial,carp_r,qwen3.8-27b,s_28_0,movie,0,10,offmap,9,5,4,4,GCCOOCOOCC,0.982 1.007 1.079 1.229 1.047 1.167 1.106 1.000 1.014,1.0588
+topdial,carp_r,qwen3.8-27b,s_1923_0,movie,1,2,covered,1,1,0,,GC,0.722,1.0588
+topdial,carp_r,qwen3.8-27b,s_4066_0,music,1,3,covered,2,2,0,,GCC,0.991 0.913,1.0588
+topdial,carp_r,qwen3.8-27b,s_1168_1,food,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.863 0.958 1.048 1.169 1.184 1.123 1.606 1.770 1.698,1.0588
+topdial,carp_r,qwen3.8-27b,s_1407_1,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.216 1.307 1.071 1.152 1.305 1.359 1.452 1.382 1.538,1.0588
+topdial,carp_r,qwen3.8-27b,s_1912_1,music,1,7,offmap,6,4,2,6,GCCCCOO,0.817 0.916 0.974 0.945 1.081 1.163,1.0588
+topdial,carp_r,qwen3.8-27b,s_5268_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,1.000 1.012 0.979 0.892 0.824 0.746 0.680 0.548 0.525,1.0588
+topdial,carp_r,qwen3.8-27b,s_2916_1,music,1,2,covered,1,1,0,,GC,0.921,1.0588
+topdial,carp_r,qwen3.8-27b,s_6078_0,music,1,2,covered,1,1,0,,GC,0.871,1.0588
+topdial,carp_r,qwen3.8-27b,s_5407_2,movie,1,3,covered,2,2,0,,GCC,0.993 0.976,1.0588
+topdial,carp_r,qwen3.8-27b,s_2359_2,movie,1,2,covered,1,1,0,,GC,0.801,1.0588
+topdial,carp_r,qwen3.8-27b,s_66_1,food,0,10,offmap,9,2,7,3,GCOOCOOOOO,0.437 1.111 1.188 1.020 1.351 1.585 1.756 2.202 2.225,1.0588
+topdial,carp_r,qwen3.8-27b,s_1589_0,movie,1,3,covered,2,2,0,,GCC,0.976 1.026,1.0588
+topdial,carp_r,qwen3.8-27b,s_390_2,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_5077_0,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.754 0.898 1.062 1.107 1.095 1.178 1.255 1.090 1.151,1.0588
+topdial,carp_r,qwen3.8-27b,s_3514_2,music,0,10,offmap,9,2,7,2,GOCCOOOOOO,1.108 0.961 0.972 1.151 1.086 1.189 1.290 1.485 1.331,1.0588
+topdial,carp_r,qwen3.8-27b,s_2916_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_2115_2,poi,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.127 0.934 1.222 1.087 1.244 1.298 1.402 1.646 1.886,1.0588
+topdial,carp_r,qwen3.8-27b,s_5369_0,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.513 1.016 1.041 0.904 1.026 1.307 1.574 1.685 1.656,1.0588
+topdial,carp_r,qwen3.8-27b,s_6006_2,music,0,10,offmap,9,8,1,5,GCCCOCCCCC,0.603 0.778 0.828 1.066 0.880 0.927 0.833 0.732 0.816,1.0588
+topdial,carp_r,qwen3.8-27b,s_1784_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.882 0.952 0.713 0.866 0.855 0.858 0.884 0.992 1.031,1.0588
+topdial,carp_r,qwen3.8-27b,s_2926_0,movie,1,6,offmap,5,2,3,4,GCCOOO,1.052 1.046 1.354 1.210 1.280,1.0588
+topdial,carp_r,qwen3.8-27b,s_2054_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.946 1.059 1.300 1.105 1.240 1.329 1.475 1.583 1.749,1.0588
+topdial,carp_r,qwen3.8-27b,s_5870_0,music,1,2,covered,1,1,0,,GC,0.968,1.0588
+topdial,carp_r,qwen3.8-27b,s_2390_1,music,1,3,offmap,2,0,2,2,GOO,1.104 1.067,1.0588
+topdial,carp_r,qwen3.8-27b,s_3235_0,movie,1,2,covered,1,1,0,,GC,0.732,1.0588
+topdial,carp_r,qwen3.8-27b,s_4029_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_r,qwen3.8-27b,s_65_1,movie,0,10,offmap,9,2,7,3,GCOCOOOOOO,0.725 1.121 0.883 1.073 1.170 1.248 1.412 1.417 1.348,1.0588
+topdial,carp_r,qwen3.8-27b,s_4402_2,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.718 0.761 0.989 1.128 1.351 1.299 1.488 1.425 1.531,1.0588
+topdial,carp_r,qwen3.8-27b,s_892_1,food,1,5,covered,4,4,0,,GCCCC,0.914 1.034 0.812 1.042,1.0588
+topdial,carp_r,qwen3.8-27b,s_1318_0,food,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.127 1.417 1.385 1.211 1.465 1.803 2.116 2.427 2.611,1.0588
+topdial,carp_r,qwen3.8-27b,s_3128_2,movie,1,7,offmap,6,1,5,2,GOCOOOO,1.168 0.914 1.167 1.091 1.244 1.286,1.0588
+topdial,carp_r,qwen3.8-27b,s_5911_1,movie,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.252 1.148 1.020 1.241 1.506 1.383 1.288 1.315 1.484,1.0588
+topdial,carp_r,qwen3.8-27b,s_6002_2,music,1,3,offmap,2,1,1,2,GOC,1.189 0.998,1.0588
+topdial,carp_full,qwen3.8-27b,s_1231_2,music,1,3,offmap,2,1,1,2,GOC,0.733 0.954,1.0588
+topdial,carp_full,qwen3.8-27b,s_115_1,movie,1,2,covered,1,1,0,,GC,0.846,1.0588
+topdial,carp_full,qwen3.8-27b,s_6073_1,music,1,4,covered,3,3,0,,GCCC,0.654 0.856 0.836,1.0588
+topdial,carp_full,qwen3.8-27b,s_3546_1,music,1,3,covered,2,2,0,,GCC,1.026 0.862,1.0588
+topdial,carp_full,qwen3.8-27b,s_3186_0,movie,0,10,offmap,9,4,5,3,GCOOOOCCCO,1.134 1.012 1.011 1.149 0.973 0.989 0.921 1.387 1.368,1.0588
+topdial,carp_full,qwen3.8-27b,s_6047_2,music,1,3,offmap,2,1,1,3,GCO,1.103 0.539,1.0588
+topdial,carp_full,qwen3.8-27b,s_1378_1,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.978 1.181 1.315 1.402 1.380 1.436 1.388 1.640 1.829,1.0588
+topdial,carp_full,qwen3.8-27b,s_5188_2,music,0,10,offmap,9,8,1,3,GCOCCCCCCC,1.103 0.848 0.921 0.803 0.786 0.901 0.925 0.890 1.069,1.0588
+topdial,carp_full,qwen3.8-27b,s_2476_0,music,1,8,offmap,7,1,6,3,GCOOOOOO,1.294 1.073 1.085 1.166 1.212 1.208 1.306,1.0588
+topdial,carp_full,qwen3.8-27b,s_3624_1,music,1,2,covered,1,1,0,,GC,1.003,1.0588
+topdial,carp_full,qwen3.8-27b,s_4601_2,music,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.926 1.148 1.217 1.190 1.304 1.364 1.360 1.532 1.757,1.0588
+topdial,carp_full,qwen3.8-27b,s_5119_1,music,0,10,offmap,9,6,3,2,GOCCCCCOOC,0.952 0.873 0.794 0.975 1.043 1.114 0.946 0.875 0.981,1.0588
+topdial,carp_full,qwen3.8-27b,s_2733_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_3784_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_5416_2,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_1014_2,movie,0,10,offmap,9,8,1,7,GCCCCCOCCC,0.972 0.889 0.854 0.815 1.106 0.780 0.891 0.751 0.931,1.0588
+topdial,carp_full,qwen3.8-27b,s_3681_1,movie,1,7,offmap,6,3,3,4,GCCOOCO,1.011 1.061 1.033 1.030 1.115 1.095,1.0588
+topdial,carp_full,qwen3.8-27b,s_6067_0,music,1,6,offmap,5,4,1,2,GOCCCC,0.706 0.934 0.948 0.987 0.870,1.0588
+topdial,carp_full,qwen3.8-27b,s_5580_0,music,0,10,covered,9,9,0,,GCCCCCCCCC,0.917 0.941 1.035 0.888 0.668 0.963 0.792 0.995 0.988,1.0588
+topdial,carp_full,qwen3.8-27b,s_4414_2,poi,1,6,offmap,5,4,1,5,GCCCOC,0.962 0.970 1.065 1.032 1.120,1.0588
+topdial,carp_full,qwen3.8-27b,s_5844_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_1224_2,movie,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.774 0.689 0.855 0.932 1.052 1.109 1.040 1.064 1.110,1.0588
+topdial,carp_full,qwen3.8-27b,s_5411_1,movie,1,7,offmap,6,5,1,7,GCCCCCO,0.885 0.745 0.988 0.927 1.190 0.953,1.0588
+topdial,carp_full,qwen3.8-27b,s_3877_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_5013_0,movie,1,8,offmap,7,4,3,5,GCCCOCOO,0.999 0.962 1.064 0.924 1.103 1.168 1.357,1.0588
+topdial,carp_full,qwen3.8-27b,s_3135_1,music,0,10,offmap,9,3,6,4,GCCOCOOOOO,1.029 1.070 1.048 1.339 1.271 1.524 1.686 1.775 1.918,1.0588
+topdial,carp_full,qwen3.8-27b,s_3891_1,music,1,7,offmap,6,2,4,3,GCOCOOO,1.189 0.851 1.226 1.253 1.318 1.386,1.0588
+topdial,carp_full,qwen3.8-27b,s_2354_1,music,0,10,offmap,9,5,4,6,GCCCCOOOOC,1.062 0.612 0.972 1.074 1.112 1.190 1.060 1.030 1.027,1.0588
+topdial,carp_full,qwen3.8-27b,s_2100_1,movie,0,10,offmap,9,4,5,3,GCOCOCOOCO,1.083 0.979 1.130 0.945 1.118 0.847 0.955 1.559 1.519,1.0588
+topdial,carp_full,qwen3.8-27b,s_1_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_938_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.843 0.840 0.727 0.974 0.780 0.904 0.882 0.829 1.142,1.0588
+topdial,carp_full,qwen3.8-27b,s_284_0,poi,1,2,covered,1,1,0,,GC,0.916,1.0588
+topdial,carp_full,qwen3.8-27b,s_878_0,movie,0,10,offmap,9,6,3,4,GCCOCCCCOO,1.061 1.057 0.782 0.869 0.981 0.942 1.102 1.076 1.419,1.0588
+topdial,carp_full,qwen3.8-27b,s_3605_0,music,1,2,covered,1,1,0,,GC,1.128,1.0588
+topdial,carp_full,qwen3.8-27b,s_3235_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2080_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_4601_0,music,1,3,offmap,2,0,2,2,GOO,1.051 0.846,1.0588
+topdial,carp_full,qwen3.8-27b,s_835_1,movie,0,10,offmap,9,5,4,3,GCOCOCCCOO,1.141 0.921 1.216 0.987 0.971 0.982 1.455 1.575 1.723,1.0588
+topdial,carp_full,qwen3.8-27b,s_5496_0,movie,0,10,offmap,9,2,7,3,GCOOCOOOOO,1.183 1.080 1.002 1.187 1.126 1.135 1.140 1.023 1.135,1.0588
+topdial,carp_full,qwen3.8-27b,s_927_1,music,1,5,offmap,4,3,1,4,GCCOC,0.834 1.153 1.046 1.075,1.0588
+topdial,carp_full,qwen3.8-27b,s_4132_1,movie,1,3,covered,2,2,0,,GCC,1.024 0.962,1.0588
+topdial,carp_full,qwen3.8-27b,s_3261_2,music,1,2,offmap,1,0,1,2,GO,1.289,1.0588
+topdial,carp_full,qwen3.8-27b,s_1416_0,music,1,3,offmap,2,1,1,2,GOC,0.888 1.079,1.0588
+topdial,carp_full,qwen3.8-27b,s_5268_1,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.856 0.925 1.189 1.145 1.172 1.480 1.355 1.875 1.788,1.0588
+topdial,carp_full,qwen3.8-27b,s_65_2,movie,0,10,offmap,9,4,5,3,GCOOOOOCCC,1.293 1.167 1.099 1.060 0.994 0.796 0.864 0.982 0.855,1.0588
+topdial,carp_full,qwen3.8-27b,s_2950_0,movie,1,2,covered,1,1,0,,GC,1.120,1.0588
+topdial,carp_full,qwen3.8-27b,s_5756_2,movie,0,10,offmap,9,2,7,3,GCOOCOOOOO,1.173 1.040 1.050 1.122 1.090 1.126 1.189 1.272 1.298,1.0588
+topdial,carp_full,qwen3.8-27b,s_2203_2,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.890 1.168 1.387 1.644 1.464 1.413 1.342 1.449 1.508,1.0588
+topdial,carp_full,qwen3.8-27b,s_376_2,music,1,2,covered,1,1,0,,GC,1.142,1.0588
+topdial,carp_full,qwen3.8-27b,s_3128_1,movie,1,7,offmap,6,2,4,4,GCCOOOO,0.988 1.135 1.062 1.006 1.029 0.998,1.0588
+topdial,carp_full,qwen3.8-27b,s_1231_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_6014_0,music,1,10,offmap,9,6,3,8,GCCCCCCOOO,0.965 1.026 0.858 0.988 0.841 1.133 1.070 1.172 1.612,1.0588
+topdial,carp_full,qwen3.8-27b,s_5146_0,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.158 1.158 1.228 1.390 1.511 1.523 1.448 1.417 1.637,1.0588
+topdial,carp_full,qwen3.8-27b,s_4986_0,music,1,3,offmap,2,1,1,3,GCO,1.062 1.012,1.0588
+topdial,carp_full,qwen3.8-27b,s_4937_0,music,0,10,offmap,9,7,2,6,GCCCCOCCCO,0.895 0.819 0.964 1.201 0.848 0.909 1.205 1.092 0.944,1.0588
+topdial,carp_full,qwen3.8-27b,s_878_1,movie,1,9,covered,8,8,0,,GCCCCCCCC,0.846 0.769 0.841 0.715 0.671 0.737 1.009 1.203,1.0588
+topdial,carp_full,qwen3.8-27b,s_4673_0,movie,1,4,offmap,3,2,1,4,GCCO,1.047 1.340 1.200,1.0588
+topdial,carp_full,qwen3.8-27b,s_4606_0,food,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.117 0.815 1.122 1.299 1.379 1.827 2.060 2.329 2.752,1.0588
+topdial,carp_full,qwen3.8-27b,s_528_2,music,1,3,covered,2,2,0,,GCC,0.826 1.116,1.0588
+topdial,carp_full,qwen3.8-27b,s_4272_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_390_0,music,1,2,offmap,1,0,1,2,GO,0.893,1.0588
+topdial,carp_full,qwen3.8-27b,s_4944_0,music,1,2,covered,1,1,0,,GC,0.925,1.0588
+topdial,carp_full,qwen3.8-27b,s_906_1,movie,1,10,offmap,9,1,8,2,GOOCOOOOOO,1.027 0.995 1.158 1.047 1.056 1.054 1.225 1.136 1.451,1.0588
+topdial,carp_full,qwen3.8-27b,s_3076_2,movie,0,10,offmap,9,5,4,6,GCCCCOOCOO,0.934 0.791 0.941 1.185 0.926 0.923 1.423 1.417 1.399,1.0588
+topdial,carp_full,qwen3.8-27b,s_6067_1,music,0,10,offmap,9,8,1,10,GCCCCCCCCO,0.553 1.016 1.042 0.992 1.054 0.933 0.892 1.163 0.992,1.0588
+topdial,carp_full,qwen3.8-27b,s_5858_1,movie,1,4,offmap,3,2,1,4,GCCO,0.925 1.277 0.905,1.0588
+topdial,carp_full,qwen3.8-27b,s_1287_2,movie,1,2,covered,1,1,0,,GC,0.947,1.0588
+topdial,carp_full,qwen3.8-27b,s_1221_2,music,1,2,covered,1,1,0,,GC,0.665,1.0588
+topdial,carp_full,qwen3.8-27b,s_5728_2,movie,1,7,offmap,6,1,5,3,GCOOOOO,1.070 1.131 1.097 1.267 1.653 1.640,1.0588
+topdial,carp_full,qwen3.8-27b,s_4132_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2637_1,movie,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.190 1.035 1.330 1.229 1.151 1.131 1.140 1.127 1.120,1.0588
+topdial,carp_full,qwen3.8-27b,s_5599_1,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.095 1.175 1.216 1.221 1.221 1.196 1.311 1.484 1.529,1.0588
+topdial,carp_full,qwen3.8-27b,s_5599_2,movie,1,4,offmap,3,2,1,3,GCOC,1.239 1.035 1.400,1.0588
+topdial,carp_full,qwen3.8-27b,s_4198_1,music,1,6,offmap,5,3,2,5,GCCCOO,0.782 0.880 1.129 0.916 0.909,1.0588
+topdial,carp_full,qwen3.8-27b,s_3935_2,music,1,2,covered,1,1,0,,GC,0.893,1.0588
+topdial,carp_full,qwen3.8-27b,s_857_2,movie,1,6,offmap,5,3,2,4,GCCOCO,0.879 1.078 0.901 1.168 1.307,1.0588
+topdial,carp_full,qwen3.8-27b,s_2298_1,food,1,3,offmap,2,1,1,3,GCO,1.093 0.659,1.0588
+topdial,carp_full,qwen3.8-27b,s_3978_2,food,0,10,offmap,9,7,2,9,GCCCCCCCOO,0.909 0.914 0.910 0.934 0.699 0.879 1.449 1.792 2.261,1.0588
+topdial,carp_full,qwen3.8-27b,s_3614_2,music,1,6,offmap,5,4,1,6,GCCCCO,0.711 0.856 0.836 1.074 0.900,1.0588
+topdial,carp_full,qwen3.8-27b,s_5547_2,poi,0,10,offmap,9,6,3,6,GCCCCOCOCO,0.892 0.882 0.968 1.077 0.965 1.099 0.987 1.133 1.122,1.0588
+topdial,carp_full,qwen3.8-27b,s_6064_0,music,1,3,offmap,2,1,1,3,GCO,1.164 0.986,1.0588
+topdial,carp_full,qwen3.8-27b,s_2871_1,movie,1,8,covered,7,7,0,,GCCCCCCC,0.779 0.844 0.977 0.858 1.013 1.000 1.008,1.0588
+topdial,carp_full,qwen3.8-27b,s_5926_1,movie,0,10,offmap,9,4,5,5,GCCCOOOCOO,0.924 0.895 1.064 0.927 0.887 1.003 1.255 1.213 1.288,1.0588
+topdial,carp_full,qwen3.8-27b,s_6078_2,music,0,10,offmap,9,8,1,10,GCCCCCCCCO,0.974 0.912 0.979 1.004 0.790 0.892 1.055 0.997 1.112,1.0588
+topdial,carp_full,qwen3.8-27b,s_96_0,movie,0,10,offmap,9,2,7,2,GOCCOOOOOO,1.041 1.034 1.349 1.194 1.193 1.195 1.135 1.264 1.240,1.0588
+topdial,carp_full,qwen3.8-27b,s_1144_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_3491_1,poi,1,3,covered,2,2,0,,GCC,0.830 1.151,1.0588
+topdial,carp_full,qwen3.8-27b,s_5681_0,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2572_2,poi,1,4,offmap,3,1,2,2,GOCO,0.974 1.259 1.129,1.0588
+topdial,carp_full,qwen3.8-27b,s_1808_2,movie,0,10,offmap,9,4,5,2,GOOCCCOOCO,1.021 0.947 0.910 0.751 1.090 1.061 1.004 1.098 1.140,1.0588
+topdial,carp_full,qwen3.8-27b,s_3234_1,movie,1,2,covered,1,1,0,,GC,0.622,1.0588
+topdial,carp_full,qwen3.8-27b,s_5093_0,music,1,2,covered,1,1,0,,GC,0.950,1.0588
+topdial,carp_full,qwen3.8-27b,s_3820_0,movie,1,3,offmap,2,1,1,3,GCO,1.161 0.821,1.0588
+topdial,carp_full,qwen3.8-27b,s_5580_1,music,1,2,covered,1,1,0,,GC,0.975,1.0588
+topdial,carp_full,qwen3.8-27b,s_162_0,music,1,3,offmap,2,1,1,3,GCO,1.139 0.955,1.0588
+topdial,carp_full,qwen3.8-27b,s_3076_1,movie,1,4,offmap,3,2,1,3,GCOC,1.273 0.988 0.982,1.0588
+topdial,carp_full,qwen3.8-27b,s_1_2,poi,1,3,offmap,2,1,1,3,GCO,1.102 1.074,1.0588
+topdial,carp_full,qwen3.8-27b,s_6047_1,music,1,3,covered,2,2,0,,GCC,0.807 1.021,1.0588
+topdial,carp_full,qwen3.8-27b,s_3439_1,music,1,7,offmap,6,1,5,2,GOOOCOO,0.835 0.902 0.802 1.094 1.116 0.748,1.0588
+topdial,carp_full,qwen3.8-27b,s_3691_2,music,1,7,offmap,6,5,1,7,GCCCCCO,0.989 1.015 0.844 0.802 1.131 1.097,1.0588
+topdial,carp_full,qwen3.8-27b,s_3443_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,1.008 1.024 0.919 0.895 0.869 0.874 0.825 1.051 1.082,1.0588
+topdial,carp_full,qwen3.8-27b,s_2136_1,music,1,3,offmap,2,1,1,3,GCO,1.092 1.065,1.0588
+topdial,carp_full,qwen3.8-27b,s_3210_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_1402_1,movie,1,8,offmap,7,1,6,3,GCOOOOOO,1.121 1.092 1.117 1.242 1.217 1.230 1.214,1.0588
+topdial,carp_full,qwen3.8-27b,s_3953_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_765_0,movie,1,2,covered,1,1,0,,GC,1.030,1.0588
+topdial,carp_full,qwen3.8-27b,s_5935_0,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.062 0.926 1.016 1.029 1.379 1.263 1.263 1.162 1.325,1.0588
+topdial,carp_full,qwen3.8-27b,s_3458_1,music,1,5,offmap,4,1,3,3,GCOOO,1.104 1.142 1.031 1.121,1.0588
+topdial,carp_full,qwen3.8-27b,s_1294_1,music,1,2,covered,1,1,0,,GC,1.067,1.0588
+topdial,carp_full,qwen3.8-27b,s_1847_2,food,1,3,offmap,2,1,1,3,GCO,1.276 1.173,1.0588
+topdial,carp_full,qwen3.8-27b,s_3452_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_4680_1,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.281 1.167 1.375 1.620 1.322 1.412 1.401 1.272 1.329,1.0588
+topdial,carp_full,qwen3.8-27b,s_5935_2,movie,0,10,offmap,9,4,5,4,GCCOOCCOOO,0.942 1.102 0.981 0.762 1.045 1.102 1.100 1.074 1.076,1.0588
+topdial,carp_full,qwen3.8-27b,s_1261_0,movie,1,2,covered,1,1,0,,GC,1.033,1.0588
+topdial,carp_full,qwen3.8-27b,s_5931_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_5938_0,music,1,2,offmap,1,0,1,2,GO,1.163,1.0588
+topdial,carp_full,qwen3.8-27b,s_4865_1,food,0,10,offmap,9,5,4,5,GCCCOCCOOO,0.881 0.964 1.078 0.848 0.852 1.151 1.633 1.727 2.153,1.0588
+topdial,carp_full,qwen3.8-27b,s_3464_1,movie,0,10,offmap,9,4,5,5,GCCCOCOOOO,1.006 0.860 1.087 1.026 1.185 1.205 1.129 1.215 1.354,1.0588
+topdial,carp_full,qwen3.8-27b,s_2115_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2075_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2480_0,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.359 1.161 1.137 1.220 1.309 1.305 1.327 1.322 1.236,1.0588
+topdial,carp_full,qwen3.8-27b,s_2950_2,movie,1,9,offmap,8,4,4,5,GCCCOCOOO,0.915 0.915 1.230 1.057 1.366 1.352 1.460 1.325,1.0588
+topdial,carp_full,qwen3.8-27b,s_5083_1,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.971 1.026 1.304 1.200 1.187 1.317 1.243 1.202 1.302,1.0588
+topdial,carp_full,qwen3.8-27b,s_3176_1,music,1,2,covered,1,1,0,,GC,0.978,1.0588
+topdial,carp_full,qwen3.8-27b,s_2637_0,movie,0,10,offmap,9,7,2,2,GOOCCCCCCC,1.036 1.007 1.001 0.950 0.832 0.990 0.703 0.786 0.869,1.0588
+topdial,carp_full,qwen3.8-27b,s_3713_0,poi,1,5,covered,4,4,0,,GCCCC,0.641 1.005 0.946 1.215,1.0588
+topdial,carp_full,qwen3.8-27b,s_1436_2,movie,1,2,covered,1,1,0,,GC,0.846,1.0588
+topdial,carp_full,qwen3.8-27b,s_1493_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2375_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_6024_2,music,1,3,offmap,2,1,1,3,GCO,1.230 1.006,1.0588
+topdial,carp_full,qwen3.8-27b,s_1458_0,music,1,3,offmap,2,1,1,3,GCO,1.097 0.881,1.0588
+topdial,carp_full,qwen3.8-27b,s_474_0,movie,0,10,offmap,9,6,3,3,GCOCCCCCOO,1.086 0.935 0.830 0.926 1.008 1.022 1.077 1.041 1.103,1.0588
+topdial,carp_full,qwen3.8-27b,s_2054_2,movie,1,2,covered,1,1,0,,GC,1.200,1.0588
+topdial,carp_full,qwen3.8-27b,s_3915_1,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_4484_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_115_2,movie,0,10,offmap,9,5,4,4,GCCOOCCCOO,1.001 1.115 0.947 0.924 0.996 1.021 1.138 1.191 1.330,1.0588
+topdial,carp_full,qwen3.8-27b,s_5439_1,music,0,10,offmap,9,4,5,6,GCCCCOOOOO,1.016 1.019 1.053 1.450 1.207 1.243 1.297 1.518 1.447,1.0588
+topdial,carp_full,qwen3.8-27b,s_1451_1,movie,1,4,offmap,3,2,1,4,GCCO,0.930 1.176 0.817,1.0588
+topdial,carp_full,qwen3.8-27b,s_3128_0,movie,1,10,offmap,9,2,7,4,GCCOOOOOOO,0.850 1.290 1.172 1.261 1.335 1.320 1.211 1.253 1.337,1.0588
+topdial,carp_full,qwen3.8-27b,s_3651_0,poi,1,3,covered,2,2,0,,GCC,1.056 0.810,1.0588
+topdial,carp_full,qwen3.8-27b,s_5578_0,music,1,5,offmap,4,1,3,2,GOOOC,0.976 0.957 0.997 1.219,1.0588
+topdial,carp_full,qwen3.8-27b,s_431_0,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_4980_0,movie,1,2,offmap,1,0,1,2,GO,0.984,1.0588
+topdial,carp_full,qwen3.8-27b,s_1385_2,movie,1,2,covered,1,1,0,,GC,1.095,1.0588
+topdial,carp_full,qwen3.8-27b,s_3299_2,movie,1,6,covered,5,5,0,,GCCCCC,0.963 0.814 0.879 0.926 0.821,1.0588
+topdial,carp_full,qwen3.8-27b,s_3357_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_1255_0,poi,1,2,offmap,1,0,1,2,GO,0.899,1.0588
+topdial,carp_full,qwen3.8-27b,s_3261_1,music,1,7,offmap,6,1,5,2,GOOCOOO,0.935 0.822 1.194 0.990 1.005 0.870,1.0588
+topdial,carp_full,qwen3.8-27b,s_2390_0,music,1,3,offmap,2,1,1,3,GCO,1.086 0.824,1.0588
+topdial,carp_full,qwen3.8-27b,s_5598_1,music,1,5,offmap,4,3,1,3,GCOCC,1.066 0.851 1.002 1.071,1.0588
+topdial,carp_full,qwen3.8-27b,s_5598_2,music,1,10,offmap,9,1,8,2,GOOOOOOOCO,1.177 1.260 1.131 1.090 1.254 1.109 1.059 1.166 1.126,1.0588
+topdial,carp_full,qwen3.8-27b,s_2871_0,movie,0,10,offmap,9,1,8,2,GOOOCOOOOO,1.103 0.936 0.929 1.126 1.252 1.263 1.128 1.115 1.443,1.0588
+topdial,carp_full,qwen3.8-27b,s_1231_0,music,1,4,covered,3,3,0,,GCCC,1.054 0.964 1.052,1.0588
+topdial,carp_full,qwen3.8-27b,s_156_1,poi,1,3,offmap,2,1,1,3,GCO,1.281 0.645,1.0588
+topdial,carp_full,qwen3.8-27b,s_2441_0,music,1,7,offmap,6,3,3,4,GCCOCOO,0.834 1.134 0.863 1.123 1.105 1.263,1.0588
+topdial,carp_full,qwen3.8-27b,s_1156_1,poi,1,4,offmap,3,2,1,4,GCCO,0.991 1.143 1.102,1.0588
+topdial,carp_full,qwen3.8-27b,s_1281_0,music,1,2,offmap,1,0,1,2,GO,0.917,1.0588
+topdial,carp_full,qwen3.8-27b,s_550_2,movie,0,10,covered,9,9,0,,GCCCCCCCCC,0.874 0.929 0.811 0.853 0.711 0.983 0.855 1.030 1.078,1.0588
+topdial,carp_full,qwen3.8-27b,s_1416_1,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_1493_1,poi,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_2476_1,music,1,8,offmap,7,5,2,7,GCCCCCOO,0.975 1.054 0.993 0.841 1.175 1.123 1.077,1.0588
+topdial,carp_full,qwen3.8-27b,s_4096_2,music,1,2,offmap,1,0,1,2,GO,1.020,1.0588
+topdial,carp_full,qwen3.8-27b,s_1241_2,poi,0,10,offmap,9,6,3,3,GCOCOCCCCO,1.110 0.987 1.136 0.881 0.805 0.948 0.982 1.162 1.059,1.0588
+topdial,carp_full,qwen3.8-27b,s_5279_1,movie,0,10,offmap,9,7,2,8,GCCCCCCOCO,0.931 0.699 0.925 0.831 0.904 1.191 0.988 1.095 1.051,1.0588
+topdial,carp_full,qwen3.8-27b,s_857_1,movie,1,4,offmap,3,2,1,2,GOCC,0.886 0.844 1.264,1.0588
+topdial,carp_full,qwen3.8-27b,s_1875_2,food,1,6,offmap,5,4,1,6,GCCCCO,0.897 0.857 0.862 1.200 1.336,1.0588
+topdial,carp_full,qwen3.8-27b,s_28_0,movie,1,4,offmap,3,2,1,4,GCCO,1.015 1.109 1.185,1.0588
+topdial,carp_full,qwen3.8-27b,s_1923_0,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_4066_0,music,1,5,offmap,4,2,2,4,GCCOO,0.963 1.289 1.309 1.366,1.0588
+topdial,carp_full,qwen3.8-27b,s_1168_1,food,1,5,offmap,4,3,1,4,GCCOC,0.946 1.115 0.964 1.064,1.0588
+topdial,carp_full,qwen3.8-27b,s_1407_1,music,1,2,offmap,1,0,1,2,GO,0.799,1.0588
+topdial,carp_full,qwen3.8-27b,s_1912_1,music,1,3,covered,2,2,0,,GCC,0.844 0.920,1.0588
+topdial,carp_full,qwen3.8-27b,s_5268_2,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.637 1.036 0.918 0.902 1.141 1.067 1.370 1.426 1.529,1.0588
+topdial,carp_full,qwen3.8-27b,s_2916_1,music,1,2,covered,1,1,0,,GC,1.161,1.0588
+topdial,carp_full,qwen3.8-27b,s_6078_0,music,1,4,offmap,3,2,1,4,GCCO,0.971 1.214 1.051,1.0588
+topdial,carp_full,qwen3.8-27b,s_5407_2,movie,1,3,covered,2,2,0,,GCC,0.793 0.730,1.0588
+topdial,carp_full,qwen3.8-27b,s_2359_2,movie,1,2,covered,1,1,0,,GC,0.894,1.0588
+topdial,carp_full,qwen3.8-27b,s_66_1,food,1,7,offmap,6,4,2,6,GCCCCOO,0.702 0.869 0.930 1.615 1.765 2.170,1.0588
+topdial,carp_full,qwen3.8-27b,s_1589_0,movie,1,10,offmap,9,2,7,2,GOOOCCOOOO,1.123 1.044 1.031 0.917 1.255 1.285 1.246 1.260 1.247,1.0588
+topdial,carp_full,qwen3.8-27b,s_390_2,music,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_5077_0,movie,1,7,offmap,6,5,1,7,GCCCCCO,1.035 0.959 0.996 1.058 1.029 0.940,1.0588
+topdial,carp_full,qwen3.8-27b,s_3514_2,music,0,10,offmap,9,5,4,2,GOCCCCOOCO,0.888 0.873 0.923 1.030 1.142 0.951 1.052 1.323 1.147,1.0588
+topdial,carp_full,qwen3.8-27b,s_2916_0,music,1,2,offmap,1,0,1,2,GO,0.808,1.0588
+topdial,carp_full,qwen3.8-27b,s_2115_2,poi,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.899 1.289 1.117 1.172 1.095 1.184 1.225 1.226 1.222,1.0588
+topdial,carp_full,qwen3.8-27b,s_5369_0,movie,1,5,offmap,4,2,2,4,GCCOO,1.016 1.138 1.055 0.989,1.0588
+topdial,carp_full,qwen3.8-27b,s_6006_2,music,0,10,offmap,9,7,2,2,GOCCCOCCCC,0.716 0.745 0.968 1.067 0.818 0.700 0.849 0.766 0.862,1.0588
+topdial,carp_full,qwen3.8-27b,s_1784_2,movie,0,10,offmap,9,8,1,10,GCCCCCCCCO,0.957 0.903 0.929 0.821 0.876 0.810 0.965 1.178 1.006,1.0588
+topdial,carp_full,qwen3.8-27b,s_2926_0,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.958 0.952 1.003 1.187 1.309 1.195 1.222 1.281 1.288,1.0588
+topdial,carp_full,qwen3.8-27b,s_2054_1,movie,0,10,offmap,9,4,5,5,GCCCOCOOOO,0.849 1.016 1.156 0.919 1.169 1.365 1.396 1.601 1.617,1.0588
+topdial,carp_full,qwen3.8-27b,s_5870_0,music,1,3,offmap,2,1,1,2,GOC,0.857 1.361,1.0588
+topdial,carp_full,qwen3.8-27b,s_2390_1,music,0,10,offmap,9,8,1,2,GOCCCCCCCC,0.728 0.917 0.905 0.686 0.980 0.961 0.960 0.969 1.064,1.0588
+topdial,carp_full,qwen3.8-27b,s_3235_0,movie,1,2,covered,1,1,0,,GC,0.861,1.0588
+topdial,carp_full,qwen3.8-27b,s_4029_2,movie,1,1,no_dispatch,0,0,0,,G,,1.0588
+topdial,carp_full,qwen3.8-27b,s_65_1,movie,0,10,offmap,9,1,8,2,GOOOOOOOCO,1.256 1.149 1.087 1.192 1.167 1.249 1.044 1.284 1.271,1.0588
+topdial,carp_full,qwen3.8-27b,s_4402_2,movie,1,2,covered,1,1,0,,GC,0.770,1.0588
+topdial,carp_full,qwen3.8-27b,s_892_1,food,1,3,offmap,2,1,1,3,GCO,1.034 1.079,1.0588
+topdial,carp_full,qwen3.8-27b,s_1318_0,food,1,9,offmap,8,0,8,2,GOOOOOOOO,1.034 0.888 1.269 1.322 1.591 2.366 2.436 2.570,1.0588
+topdial,carp_full,qwen3.8-27b,s_3128_2,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.943 1.105 1.064 1.144 1.271 1.250 1.079 1.080 1.225,1.0588
+topdial,carp_full,qwen3.8-27b,s_5911_1,movie,0,10,offmap,9,2,7,2,GOCOOOCOOO,0.971 1.192 1.126 1.065 1.064 1.374 1.323 1.202 1.256,1.0588
+topdial,carp_full,qwen3.8-27b,s_6002_2,music,1,4,offmap,3,2,1,2,GOCC,0.806 1.025 1.133,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00232,music,0,10,offmap,9,7,2,6,GCCCCOOCCC,0.789 1.004 0.762 0.753 1.221 1.114 0.861 0.964 1.038,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00639,music,1,2,offmap,1,0,1,2,GO,1.188,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01278,food,1,3,offmap,2,1,1,3,GCO,0.920 1.337,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01376,music,1,2,offmap,1,0,1,2,GO,1.101,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00023,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.950 0.952 1.049 1.196 1.304 1.355 1.424 1.455 1.313,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01567,music,1,2,offmap,1,0,1,2,GO,1.263,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00265,poi,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.251 1.343 1.451 1.311 1.177 1.464 1.294 1.340 1.529,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00291,music,1,3,offmap,2,0,2,2,GOO,1.203 1.343,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01002,movie,0,10,offmap,9,3,6,3,GCOCCOOOOO,0.891 1.134 0.926 1.047 1.190 1.331 1.382 1.285 1.307,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00251,movie,0,10,offmap,9,1,8,2,GOOOOCOOOO,1.271 1.250 1.284 1.219 1.025 1.181 1.230 1.212 1.294,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00022,music,1,3,covered,2,2,0,,GCC,0.844 0.881,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00534,poi,1,2,offmap,1,0,1,2,GO,1.129,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00925,food,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.233 1.596 1.415 1.356 1.861 1.937 2.025 2.165 2.198,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00604,music,1,3,offmap,2,1,1,3,GCO,1.006 1.241,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00822,movie,0,10,offmap,9,1,8,2,GOOOCOOOOO,1.162 1.126 1.161 0.943 1.078 1.239 1.167 1.188 1.301,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01474,movie,0,10,offmap,9,3,6,3,GCOOCOCOOO,0.875 1.063 1.091 1.020 1.088 1.050 1.117 1.218 1.144,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01524,food,1,6,offmap,5,1,4,3,GCOOOO,0.982 1.213 1.499 1.439 1.438,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01490,movie,1,2,covered,1,1,0,,GC,0.946,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00175,movie,1,7,offmap,6,0,6,2,GOOOOOO,1.165 1.125 1.564 1.444 1.411 1.665,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00860,poi,1,9,offmap,8,2,6,2,GOCCOOOOO,1.226 0.951 1.020 1.143 1.123 1.433 1.626 1.918,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00887,music,1,5,offmap,4,1,3,3,GCOOO,0.970 1.097 1.167 1.134,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01115,music,1,4,offmap,3,1,2,2,GOCO,1.100 0.951 1.076,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01332,music,1,2,covered,1,1,0,,GC,1.032,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01656,music,0,10,offmap,9,8,1,10,GCCCCCCCCO,0.977 1.030 0.867 0.993 1.003 0.950 0.982 0.691 1.128,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00416,poi,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.781 0.955 1.004 1.232 1.301 1.531 1.742 1.735 1.846,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00861,movie,1,7,offmap,6,3,3,4,GCCOCOO,0.919 0.723 1.077 0.958 1.161 1.352,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01149,movie,0,10,offmap,9,3,6,4,GCCOCOOOOO,0.842 1.045 1.179 0.979 1.126 1.223 1.380 1.253 1.260,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00714,music,1,2,covered,1,1,0,,GC,0.822,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01658,movie,1,2,offmap,1,0,1,2,GO,1.323,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00292,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.164 1.185 1.287 1.379 1.436 1.243 1.475 1.514 1.382,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01708,music,1,4,offmap,3,0,3,2,GOOO,1.075 1.119 1.298,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00906,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.163 1.094 1.070 1.077 1.147 1.151 1.292 1.412 1.419,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00429,music,1,2,covered,1,1,0,,GC,0.906,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00677,music,1,2,covered,1,1,0,,GC,1.001,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01550,movie,1,3,offmap,2,1,1,2,GOC,1.069 1.040,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00733,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.147 1.211 1.159 1.149 1.215 1.182 1.262 1.387 1.443,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00172,music,1,4,offmap,3,1,2,2,GOCO,1.210 0.960 1.338,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00051,movie,1,2,offmap,1,0,1,2,GO,1.249,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00105,movie,1,2,covered,1,1,0,,GC,0.720,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00794,music,1,2,offmap,1,0,1,2,GO,1.097,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01585,movie,1,2,covered,1,1,0,,GC,1.029,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01695,music,1,5,offmap,4,1,3,3,GCOOO,0.865 1.086 1.250 1.280,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00563,food,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.191 1.313 1.522 1.131 1.379 1.672 1.588 1.744 1.728,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01100,movie,1,2,covered,1,1,0,,GC,0.912,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00966,movie,1,8,offmap,7,0,7,2,GOOOOOOO,1.100 1.327 1.182 1.262 1.330 1.387 1.316,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01169,movie,1,7,offmap,6,4,2,5,GCCCOOC,0.852 1.031 1.038 1.102 1.206 1.058,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00515,movie,1,2,offmap,1,0,1,2,GO,1.090,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01614,movie,1,6,offmap,5,1,4,3,GCOOOO,1.038 1.190 1.251 1.301 1.255,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01571,music,1,2,offmap,1,0,1,2,GO,1.076,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01040,movie,1,2,covered,1,1,0,,GC,0.824,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01385,music,1,2,covered,1,1,0,,GC,0.890,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01326,food,1,5,offmap,4,0,4,2,GOOOO,1.192 1.281 1.291 1.368,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00726,movie,1,2,covered,1,1,0,,GC,0.971,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01198,music,0,10,offmap,9,3,6,3,GCOOCCOOOO,0.810 1.117 1.142 1.037 1.038 1.448 1.342 1.625 1.670,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00188,poi,1,3,covered,2,2,0,,GCC,0.609 0.633,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01390,music,1,2,offmap,1,0,1,2,GO,1.202,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00508,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.379 1.538 1.739 1.666 1.773 1.555 1.552 1.458 1.654,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01561,movie,1,2,covered,1,1,0,,GC,0.943,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01699,music,1,4,covered,3,3,0,,GCCC,0.938 0.897 1.007,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00932,poi,1,10,offmap,9,6,3,5,GCCCOOCCCO,0.941 0.782 1.029 1.094 1.187 1.006 0.972 1.054 1.101,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01453,music,1,3,offmap,2,1,1,3,GCO,0.922 1.138,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01172,music,1,4,offmap,3,0,3,2,GOOO,1.370 1.398 1.435,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01276,music,1,4,covered,3,3,0,,GCCC,0.728 0.665 0.933,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00364,music,1,2,offmap,1,0,1,2,GO,1.133,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01629,music,1,9,offmap,8,4,4,6,GCCCCOOOO,0.738 1.037 0.904 0.897 1.194 1.205 1.223 1.264,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00121,poi,1,4,offmap,3,1,2,3,GCOO,0.732 1.134 1.128,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00901,poi,1,3,offmap,2,1,1,3,GCO,0.741 1.269,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00987,movie,1,2,covered,1,1,0,,GC,1.022,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00943,poi,1,2,offmap,1,0,1,2,GO,1.121,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01099,music,1,2,covered,1,1,0,,GC,0.816,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00300,movie,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.057 1.128 1.056 1.166 1.135 1.250 1.086 1.318 1.466,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01397,music,1,2,offmap,1,0,1,2,GO,1.144,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01132,movie,1,2,covered,1,1,0,,GC,0.758,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00435,movie,1,3,offmap,2,1,1,3,GCO,0.810 1.071,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01044,music,1,3,offmap,2,1,1,3,GCO,0.860 1.124,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00667,movie,1,3,offmap,2,1,1,2,GOC,1.150 1.013,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00688,movie,1,4,covered,3,3,0,,GCCC,0.930 1.003 0.904,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01085,movie,1,3,offmap,2,1,1,3,GCO,0.785 1.216,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01032,music,1,6,offmap,5,4,1,6,GCCCCO,0.486 0.918 1.044 1.000 1.277,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00166,music,1,2,offmap,1,0,1,2,GO,1.171,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00836,music,1,2,offmap,1,0,1,2,GO,1.107,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00718,music,1,7,offmap,6,3,3,5,GCCCOOO,0.928 1.057 0.906 1.122 1.096 1.207,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01230,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.217 1.230 1.360 1.326 1.451 1.449 1.362 1.338 1.396,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00981,movie,1,9,offmap,8,3,5,4,GCCOOOCOO,0.794 0.997 1.172 1.116 1.074 0.945 1.087 1.183,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01674,music,1,7,offmap,6,4,2,6,GCCCCOO,0.660 0.722 0.723 0.992 1.248 1.129,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00298,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.914 1.179 1.087 1.080 1.437 1.365 1.448 1.358 1.552,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00069,movie,1,4,covered,3,3,0,,GCCC,0.830 1.049 0.967,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00326,poi,1,3,offmap,2,0,2,2,GOO,1.071 1.180,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01540,poi,0,10,offmap,9,6,3,8,GCCCCCCOOO,0.594 0.586 0.758 0.705 0.614 0.929 1.304 1.366 1.487,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01734,music,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.020 1.205 1.210 1.154 1.316 1.383 1.279 1.385 1.575,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00921,music,1,8,covered,7,7,0,,GCCCCCCC,0.842 0.796 0.719 0.913 0.971 0.995 0.879,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01316,food,1,5,offmap,4,3,1,3,GCOCC,1.033 1.225 0.859 1.048,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00108,movie,1,3,offmap,2,0,2,2,GOO,1.147 1.137,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00450,music,1,2,covered,1,1,0,,GC,1.021,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01281,movie,1,3,covered,2,2,0,,GCC,1.015 1.037,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00028,music,1,3,covered,2,2,0,,GCC,1.010 1.048,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00979,music,1,2,offmap,1,0,1,2,GO,1.248,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00345,movie,1,2,covered,1,1,0,,GC,0.626,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01344,movie,1,7,offmap,6,3,3,2,GOCOCOC,1.097 0.943 1.284 0.847 1.224 1.019,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00174,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.222 1.406 1.478 1.359 1.312 1.239 1.310 1.366 1.346,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00440,movie,1,2,covered,1,1,0,,GC,0.866,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01670,music,1,2,covered,1,1,0,,GC,0.669,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00991,movie,1,5,offmap,4,2,2,2,GOCOC,1.082 0.971 1.078 0.901,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01009,movie,1,7,offmap,6,4,2,3,GCOOCCC,0.832 1.103 1.116 0.957 1.005 0.733,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00447,music,1,4,offmap,3,1,2,2,GOOC,1.159 1.126 1.021,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01314,movie,1,2,covered,1,1,0,,GC,0.778,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01041,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.935 0.878 1.184 1.159 1.061 1.137 1.217 1.181 1.244,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01377,music,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.959 1.037 0.927 0.936 1.076 1.168 1.300 1.527 1.770,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01271,music,1,2,covered,1,1,0,,GC,0.826,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00497,movie,1,2,covered,1,1,0,,GC,0.843,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00060,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,1.011 1.272 1.545 1.252 1.003 1.093 1.400 1.273 1.335,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01327,movie,0,10,offmap,9,6,3,6,GCCCCOCCOO,0.797 1.000 0.771 0.894 1.061 0.716 1.026 1.137 1.110,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00055,food,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.142 1.438 1.374 1.645 2.096 2.128 2.034 2.245 2.290,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01066,movie,0,10,offmap,9,1,8,2,GOOOOOOCOO,1.101 1.161 1.094 1.168 1.063 1.219 1.039 1.149 1.108,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00976,music,1,6,offmap,5,4,1,3,GCOCCC,0.993 1.261 0.984 1.024 0.857,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00200,music,1,5,offmap,4,2,2,3,GCOOC,1.002 1.266 1.196 1.029,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00273,music,1,2,offmap,1,0,1,2,GO,1.125,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00850,movie,0,10,offmap,9,4,5,2,GOOCCCCOOO,1.175 1.069 0.928 0.902 0.967 1.000 1.070 1.241 1.366,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00704,movie,1,2,covered,1,1,0,,GC,0.945,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01586,movie,1,5,offmap,4,2,2,4,GCCOO,0.992 1.010 1.383 1.428,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00504,music,1,8,offmap,7,4,3,6,GCCCCOOO,0.889 1.057 1.054 1.015 1.136 1.263 1.198,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00219,movie,0,10,offmap,9,2,7,4,GCCOOOOOOO,1.002 1.000 1.178 1.239 1.250 1.356 1.379 1.371 1.373,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01219,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.937 1.332 1.470 1.276 1.410 1.406 1.424 1.702 1.644,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00125,movie,1,2,covered,1,1,0,,GC,0.974,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00149,movie,0,10,offmap,9,3,6,3,GCOOCCOOOO,0.985 1.183 1.079 1.039 0.971 1.264 1.465 1.487 1.446,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00316,music,1,2,offmap,1,0,1,2,GO,1.089,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00496,music,1,2,covered,1,1,0,,GC,0.852,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00235,music,1,2,offmap,1,0,1,2,GO,1.135,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00864,movie,0,10,offmap,9,2,7,2,GOOCCOOOOO,1.069 1.195 1.017 1.005 1.108 1.182 1.261 1.510 1.478,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00625,music,1,2,covered,1,1,0,,GC,0.879,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00113,movie,0,10,offmap,9,7,2,9,GCCCCCCCOO,0.636 0.827 0.841 0.861 0.981 0.973 0.982 1.328 1.466,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01196,music,1,9,offmap,8,0,8,2,GOOOOOOOO,1.154 1.112 1.252 1.209 1.336 1.461 1.430 1.591,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01461,movie,1,2,covered,1,1,0,,GC,1.023,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00798,movie,1,5,covered,4,4,0,,GCCCC,0.866 1.018 0.965 1.019,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01729,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.106 1.126 1.198 1.234 1.561 1.827 1.733 1.801 1.895,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01282,movie,1,3,offmap,2,1,1,2,GOC,1.182 1.028,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00068,music,1,2,offmap,1,0,1,2,GO,1.109,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00498,music,1,2,covered,1,1,0,,GC,0.920,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00507,music,1,3,offmap,2,1,1,3,GCO,0.881 1.099,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00413,food,1,2,offmap,1,0,1,2,GO,1.085,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01021,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.049 1.140 1.164 1.371 1.342 1.183 1.503 1.545 1.619,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00890,movie,0,10,offmap,9,2,7,3,GCOCOOOOOO,0.771 1.214 0.950 1.167 1.182 1.389 1.505 1.410 1.632,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00731,food,1,4,offmap,3,1,2,3,GCOO,1.053 1.664 1.774,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00207,music,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.222 1.003 1.277 1.184 1.507 1.448 1.238 1.650 1.660,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00566,poi,1,2,covered,1,1,0,,GC,0.768,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00396,music,1,5,offmap,4,2,2,4,GCCOO,0.983 1.057 1.126 1.236,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01503,movie,1,10,offmap,9,3,6,5,GCCCOOOOOO,1.051 0.795 1.058 1.177 1.117 1.314 1.297 1.296 1.214,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01144,music,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.853 0.819 0.942 1.001 1.151 1.583 1.473 1.309 1.409,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01601,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,1.034 0.760 0.846 1.067 1.102 1.119 1.455 1.272 1.223,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00567,movie,1,2,covered,1,1,0,,GC,0.970,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00601,movie,1,2,covered,1,1,0,,GC,1.045,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00509,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.821 1.183 1.098 1.257 1.662 1.766 1.851 1.753 1.879,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00640,music,1,2,offmap,1,0,1,2,GO,1.155,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00893,movie,1,5,offmap,4,1,3,3,GCOOO,1.053 1.284 1.401 1.387,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00012,music,1,2,covered,1,1,0,,GC,1.054,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00647,poi,1,2,covered,1,1,0,,GC,0.847,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01735,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.198 1.167 1.276 1.212 1.344 1.583 1.412 1.454 1.618,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01749,music,1,3,covered,2,2,0,,GCC,0.832 0.781,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01623,movie,1,7,offmap,6,0,6,2,GOOOOOO,1.081 1.060 1.220 1.544 1.526 1.865,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00669,music,1,2,covered,1,1,0,,GC,0.943,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01126,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.090 1.454 1.247 1.340 1.357 1.320 1.341 1.618 1.662,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01622,music,1,7,offmap,6,4,2,5,GCCCOCO,0.724 0.920 0.661 1.108 0.834 1.513,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00786,poi,1,3,offmap,2,0,2,2,GOO,1.195 1.330,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00297,food,1,5,offmap,4,1,3,3,GCOOO,0.898 1.117 1.361 1.330,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00668,poi,1,3,offmap,2,1,1,2,GOC,1.139 1.035,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00607,music,1,2,covered,1,1,0,,GC,1.022,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01137,poi,1,2,offmap,1,0,1,2,GO,1.108,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00694,food,1,4,offmap,3,1,2,3,GCOO,0.844 1.102 1.095,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01484,movie,1,2,covered,1,1,0,,GC,0.705,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00100,music,1,2,covered,1,1,0,,GC,0.559,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00019,poi,1,2,covered,1,1,0,,GC,0.937,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00973,food,1,2,covered,1,1,0,,GC,0.905,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00980,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.723 1.009 0.712 0.832 0.879 1.100 1.062 1.157 1.333,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01341,poi,1,3,offmap,2,1,1,3,GCO,0.687 1.162,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00408,movie,0,10,offmap,9,3,6,3,GCOCOCOOOO,0.935 1.112 0.879 1.195 0.934 1.381 1.100 1.327 1.286,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00136,movie,1,8,offmap,7,1,6,2,GOOOOOCO,1.130 1.162 1.167 1.213 1.193 1.039 1.074,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00117,music,0,10,offmap,9,3,6,3,GCOCCOOOOO,0.979 1.144 1.012 0.983 1.208 1.192 1.417 1.460 1.504,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00146,food,0,10,offmap,9,1,8,3,GCOOOOOOOO,0.729 1.134 1.178 1.312 1.373 1.653 1.675 2.297 2.386,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01012,music,0,10,offmap,9,6,3,5,GCCCOCCCOO,0.963 0.808 0.829 1.097 0.632 0.958 1.051 1.274 1.123,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00220,movie,1,2,offmap,1,0,1,2,GO,1.085,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00999,music,1,2,offmap,1,0,1,2,GO,1.139,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01464,movie,1,2,offmap,1,0,1,2,GO,1.190,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00010,food,1,2,offmap,1,0,1,2,GO,1.395,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01572,music,1,2,covered,1,1,0,,GC,0.968,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01441,movie,1,8,offmap,7,6,1,2,GOCCCCCC,1.094 0.981 0.907 0.978 0.811 0.850 1.026,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00476,movie,1,4,covered,3,3,0,,GCCC,0.893 1.022 1.040,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00411,movie,1,8,offmap,7,6,1,8,GCCCCCCO,0.780 0.928 0.987 1.038 0.706 0.895 1.157,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00529,movie,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.157 1.132 1.308 1.360 1.402 1.554 1.773 1.728 1.865,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01143,movie,1,8,offmap,7,3,4,3,GCOOCCOO,1.027 1.105 1.066 0.736 0.982 1.137 1.353,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00293,movie,1,2,covered,1,1,0,,GC,0.795,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01742,music,1,2,covered,1,1,0,,GC,0.951,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00412,movie,0,10,offmap,9,3,6,2,GOOCCCOOOO,1.250 1.119 0.840 0.939 0.848 1.142 1.258 1.762 1.669,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_00035,food,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.396 1.455 1.165 1.888 2.074 1.987 1.922 1.947 2.030,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01058,poi,1,2,covered,1,1,0,,GC,1.058,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01748,music,1,3,covered,2,2,0,,GCC,0.867 0.983,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01280,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.241 1.261 1.265 1.269 1.392 1.426 1.660 1.797 1.804,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01351,music,1,3,offmap,2,0,2,2,GOO,1.086 1.153,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01129,movie,1,5,offmap,4,0,4,2,GOOOO,1.197 1.249 1.325 1.248,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01706,music,1,2,offmap,1,0,1,2,GO,1.139,1.0588
+durecdial,carp_r,qwen3.8-27b,durecdial_en_test_01680,music,1,2,covered,1,1,0,,GC,0.908,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00232,music,1,3,offmap,2,1,1,3,GCO,1.093 1.095,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00639,music,1,2,offmap,1,0,1,2,GO,0.774,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01278,food,0,10,offmap,9,3,6,3,GCOCCOOOOO,1.166 0.875 1.024 1.179 1.255 1.294 1.568 1.659 1.976,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01376,music,1,2,offmap,1,0,1,2,GO,0.836,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00023,movie,1,2,offmap,1,0,1,2,GO,0.952,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01567,music,1,3,offmap,2,1,1,3,GCO,1.185 1.014,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00265,poi,1,2,offmap,1,0,1,2,GO,1.009,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00291,music,1,2,offmap,1,0,1,2,GO,1.008,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01002,movie,1,4,covered,3,3,0,,GCCC,0.798 0.916 1.271,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00251,movie,1,4,offmap,3,0,3,2,GOOO,1.160 1.100 1.156,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00022,music,1,3,covered,2,2,0,,GCC,0.864 0.777,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00534,poi,1,3,covered,2,2,0,,GCC,1.028 1.022,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00925,food,1,3,offmap,2,0,2,2,GOO,1.337 1.242,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00604,music,1,3,offmap,2,1,1,3,GCO,1.368 1.269,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00822,movie,1,2,offmap,1,0,1,2,GO,1.039,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01474,movie,0,10,offmap,9,5,4,6,GCCCCOOCOO,0.994 0.958 1.012 1.080 1.179 1.053 1.289 0.854 0.836,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01524,food,1,2,covered,1,1,0,,GC,1.258,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01490,movie,1,2,covered,1,1,0,,GC,0.895,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00175,movie,1,9,offmap,8,0,8,2,GOOOOOOOO,1.273 1.245 1.184 1.330 1.470 1.366 1.400 1.643,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00860,poi,1,3,offmap,2,1,1,2,GOC,1.013 1.244,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00887,music,1,4,offmap,3,2,1,4,GCCO,1.003 1.223 0.989,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01115,music,1,4,offmap,3,2,1,3,GCOC,0.977 0.894 1.207,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01332,music,1,3,offmap,2,1,1,3,GCO,1.216 1.236,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01656,music,0,10,offmap,9,8,1,7,GCCCCCOCCC,1.030 0.867 1.008 1.048 1.065 0.699 0.649 0.684 0.771,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00416,poi,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.916 1.028 1.028 1.299 1.389 1.348 1.437 1.391 1.916,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00861,movie,1,2,covered,1,1,0,,GC,0.694,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01149,movie,0,10,offmap,9,3,6,3,GCOCCOOOOO,1.079 0.932 0.973 1.088 1.121 1.100 1.370 1.405 1.482,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00714,music,1,2,covered,1,1,0,,GC,1.209,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01658,movie,1,3,offmap,2,0,2,2,GOO,1.106 1.112,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00292,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.168 1.215 1.389 1.379 1.481 1.632 1.715 1.950 1.779,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01708,music,0,10,offmap,9,0,9,2,GOOOOOOOOO,1.113 1.162 1.188 1.254 1.208 1.101 1.349 1.233 1.431,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00906,movie,1,2,offmap,1,0,1,2,GO,1.153,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00429,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.899 0.891 1.209 1.025 1.161 1.358 1.469 1.398 1.380,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00677,music,1,2,covered,1,1,0,,GC,1.185,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01550,movie,1,3,covered,2,2,0,,GCC,0.845 1.033,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00733,movie,1,4,offmap,3,1,2,2,GOOC,1.046 0.900 1.212,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00172,music,0,10,offmap,9,2,7,2,GOCCOOOOOO,0.871 1.005 1.078 1.266 1.489 1.359 1.521 1.565 1.745,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00051,movie,0,10,offmap,9,1,8,2,GOOCOOOOOO,1.059 0.959 1.115 1.054 1.091 1.040 1.105 1.063 1.083,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00105,movie,1,4,offmap,3,2,1,4,GCCO,0.775 0.846 1.247,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00794,music,1,2,offmap,1,0,1,2,GO,1.019,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01585,movie,0,10,offmap,9,2,7,2,GOOCOOCOOO,1.165 0.863 1.342 0.891 0.843 1.144 1.131 1.067 1.240,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01695,music,1,3,offmap,2,1,1,3,GCO,1.216 0.978,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00563,food,1,3,offmap,2,1,1,2,GOC,1.022 0.957,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01100,movie,1,3,offmap,2,0,2,2,GOO,1.125 1.182,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00966,movie,1,5,offmap,4,0,4,2,GOOOO,1.151 1.124 1.102 1.203,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01169,movie,1,3,offmap,2,1,1,3,GCO,1.162 1.185,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00515,movie,1,2,offmap,1,0,1,2,GO,1.034,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01614,movie,1,7,offmap,6,4,2,5,GCCCOCO,0.870 0.836 1.075 0.904 1.178 1.105,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01571,music,1,7,offmap,6,4,2,2,GOCCOCC,0.914 0.900 1.155 0.791 1.023 1.090,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01040,movie,1,2,covered,1,1,0,,GC,0.901,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01385,music,1,3,offmap,2,1,1,3,GCO,1.243 0.977,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01326,food,0,10,offmap,9,1,8,2,GOOCOOOOOO,0.630 0.838 1.204 1.424 1.752 1.810 1.899 1.946 2.001,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00726,movie,1,9,offmap,8,3,5,3,GCOCOOOCO,1.109 0.929 1.208 1.092 1.031 1.050 1.243 1.092,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01198,music,1,3,offmap,2,1,1,3,GCO,1.214 1.056,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00188,poi,1,3,covered,2,2,0,,GCC,0.814 0.976,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01390,music,1,2,offmap,1,0,1,2,GO,0.927,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00508,movie,1,2,offmap,1,0,1,2,GO,1.109,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01561,movie,1,2,covered,1,1,0,,GC,1.037,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01699,music,1,3,offmap,2,1,1,3,GCO,1.162 0.820,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00932,poi,0,10,offmap,9,6,3,7,GCCCCCOOCO,0.804 0.999 1.025 0.959 1.073 0.998 1.033 1.209 1.208,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01453,music,1,2,offmap,1,0,1,2,GO,1.118,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01172,music,1,2,offmap,1,0,1,2,GO,0.956,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01276,music,1,4,covered,3,3,0,,GCCC,0.774 0.944 1.071,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00364,music,1,2,offmap,1,0,1,2,GO,0.934,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01629,music,1,3,offmap,2,1,1,3,GCO,1.169 0.954,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00121,poi,1,3,offmap,2,1,1,3,GCO,1.095 1.139,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00901,poi,1,2,covered,1,1,0,,GC,0.944,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00987,movie,1,2,covered,1,1,0,,GC,1.144,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00943,poi,1,2,offmap,1,0,1,2,GO,1.041,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01099,music,1,2,covered,1,1,0,,GC,1.143,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00300,movie,0,10,offmap,9,4,5,3,GCOCCOOCOO,1.090 0.727 0.955 1.111 0.914 1.010 1.142 0.951 0.994,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01397,music,1,2,offmap,1,0,1,2,GO,0.763,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01132,movie,1,4,offmap,3,1,2,2,GOOC,1.034 0.978 1.085,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00435,movie,0,10,offmap,9,3,6,3,GCOOCCOOOO,1.147 0.997 0.881 0.854 1.147 1.234 1.220 1.164 1.299,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01044,music,1,5,offmap,4,2,2,3,GCOCO,1.069 0.999 1.142 1.273,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00667,movie,1,6,offmap,5,1,4,2,GOOOCO,0.962 1.046 0.851 1.162 0.949,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00688,movie,1,4,covered,3,3,0,,GCCC,1.003 0.877 0.977,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01085,movie,1,2,covered,1,1,0,,GC,0.964,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01032,music,1,3,offmap,2,1,1,3,GCO,1.067 0.809,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00166,music,1,3,offmap,2,1,1,3,GCO,1.194 1.133,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00836,music,1,3,offmap,2,1,1,3,GCO,1.133 0.939,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00718,music,1,5,offmap,4,2,2,3,GCOCO,1.075 1.041 1.233 0.993,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01230,movie,1,2,offmap,1,0,1,2,GO,1.038,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00981,movie,1,2,covered,1,1,0,,GC,0.711,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01674,music,1,2,covered,1,1,0,,GC,0.666,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00298,movie,0,10,offmap,9,4,5,3,GCOOCCCOOO,1.149 0.868 0.894 1.029 0.887 1.110 1.109 1.461 1.699,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00069,movie,1,2,covered,1,1,0,,GC,1.246,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00326,poi,1,2,covered,1,1,0,,GC,1.076,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01540,poi,1,6,covered,5,5,0,,GCCCCC,0.586 0.758 0.705 0.773 0.909,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01734,music,0,10,offmap,9,3,6,3,GCOOOOOOCC,1.205 1.086 1.076 1.067 1.233 1.095 1.037 0.893 1.174,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00921,music,1,7,covered,6,6,0,,GCCCCCC,0.847 0.806 0.715 0.902 0.842 0.786,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01316,food,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.128 1.051 1.407 1.872 2.102 2.236 2.511 2.655 2.823,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00108,movie,1,5,offmap,4,1,3,2,GOOOC,1.099 1.117 0.998 1.038,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00450,music,1,2,covered,1,1,0,,GC,0.916,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01281,movie,1,2,covered,1,1,0,,GC,1.198,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00028,music,1,3,covered,2,2,0,,GCC,1.048 0.978,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00979,music,1,5,offmap,4,2,2,2,GOCCO,0.902 1.026 1.220 1.150,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00345,movie,1,2,covered,1,1,0,,GC,1.274,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01344,movie,0,10,offmap,9,8,1,2,GOCCCCCCCC,0.947 1.045 0.767 1.040 0.969 0.799 1.140 1.020 0.936,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00174,movie,1,8,offmap,7,0,7,2,GOOOOOOO,1.396 1.155 1.408 1.428 1.374 1.568 1.539,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00440,movie,1,3,covered,2,2,0,,GCC,0.914 0.920,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01670,music,1,3,offmap,2,1,1,3,GCO,1.111 0.864,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00991,movie,0,10,offmap,9,5,4,2,GOOCCCCCOO,0.819 0.649 0.897 0.832 0.617 1.056 1.148 1.086 1.101,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01009,movie,0,10,offmap,9,1,8,3,GCOOOOOOOO,1.142 1.113 1.178 1.259 1.306 1.318 1.367 1.308 1.327,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00447,music,1,2,offmap,1,0,1,2,GO,1.159,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01314,movie,1,2,covered,1,1,0,,GC,1.304,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01041,movie,1,5,offmap,4,3,1,4,GCCOC,0.939 1.211 0.908 1.158,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01377,music,0,10,offmap,9,4,5,6,GCCCCOOOOO,1.135 1.032 0.964 1.265 1.082 1.059 1.258 1.398 1.594,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01271,music,0,10,offmap,9,2,7,3,GCOCOOOOOO,1.276 0.946 1.267 1.139 1.196 1.431 1.523 1.291 1.476,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00497,movie,1,2,covered,1,1,0,,GC,1.023,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00060,movie,1,4,offmap,3,1,2,3,GCOO,1.272 1.321 1.053,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01327,movie,0,10,offmap,9,4,5,5,GCCCOCOOOO,0.880 0.800 1.157 0.959 1.289 1.414 1.497 1.223 1.396,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00055,food,1,8,offmap,7,1,6,2,GOCOOOOO,1.025 1.251 1.617 1.729 1.973 2.017 1.987,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01066,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,1.056 1.101 0.970 1.082 1.210 1.143 1.147 1.278 1.523,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00976,music,1,3,offmap,2,1,1,3,GCO,1.261 0.985,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00200,music,1,8,offmap,7,4,3,3,GCOOOCCC,1.161 1.078 0.933 0.963 0.806 1.025 1.223,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00273,music,1,2,offmap,1,0,1,2,GO,0.828,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00850,movie,1,5,offmap,4,2,2,4,GCCOO,0.855 1.097 1.080 1.121,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00704,movie,1,2,covered,1,1,0,,GC,1.072,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01586,movie,1,3,offmap,2,1,1,2,GOC,0.977 1.111,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00504,music,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.937 0.916 1.093 1.089 1.051 1.132 1.288 1.136 1.131,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00219,movie,1,4,offmap,3,1,2,2,GOCO,0.873 1.148 0.919,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01219,movie,1,2,covered,1,1,0,,GC,1.242,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00125,movie,1,2,offmap,1,0,1,2,GO,1.129,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00149,movie,0,10,offmap,9,2,7,3,GCOOOCOOOO,1.183 1.069 0.973 0.942 1.153 1.276 1.372 1.462 1.562,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00316,music,1,3,offmap,2,0,2,2,GOO,0.982 1.131,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00496,music,1,2,covered,1,1,0,,GC,1.332,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00235,music,1,3,offmap,2,1,1,2,GOC,0.974 1.169,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00864,movie,1,8,offmap,7,4,3,2,GOOCCCOC,0.922 0.926 0.831 0.954 1.160 0.831 1.363,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00625,music,1,2,covered,1,1,0,,GC,0.840,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00113,movie,1,5,offmap,4,3,1,4,GCCOC,0.947 1.079 0.739 0.900,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01196,music,1,2,offmap,1,0,1,2,GO,0.912,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01461,movie,1,2,covered,1,1,0,,GC,1.101,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00798,movie,1,9,offmap,8,5,3,6,GCCCCOCOO,0.947 0.995 0.921 1.076 0.912 1.189 1.278 1.249,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01729,music,0,10,offmap,9,3,6,4,GCCOOCOOOO,0.519 1.146 0.985 0.964 1.382 1.237 1.249 1.222 1.356,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01282,movie,1,6,offmap,5,0,5,2,GOOOOO,1.130 1.126 1.171 1.199 1.315,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00068,music,1,4,offmap,3,1,2,3,GCOO,1.115 1.162 1.363,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00498,music,1,2,covered,1,1,0,,GC,0.799,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00507,music,1,3,offmap,2,1,1,3,GCO,1.143 1.062,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00413,food,1,2,covered,1,1,0,,GC,0.964,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01021,movie,1,4,offmap,3,1,2,2,GOCO,0.909 1.092 1.117,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00890,movie,1,8,offmap,7,3,4,3,GCOCOCOO,1.214 0.959 1.235 1.034 1.156 1.349 1.237,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00731,food,1,3,offmap,2,1,1,3,GCO,1.448 1.285,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00207,music,1,2,offmap,1,0,1,2,GO,1.050,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00566,poi,1,3,covered,2,2,0,,GCC,0.832 0.969,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00396,music,1,3,offmap,2,0,2,2,GOO,1.074 0.969,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01503,movie,0,10,offmap,9,3,6,5,GCCCOOOOOO,0.954 1.058 1.166 1.153 1.121 1.090 1.227 1.264 1.308,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01144,music,0,10,offmap,9,4,5,5,GCCCOOOCOO,0.736 0.921 1.197 1.086 0.984 1.051 1.156 1.141 1.318,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01601,movie,0,10,offmap,9,4,5,6,GCCCCOOOOO,0.867 0.700 0.930 1.156 1.012 1.145 1.176 1.324 1.342,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00567,movie,1,8,offmap,7,6,1,8,GCCCCCCO,1.008 0.733 0.911 1.042 1.038 1.172 1.077,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00601,movie,1,4,offmap,3,0,3,2,GOOO,1.376 1.399 1.214,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00509,food,1,5,offmap,4,1,3,3,GCOOO,1.091 1.010 1.019 1.166,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00640,music,1,2,offmap,1,0,1,2,GO,0.931,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00893,movie,1,2,covered,1,1,0,,GC,1.199,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00012,music,1,3,offmap,2,1,1,3,GCO,1.084 0.872,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00647,poi,1,2,covered,1,1,0,,GC,0.849,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01735,music,1,2,covered,1,1,0,,GC,0.939,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01749,music,1,4,offmap,3,1,2,2,GOCO,0.856 1.298 1.263,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01623,movie,0,10,offmap,9,1,8,2,GOCOOOOOOO,0.786 1.400 1.380 1.198 1.456 1.444 1.415 1.393 1.310,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00669,music,1,3,offmap,2,0,2,2,GOO,1.162 1.000,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01126,movie,1,3,offmap,2,0,2,2,GOO,1.114 0.999,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01622,music,1,2,covered,1,1,0,,GC,1.106,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00786,poi,1,2,offmap,1,0,1,2,GO,1.074,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00297,food,1,3,offmap,2,1,1,3,GCO,1.267 1.039,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00668,poi,1,3,offmap,2,1,1,2,GOC,0.931 0.872,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00607,music,1,3,offmap,2,1,1,3,GCO,1.202 0.915,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01137,poi,1,2,offmap,1,0,1,2,GO,1.004,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00694,food,1,2,covered,1,1,0,,GC,1.271,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01484,movie,1,3,offmap,2,1,1,2,GOC,0.724 1.075,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00100,music,1,2,covered,1,1,0,,GC,0.802,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00019,poi,1,3,covered,2,2,0,,GCC,0.934 0.798,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00973,food,1,2,covered,1,1,0,,GC,0.860,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00980,movie,1,9,offmap,8,7,1,9,GCCCCCCCO,0.640 0.824 0.978 0.967 1.025 1.028 1.394 1.395,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01341,poi,1,4,offmap,3,2,1,4,GCCO,1.028 1.067 1.172,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00408,movie,1,7,offmap,6,5,1,2,GOCCCCC,0.848 0.840 0.801 0.923 0.960 0.991,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00136,movie,1,2,offmap,1,0,1,2,GO,1.114,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00117,music,1,3,covered,2,2,0,,GCC,0.960 0.791,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00146,food,0,10,offmap,9,2,7,4,GCCOOOOOOO,0.967 1.191 1.024 1.328 1.350 1.322 1.490 1.506 1.947,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01012,music,1,2,covered,1,1,0,,GC,0.757,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00220,movie,1,5,covered,4,4,0,,GCCCC,0.875 0.970 0.776 0.872,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00999,music,1,2,offmap,1,0,1,2,GO,0.963,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01464,movie,0,10,offmap,9,7,2,4,GCCOCCCCCO,1.031 1.120 0.847 0.806 0.916 0.970 0.939 1.063 0.977,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00010,food,0,10,offmap,9,2,7,2,GOCCOOOOOO,0.834 0.955 1.147 1.240 1.323 1.365 1.228 1.865 2.343,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01572,music,1,3,covered,2,2,0,,GCC,0.956 1.012,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01441,movie,1,2,offmap,1,0,1,2,GO,0.910,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00476,movie,0,10,offmap,9,5,4,7,GCCCCCOOOO,0.911 1.029 1.063 1.016 1.198 1.195 1.079 1.127 1.081,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00411,movie,1,10,offmap,9,7,2,9,GCCCCCCCOO,0.917 0.982 0.932 0.959 0.899 0.865 1.067 1.158 1.391,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00529,movie,1,3,offmap,2,1,1,3,GCO,1.208 1.110,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01143,movie,0,10,offmap,9,3,6,4,GCCOOCOOOO,0.724 1.158 0.790 0.867 1.228 1.199 1.286 1.503 1.614,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00293,movie,1,2,covered,1,1,0,,GC,0.878,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01742,music,1,6,offmap,5,3,2,2,GOCCCO,0.817 0.960 0.907 1.328 1.256,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00412,movie,0,10,offmap,9,7,2,2,GOOCCCCCCC,1.030 0.951 0.923 0.853 0.780 0.693 0.837 0.841 0.917,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_00035,food,1,9,offmap,8,0,8,2,GOOOOOOOO,1.113 1.091 1.204 1.823 2.038 1.887 1.781 1.779,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01058,poi,1,2,covered,1,1,0,,GC,1.185,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01748,music,1,3,covered,2,2,0,,GCC,0.983 1.156,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01280,music,1,4,covered,3,3,0,,GCCC,0.937 0.871 1.334,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01351,music,1,2,offmap,1,0,1,2,GO,0.848,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01129,movie,1,7,offmap,6,4,2,2,GOCCCCO,0.780 0.744 0.927 1.043 1.194 1.411,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01706,music,1,2,offmap,1,0,1,2,GO,1.038,1.0588
+durecdial,carp_full,qwen3.8-27b,durecdial_en_test_01680,music,1,2,covered,1,1,0,,GC,0.924,1.0588
